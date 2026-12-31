@@ -470,6 +470,7 @@ html[dir=rtl] .pv-scale{transform-origin:top right}
 .cdl li:not(.ok){opacity:.75}
 .cdg{width:100%}
 .au-gen{width:100%;margin-top:10px}.au-genn{margin:8px 0 0;font-size:14px;font-weight:700}.au-genn[hidden]{display:none}
+.au-none{display:flex;flex-direction:column;gap:4px;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#ffe9b8;color:#3d2c00;font-size:15px;line-height:1.5}.au-none b{font-size:17px}.au-none bdi{font-weight:700;overflow-wrap:anywhere}
 .cdr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:10px 0 14px}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .ubtn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer;min-height:96px}
@@ -1637,7 +1638,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 02:24';
+window.GHALLA_BUILD='31/12 02:48';
 {
 /* ---------- textes ---------- */
 const L={
@@ -1997,6 +1998,11 @@ Object.assign(L.ar,{"au_g_none": "ما كاين حتى حساب ديال Ghalla 
 Object.assign(L.en,{"au_g_none": "No Ghalla account with this email. Create your account here first."});
 Object.assign(L.es,{"au_g_none": "No hay ninguna cuenta de Ghalla con este correo. Cree primero su cuenta aquí."});
 Object.assign(L.pt,{"au_g_none": "Não há nenhuma conta Ghalla com este email. Crie primeiro a sua conta aqui."});
+Object.assign(L.fr,{"au_none_t": "Ce compte n'existe pas", "au_none_s": "Créez votre compte ici, avec Google ou avec votre email.", "au_sim": "Page de test : Google ne peut pas être vérifié ici. Quel cas voulez-vous voir ?", "au_sim_y": "Le compte existe", "au_sim_n": "Le compte n'existe pas"});
+Object.assign(L.ar,{"au_none_t": "هاد الحساب ما كاينش", "au_none_s": "صاوب الحساب ديالك هنا، بـGoogle ولا بالإيميل ديالك.", "au_sim": "صفحة ديال التجربة: Google ما يمكنش يتأكد منو هنا. شنو بغيتي تشوف؟", "au_sim_y": "الحساب كاين", "au_sim_n": "الحساب ما كاينش"});
+Object.assign(L.en,{"au_none_t": "This account doesn't exist", "au_none_s": "Create your account here, with Google or with your email.", "au_sim": "Test page: Google can't be checked here. Which case do you want to see?", "au_sim_y": "The account exists", "au_sim_n": "The account doesn't exist"});
+Object.assign(L.es,{"au_none_t": "Esta cuenta no existe", "au_none_s": "Cree su cuenta aquí, con Google o con su correo.", "au_sim": "Página de prueba: Google no se puede comprobar aquí. ¿Qué caso quiere ver?", "au_sim_y": "La cuenta existe", "au_sim_n": "La cuenta no existe"});
+Object.assign(L.pt,{"au_none_t": "Esta conta não existe", "au_none_s": "Crie a sua conta aqui, com o Google ou com o seu email.", "au_sim": "Página de teste: o Google não pode ser verificado aqui. Que caso quer ver?", "au_sim_y": "A conta existe", "au_sim_n": "A conta não existe"});
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -2148,7 +2154,7 @@ const giGet=()=>{try{return localStorage.getItem('ghalla.gi')}catch(e){return nu
 async function syLink(){const gen=++SY.gen;
   /* Google on the sign-in page opens only an account that exists; a new person goes to « Créer un compte » */
   if(giGet()==='in'&&!tmGet()){const k=await syRpc('gh_known',{});if(gen!==SY.gen)return;if(k.error==='session'){giSet(null);syLost();return}
-    if(k.known===false){giSet(null);sbPut(null);AU.step='new';AU.note=t('au_g_none');return}if(k.error&&k.error!=='setup')throw new Error(k.error)}
+    if(k.known===false){giSet(null);let em='';try{em=JSON.parse(atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch(e){}sbPut(null);AU.mail=em;AU.step='new';AU.none=true;return}if(k.error&&k.error!=='setup')throw new Error(k.error)}
   const r=await sySend(0,[]);if(gen!==SY.gen)return;
   if(r.error==='setup'&&!tmGet()){SY.setup=true;return}if(r.error==='session'){syLost();return}if(r.error)throw new Error(r.error);
   const own=!tmGet(),remote=(r.docs||[]).some(d=>d.id==='config'&&Array.isArray(d.data.farms));
@@ -2615,7 +2621,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
       <button class="btn au-main" type="button" id="au-fgo">${esc(t('au_fg_go'))}</button>
       <p class="au-foot"><button class="lkf" type="button" id="au-tologin">${esc(t('au_back_login'))}</button></p>`}
-  else if(AU.step==='new'){body=`<h1>${esc(t('au_new_t'))}</h1><p class="au-s">${esc(t('au_new_s'))}</p>
+  else if(AU.step==='new'){body=`${AU.none?`<div class="au-none" role="alert"><b>${esc(t('au_none_t'))}</b>${AU.mail?`<bdi dir="ltr">${esc(AU.mail)}</bdi>`:''}<span>${esc(t('au_none_s'))}</span></div>`:''}<h1>${esc(t('au_new_t'))}</h1><p class="au-s">${esc(t('au_new_s'))}</p>
       <button class="btn ghost au-g" type="button" id="au-google">${GLOGO}<span>${esc(t('au_g'))}</span></button><div class="au-or"><span>${esc(t('au_or'))}</span></div>
       <div class="au-2"><div class="field"><label for="au-name">${esc(t('au_name'))}</label><input id="au-name" autocomplete="name" value="${esc(AU.name)}"></div>
       <div class="field"><label for="au-co">${esc(t('au_co'))}</label><input id="au-co" autocomplete="organization" value="${esc(AU.co)}"></div></div>
@@ -2639,13 +2645,18 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <p class="msg" id="au-msg" role="status"></p>${auPrevHost()&&AU.step!=='staff'?`<p class="au-prev">${esc(t('au_prev'))}</p>`:''}</section></div>`;
   const msg=(m,ok)=>{const e=$('#au-msg');e.textContent=m||'';e.className='msg '+(ok?'ok':'err')};
   if(AU.note){msg(AU.note);AU.note=''}
-  const enter=()=>{if(!S.cfg){if(AU.step==='in'){msg(t('au_g_none'));return}S.cfg=newCfg(AU.co||'');putCfg().catch(()=>{})}authSet(true);ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
-  const done=(v)=>{sbPut(v);if(RM()){tmPut(null);giSet(null);const md=v.user&&v.user.user_metadata;AU.co=AU.co||md&&md.company||''}ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
+  {const nb=$('.au-none');if(nb)nb.scrollIntoView({block:'center'})}
+  const enter=()=>{if(!S.cfg){if(AU.step==='in'){AU.none=true;AU.step='new';renderAuth();return}S.cfg=newCfg(AU.co||'');putCfg().catch(()=>{})}authSet(true);ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
+  const done=(v)=>{AU.none=false;sbPut(v);if(RM()){tmPut(null);giSet(null);const md=v.user&&v.user.user_metadata;AU.co=AU.co||md&&md.company||''}ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
   const busy=(b,el)=>{AU.busy=b;document.querySelectorAll('.au-card .btn').forEach(x=>x.disabled=b);if(el&&b){el.dataset.lb=el.innerHTML;el.textContent=t('au_wait')}else if(el&&el.dataset.lb)el.innerHTML=el.dataset.lb};
   /* network blocked: on the claude.ai test page keep the preview, elsewhere say the internet is needed */
   const offline=(go)=>{if(auPrevHost())go();else msg(t('au_err_net'))};
   $('#au-lg').onchange=e=>{lang=e.target.value;try{localStorage.setItem('ghalla.lang',lang)}catch(_){}renderAuth()};
-  const g=$('#au-google');if(g)g.onclick=async()=>{if(AU.busy)return;if(auPrevHost()){enter();return}busy(true,g);
+  const g=$('#au-google');if(g)g.onclick=async()=>{if(AU.busy)return;
+    /* the claude.ai test page cannot ask Google: it lets the tester see both cases */
+    if(auPrevHost()){if(AU.step==='new'){enter();return}const d=$('#dlg');$('#dlg-in').innerHTML=`<p style="margin:0;font-weight:600">${esc(t('au_sim'))}</p><div class="row"><button class="btn" id="dl-yes" type="button">${esc(t('au_sim_y'))}</button><button class="btn ghost" id="dl-new" type="button">${esc(t('au_sim_n'))}</button></div>`;d.hidden=false;
+      $('#dl-yes').onclick=()=>{d.hidden=true;enter()};$('#dl-new').onclick=()=>{d.hidden=true;AU.mail='nouveau.client@gmail.com';AU.none=true;AU.step='new';renderAuth()};$('#dl-yes').focus();return}
+    busy(true,g);
     try{const r=await sbCall('settings',null,null,'GET');busy(false,g);
       if(!r.ok||!(r.j.external&&r.j.external.google)){msg(t('au_err_g'));return}
       if(RM())giSet(AU.step==='new'?'new':'in');
@@ -2657,7 +2668,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
   const ow=$('#au-own');if(ow)ow.onclick=()=>{AU.step='in';renderAuth()};
   {const sg=$('#au-sgo');if(sg)bindTeam(sg,msg,u=>{if(!u){AU.step='in';document.body.classList.remove('bare');location.hash='';route();return}authSet(true);ownerSet(false);setSess(u.id);AU.step='in';document.body.classList.remove('bare');location.hash='';route()})}
   if($('[data-tips]'))bindCodes();
-  const sw=$('#au-sw');if(sw)sw.onclick=()=>{AU.step=AU.step==='new'?'in':'new';renderAuth()};
+  const sw=$('#au-sw');if(sw)sw.onclick=()=>{AU.none=false;AU.step=AU.step==='new'?'in':'new';renderAuth()};
   const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
   const rd=id=>{const e=$('#'+id);return e?e.value:''};
   $$('[data-eye]').forEach(b=>b.onclick=()=>{const f=$('#'+b.dataset.eye);const sh=f.type==='password';f.type=sh?'text':'password';b.innerHTML=icon(sh?'eyeoff':'eye')});
