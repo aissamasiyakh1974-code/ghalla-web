@@ -468,6 +468,7 @@ html[dir=rtl] .pv-scale{transform-origin:top right}
 .cdl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
 .cdl li::before{content:"○";margin-inline-end:6px}.cdl li.ok{font-weight:700}.cdl li.ok::before{content:"✓"}
 .cdl li:not(.ok){opacity:.75}
+.au-gen{width:100%;margin-top:10px}.au-genn{margin:8px 0 0;font-size:14px;font-weight:700}.au-genn[hidden]{display:none}
 .cdr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:10px 0 14px}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .ubtn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer;min-height:96px}
@@ -1635,7 +1636,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 01:29';
+window.GHALLA_BUILD='31/12 01:39';
 {
 /* ---------- textes ---------- */
 const L={
@@ -1984,6 +1985,11 @@ Object.assign(L.ar,{"u_pin": "الكود", "u_newpin": "كود جديد (خاو�
 Object.assign(L.en,{"u_pin": "Code", "u_newpin": "New code (empty: keep the old one)", "u_pinrule": "The code needs 8 characters or more, no space, with a capital letter, a digit and a sign (- . ! @).", "u_pin2": "Confirm the code", "u_pinmis": "The two codes don't match.", "cd_len": "8 characters or more, no space", "cd_up": "A capital letter", "cd_num": "A digit", "cd_sym": "A sign: - . ! @", "cd_gen": "Suggest a code", "cd_show": "Show", "pw_rule": "The password needs 8 to 32 characters, no space, with a capital letter, a digit and a sign (- . ! @)."});
 Object.assign(L.es,{"u_pin": "Código", "u_newpin": "Código nuevo (vacío: mantener el anterior)", "u_pinrule": "El código debe tener 8 caracteres o más, sin espacios, con una mayúscula, una cifra y un signo (- . ! @).", "u_pin2": "Confirmar el código", "u_pinmis": "Los dos códigos no coinciden.", "cd_len": "8 caracteres o más, sin espacios", "cd_up": "Una mayúscula", "cd_num": "Una cifra", "cd_sym": "Un signo: - . ! @", "cd_gen": "Proponer un código", "cd_show": "Mostrar", "pw_rule": "La contraseña debe tener de 8 a 32 caracteres, sin espacios, con una mayúscula, una cifra y un signo (- . ! @)."});
 Object.assign(L.pt,{"u_pin": "Código", "u_newpin": "Novo código (vazio: manter o antigo)", "u_pinrule": "O código deve ter 8 caracteres ou mais, sem espaços, com uma maiúscula, um algarismo e um sinal (- . ! @).", "u_pin2": "Confirmar o código", "u_pinmis": "Os dois códigos não coincidem.", "cd_len": "8 caracteres ou mais, sem espaços", "cd_up": "Uma maiúscula", "cd_num": "Um algarismo", "cd_sym": "Um sinal: - . ! @", "cd_gen": "Sugerir um código", "cd_show": "Mostrar", "pw_rule": "A palavra-passe deve ter 8 a 32 caracteres, sem espaços, com uma maiúscula, um algarismo e um sinal (- . ! @)."});
+Object.assign(L.fr,{"cd_genpw": "Proposer un mot de passe", "cd_keep": "Notez ce mot de passe avant de continuer."});
+Object.assign(L.ar,{"cd_genpw": "اقترح عليا كلمة السر", "cd_keep": "كتب كلمة السر عندك قبل ما تكمل."});
+Object.assign(L.en,{"cd_genpw": "Suggest a password", "cd_keep": "Write this password down before you continue."});
+Object.assign(L.es,{"cd_genpw": "Proponer una contraseña", "cd_keep": "Anote esta contraseña antes de continuar."});
+Object.assign(L.pt,{"cd_genpw": "Sugerir uma palavra-passe", "cd_keep": "Anote esta palavra-passe antes de continuar."});
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -2430,7 +2436,7 @@ function codeNew(){const G=['ABCDEFGHJKLMNPQRSTUVWXYZ','abcdefghijkmnpqrstuvwxyz
 const codeSee=(id,on)=>{const f=$('#'+id),b=$(`[data-cde="${id}"]`);if(!f)return;f.type=on?'text':'password';if(b)b.innerHTML=icon(on?'eyeoff':'eye')};
 function bindCodes(){$$('[data-cde]').forEach(b=>b.onclick=()=>codeSee(b.dataset.cde,$('#'+b.dataset.cde).type==='password'));
   $$('[data-tips]').forEach(u=>{const f=$('#'+u.dataset.tips),up=()=>CD_RULES.forEach(([k,fn])=>u.querySelector(`[data-r="${k}"]`).classList.toggle('ok',fn(f.value)));f.addEventListener('input',up);up()});
-  $$('[data-gen]').forEach(b=>b.onclick=()=>{const c=codeNew();[b.dataset.gen,b.dataset.gen+'2'].forEach(id=>{const f=$('#'+id);f.value=c;f.dispatchEvent(new Event('input'));codeSee(id,true)})})}
+  $$('[data-gen]').forEach(b=>b.onclick=()=>{const c=codeNew();[b.dataset.gen,b.dataset.gen2||b.dataset.gen+'2'].forEach(id=>{const f=$('#'+id);f.value=c;f.dispatchEvent(new Event('input'));if(b.dataset.gen2){f.type='text';const y=$(`[data-eye="${id}"]`);if(y)y.innerHTML=icon('eyeoff')}else codeSee(id,true)});const n=$('.au-genn');if(n)n.hidden=false})}
 /* name + code, typed by the person. The list of accounts is never shown, and a wrong name and a wrong code give the same answer. */
 const teamForm=()=>`<div class="field"><label for="tm-n">${esc(t('tm_name'))}</label><input id="tm-n" type="text" autocomplete="username" autocapitalize="words" spellcheck="false" maxlength="40"></div>
     ${codeIn('tm-p',t('tm_code'),'current-password')}`;
@@ -2590,7 +2596,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="au-links"><button class="lkf" type="button" id="au-resend">${esc(t('au_resend'))}</button><button class="lkf" type="button" id="au-back">${esc(t('au_change'))}</button></div>`}
   else if(AU.step==='newpw'){body=`<h1>${esc(t('au_np_t'))}</h1><p class="au-s">${esc(t('au_np_s'))}</p>
       <div class="field au-pwf"><label for="au-pw1">${esc(t('au_np'))}</label><div class="au-pw"><input id="au-pw1" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw1" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div><div class="field au-pwf"><label for="au-pw2">${esc(t('au_pw2'))}</label><div class="au-pw"><input id="au-pw2" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw2" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div>
-      ${codeTips('au-pw1')}
+      ${codeTips('au-pw1')}<button class="btn ghost au-gen" type="button" data-gen="au-pw1" data-gen2="au-pw2">${esc(t('cd_genpw'))}</button><p class="au-genn" hidden>${esc(t('cd_keep'))}</p>
       <button class="btn au-main" type="button" id="au-npgo">${esc(t('au_np_go'))}</button>`}
   else if(AU.step==='forgot'){body=`<h1>${esc(t('au_fg_t'))}</h1><p class="au-s">${esc(t('au_fg_s'))}</p>
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
@@ -2602,7 +2608,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="field"><label for="au-co">${esc(t('au_co'))}</label><input id="au-co" autocomplete="organization" value="${esc(AU.co)}"></div></div>
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
       <div class="au-2"><div class="field au-pwf"><label for="au-pw1">${esc(t('au_pw'))}</label><div class="au-pw"><input id="au-pw1" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw1" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div><div class="field au-pwf"><label for="au-pw2">${esc(t('au_pw2'))}</label><div class="au-pw"><input id="au-pw2" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw2" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div></div>
-      ${codeTips('au-pw1')}
+      ${codeTips('au-pw1')}<button class="btn ghost au-gen" type="button" data-gen="au-pw1" data-gen2="au-pw2">${esc(t('cd_genpw'))}</button><p class="au-genn" hidden>${esc(t('cd_keep'))}</p>
       <button class="btn au-main" type="button" id="au-create">${esc(t('au_create'))}</button>
       <p class="au-foot">${esc(t('au_have'))} <button class="lkf" type="button" id="au-sw">${esc(t('au_login'))}</button></p>`}
   else{body=`<h1>${esc(t('au_t'))}</h1><p class="au-s">${esc(t('au_s'))}</p>
