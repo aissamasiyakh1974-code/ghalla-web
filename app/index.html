@@ -1639,7 +1639,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 03:58';
+window.GHALLA_BUILD='31/12 04:12';
 {
 /* ---------- textes ---------- */
 const L={
@@ -2170,7 +2170,7 @@ const giGet=()=>{try{return localStorage.getItem('ghalla.gi')}catch(e){return nu
 async function syLink(){const gen=++SY.gen;
   /* Google on the sign-in page opens only an account that exists; a new person goes to « Créer un compte » */
   if(giGet()==='in'&&!tmGet()){const k=await syRpc('gh_known',{});if(gen!==SY.gen)return;if(k.error==='session'){giSet(null);syLost();return}
-    if(k.known===false){giSet(null);const em=syMail();sbPut(null);AU.mail=em;AU.step='new';AU.none=true;return}if(k.error&&k.error!=='setup')throw new Error(k.error)}
+    if(k.known===false){giSet(null);const em=syMail();sbPut(null);AU.nomail=em;AU.mail='';AU.step='new';AU.none=true;return}if(k.error&&k.error!=='setup')throw new Error(k.error)}
   /* Google on « Créer un compte »: a new person first gives the farm name and the code sent by email (step 'gfin', then 'code') */
   if(giGet()==='new'&&!tmGet()){const k=await syRpc('gh_has',{});if(gen!==SY.gen)return;if(k.error==='session'){giSet(null);syLost();return}
     if(k.known===false){AU.mail=syMail();AU.none=false;const v=syJ('ghalla.au');if(v&&v.vt==='google'&&v.mail===AU.mail&&Date.now()-v.at<3600000)Object.assign(AU,{co:v.co,vt:'google',step:'code'});else AU.step='gfin';return}
@@ -2645,7 +2645,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
       <button class="btn au-main" type="button" id="au-fgo">${esc(t('au_fg_go'))}</button>
       <p class="au-foot"><button class="lkf" type="button" id="au-tologin">${esc(t('au_back_login'))}</button></p>`}
-  else if(AU.step==='new'){body=`${AU.none?`<div class="au-none" role="alert"><b>${esc(t('au_none_t'))}</b>${AU.mail?`<bdi dir="ltr">${esc(AU.mail)}</bdi>`:''}<span>${esc(t('au_none_s'))}</span></div>`:''}<h1>${esc(t('au_new_t'))}</h1><p class="au-s">${esc(t('au_new_s'))}</p>
+  else if(AU.step==='new'){body=`${AU.none?`<div class="au-none" role="alert"><b>${esc(t('au_none_t'))}</b>${AU.nomail?`<bdi dir="ltr">${esc(AU.nomail)}</bdi>`:''}<span>${esc(t('au_none_s'))}</span></div>`:''}<h1>${esc(t('au_new_t'))}</h1><p class="au-s">${esc(t('au_new_s'))}</p>
       <button class="btn ghost au-g" type="button" id="au-google">${GLOGO}<span>${esc(t('au_g'))}</span></button><div class="au-or"><span>${esc(t('au_or'))}</span></div>
       <div class="au-2"><div class="field"><label for="au-name">${esc(t('au_name'))}</label><input id="au-name" autocomplete="name" value="${esc(AU.name)}"></div>
       <div class="field"><label for="au-co">${esc(t('au_co'))}</label><input id="au-co" autocomplete="organization" value="${esc(AU.co)}"></div></div>
@@ -2679,7 +2679,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
   const g=$('#au-google');if(g)g.onclick=async()=>{if(AU.busy)return;
     /* the claude.ai test page cannot ask Google: it lets the tester see both cases */
     const prev=m=>{if(m)AU.mail=m;if(AU.step==='new'){AU.mail=AU.mail||'nouveau.client@gmail.com';AU.none=false;AU.step='gfin';renderAuth();return}const d=$('#dlg');$('#dlg-in').innerHTML=`<p style="margin:0;font-weight:600">${esc(t('au_sim'))}</p><div class="row"><button class="btn" id="dl-yes" type="button">${esc(t('au_sim_y'))}</button><button class="btn ghost" id="dl-new" type="button">${esc(t('au_sim_n'))}</button></div>`;d.hidden=false;
-      $('#dl-yes').onclick=()=>{d.hidden=true;enter()};$('#dl-new').onclick=()=>{d.hidden=true;AU.mail=m||'nouveau.client@gmail.com';AU.none=true;AU.step='new';renderAuth()};$('#dl-yes').focus()};
+      $('#dl-yes').onclick=()=>{d.hidden=true;enter()};$('#dl-new').onclick=()=>{d.hidden=true;AU.nomail=m||'nouveau.client@gmail.com';AU.mail='';AU.none=true;AU.step='new';renderAuth()};$('#dl-yes').focus()};
     /* Google's own account list sometimes ignores every click (seen on 31/12/2026: no request leaves the page). So the Gmail is
        chosen here and given to Google as login_hint, which skips that list; the list stays available as a second way. */
     const go=async m=>{if(auPrevHost()){prev(m);return}busy(true,g);
@@ -2689,12 +2689,11 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
         const nat=auNative();const ch=nat?await auPkce():'';
         location.href=SB.url+'/auth/v1/authorize?provider=google&'+(m?'login_hint='+encodeURIComponent(m):'prompt=select_account')+'&redirect_to='+encodeURIComponent(nat?AU_BACK:location.origin+location.pathname)+(nat?'&code_challenge='+ch+'&code_challenge_method=s256':'')}
       catch(e){busy(false,g);offline(enter)}};
-    const cur=(($('#au-mail')||{}).value||'').trim()||AU.mail;
-    if(AU.step==='new'&&AU.none&&/@/.test(AU.mail)&&cur===AU.mail){go(cur);return}
-    dialog(`<h2 class="gm-t">${GLOGO}<span>${esc(t('gm_t'))}</span></h2><form id="gm-f" novalidate><div class="field"><label for="gm-m">${esc(t('gm_l'))}</label><input id="gm-m" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" dir="ltr" value="${esc(cur)}" placeholder="nom@gmail.com"></div>
+    /* always asked, and always empty: the person confirms the Gmail each time (asked by the owner on 31/12/2026) */
+    dialog(`<h2 class="gm-t">${GLOGO}<span>${esc(t('gm_t'))}</span></h2><form id="gm-f" novalidate><div class="field"><label for="gm-m">${esc(t('gm_l'))}</label><input id="gm-m" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" dir="ltr" value="" placeholder="nom@gmail.com"></div>
       <p class="msg err" id="gm-e" role="alert"></p><button class="btn gm-go" type="submit">${esc(t('gm_go'))}</button></form>
       <div class="gm-b"><button class="lkf" type="button" id="gm-l">${esc(t('gm_list'))}</button><button class="lkf" type="button" id="gm-x">${esc(t('gm_x'))}</button></div>`);
-    {const i=$('#gm-m');i.focus();i.select();i.oninput=()=>{$('#gm-e').textContent=''}}
+    {const i=$('#gm-m');i.focus();i.oninput=()=>{$('#gm-e').textContent=''}}
     $('#gm-f').onsubmit=e=>{e.preventDefault();let m=$('#gm-m').value.trim().toLowerCase();if(/^[^\s@]+$/.test(m))m+='@gmail.com';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('#gm-e').textContent=t('gm_bad');return}closeDlg();go(m)};
     $('#gm-l').onclick=()=>{closeDlg();go('')};$('#gm-x').onclick=closeDlg};
   const dm=$('#au-demo');if(dm)dm.onclick=()=>{makeDemo('');document.body.classList.remove('bare');location.hash='#tableau';route()};
