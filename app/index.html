@@ -460,6 +460,7 @@ html[dir=rtl] .pv-scale{transform-origin:top right}
 .lockw{min-height:100vh;display:grid;place-items:center;padding:24px}
 .lockc{width:min(440px,100%);display:flex;flex-direction:column;gap:16px}
 .lockc h1{font-size:22px}
+.lockc .field{flex:none}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .ubtn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer;min-height:96px}
 .ubtn[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
@@ -1626,7 +1627,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='30/12 02:11';
+window.GHALLA_BUILD='31/12 01:18';
 {
 /* ---------- textes ---------- */
 const L={
@@ -1952,6 +1953,23 @@ Object.assign(L.ar,{"dl_big": "تكبير", "dl_small": "تصغير", "dl_all": 
 Object.assign(L.en,{"dl_big": "Enlarge", "dl_small": "Shrink", "dl_all": "All greenhouses"});
 Object.assign(L.es,{"dl_big": "Ampliar", "dl_small": "Reducir", "dl_all": "Todos los invernaderos"});
 Object.assign(L.pt,{"dl_big": "Ampliar", "dl_small": "Reduzir", "dl_all": "Todas as estufas"});
+Object.assign(L.fr,{"au_code_again": "Ce compte attend encore son code : nous vous l'avons renvoyé par e-mail.", "au_code_slow": "Le code est parti par e-mail. Tapez-le ici, ou appuyez sur Renvoyer s'il n'arrive pas."});
+Object.assign(L.ar,{"au_code_again": "هاد الحساب مازال كيتسنى الكود ديالو: عاودنا صيفطناه ليك فالإيميل.", "au_code_slow": "الكود تصيفط فالإيميل. كتبو هنا، ولا ضغط على عاود صيفط إلا ما وصلش."});
+Object.assign(L.en,{"au_code_again": "This account is still waiting for its code: we have emailed it again.", "au_code_slow": "The code was emailed. Type it here, or tap Resend if it doesn't arrive."});
+Object.assign(L.es,{"au_code_again": "Esta cuenta aún espera su código: se lo hemos reenviado por correo.", "au_code_slow": "El código se envió por correo. Escríbalo aquí o pulse Reenviar si no llega."});
+Object.assign(L.pt,{"au_code_again": "Esta conta ainda espera o código: reenviámo-lo por e-mail.", "au_code_slow": "O código foi enviado por e-mail. Escreva-o aqui ou toque em Reenviar se não chegar."});
+/* team sign-in: name + code typed by the person */
+Object.assign(L.fr,{"au_staff_s": "Entrez votre nom et votre code.", "tm_name": "Votre nom", "tm_code": "Votre code", "tm_need_n": "Écrivez votre nom.", "tm_need_p": "Écrivez votre code.", "tm_bad": "Nom ou code incorrect.", "u_dup": "Ce nom est déjà pris. Choisissez un autre nom.", "rc_lk_help": "Entrez le nom de l’administrateur, le code de récupération et un nouveau PIN."});
+Object.assign(L.ar,{"au_staff_s": "دخل السمية والكود ديالك.", "tm_name": "السمية ديالك", "tm_code": "الكود ديالك", "tm_need_n": "كتب السمية ديالك.", "tm_need_p": "كتب الكود ديالك.", "tm_bad": "السمية ولا الكود غالط.", "u_dup": "هاد السمية ديال واحد آخر. اختار سمية أخرى.", "rc_lk_help": "دخل سمية المدير ورمز الاسترجاع ورمز جديد."});
+Object.assign(L.en,{"au_staff_s": "Enter your name and your code.", "tm_name": "Your name", "tm_code": "Your code", "tm_need_n": "Type your name.", "tm_need_p": "Type your code.", "tm_bad": "Wrong name or code.", "u_dup": "This name is already taken. Choose another name.", "rc_lk_help": "Enter the administrator's name, the recovery code and a new PIN."});
+Object.assign(L.es,{"au_staff_s": "Escriba su nombre y su código.", "tm_name": "Su nombre", "tm_code": "Su código", "tm_need_n": "Escriba su nombre.", "tm_need_p": "Escriba su código.", "tm_bad": "Nombre o código incorrecto.", "u_dup": "Este nombre ya está en uso. Elija otro nombre.", "rc_lk_help": "Escriba el nombre del administrador, el código de recuperación y un nuevo PIN."});
+Object.assign(L.pt,{"au_staff_s": "Escreva o seu nome e o seu código.", "tm_name": "O seu nome", "tm_code": "O seu código", "tm_need_n": "Escreva o seu nome.", "tm_need_p": "Escreva o seu código.", "tm_bad": "Nome ou código incorreto.", "u_dup": "Este nome já está a ser usado. Escolha outro nome.", "rc_lk_help": "Escreva o nome do administrador, o código de recuperação e um novo PIN."});
+/* accounts and data online */
+Object.assign(L.fr,{"sy_ok": "Enregistré en ligne, dans le compte de votre exploitation.", "sy_wait": "Enregistré sur ce téléphone, en attente d'internet", "sy_need_net": "Pas de connexion au serveur. Vérifiez internet et réessayez.", "sy_out": "Votre session est terminée. Entrez votre nom et votre code.", "sy_owner": "Seul le propriétaire peut changer cela.", "sy_nofarm": "Le propriétaire n'a pas encore créé la ferme.", "tm_wait": "Trop d'essais. Réessayez plus tard, ou demandez un nouveau code au propriétaire.", "u_pin_rm": "Code (6 chiffres)", "u_newpin_rm": "Nouveau code (vide : garder l'ancien)", "u_code6": "Le code doit avoir 6 chiffres.", "u_code_weak": "Ce code est trop facile. Choisissez 6 autres chiffres.", "u_max": "100 comptes au maximum.", "u_help_rm": "Ajoutez les personnes de votre équipe. Chacune entre depuis son propre téléphone, avec son nom et son code, et voit seulement les pages choisies.", "u_note_rm": "Donnez à chaque personne son nom exact et son code. Si elle l'oublie, écrivez ici un nouveau code.", "u_lim1_rm": "Chaque nom est unique dans tout Ghalla : deux personnes ne peuvent pas avoir le même.", "u_lim2_rm": "Un nouveau code, ou la suppression du compte, déconnecte les téléphones de cette personne dès qu'ils ont internet.", "u_lim3_rm": "Une page non choisie est cachée, mais le téléphone reçoit quand même les données de la ferme. Ne donnez un compte qu'à des personnes de confiance."});
+Object.assign(L.ar,{"sy_ok": "مسجل على الأنترنيت، فالحساب ديال الضيعة ديالك.", "sy_wait": "مسجل فهاد التيليفون، كيتسنى الأنترنيت", "sy_need_net": "ما كاينش اتصال بالسيرفر. شوف الأنترنيت وعاود جرب.", "sy_out": "سالات الجلسة ديالك. دخل السمية والكود ديالك.", "sy_owner": "غير المالك يقدر يبدل هادشي.", "sy_nofarm": "المالك مازال ما صاوب الضيعة.", "tm_wait": "بزاف ديال المحاولات. عاود من بعد، ولا طلب كود جديد من المالك.", "u_pin_rm": "الكود (6 أرقام)", "u_newpin_rm": "كود جديد (خاوي: يبقى القديم)", "u_code6": "الكود خاصو يكون 6 أرقام.", "u_code_weak": "هاد الكود ساهل بزاف. اختار 6 أرقام أخرى.", "u_max": "100 حساب على الأكثر.", "u_help_rm": "زيد الناس ديال الفريق ديالك. كل واحد كيدخل من التيليفون ديالو، بالسمية والكود ديالو، وكيشوف غير الصفحات اللي اختاريتي ليه.", "u_note_rm": "عطي لكل واحد السمية ديالو بالضبط والكود ديالو. إلا نساه، كتب هنا كود جديد.", "u_lim1_rm": "كل سمية كاينة مرة وحدة فـGhalla كاملة: جوج ديال الناس ما يمكنش يكون عندهم نفس السمية.", "u_lim2_rm": "الكود الجديد، ولا مسح الحساب، كيخرج التيليفونات ديال هاد الشخص ملي يكون عندهم الأنترنيت.", "u_lim3_rm": "الصفحة اللي ما اختاريتيهاش كتكون مخبية، ولكن التيليفون كيتوصل بالبيانات ديال الضيعة. عطي الحساب غير للناس اللي كتيق فيهم."});
+Object.assign(L.en,{"sy_ok": "Saved online, in your farm's account.", "sy_wait": "Saved on this phone, waiting for internet", "sy_need_net": "Can't reach the server. Check the internet and try again.", "sy_out": "Your session has ended. Enter your name and code.", "sy_owner": "Only the owner can change this.", "sy_nofarm": "The owner hasn't created the farm yet.", "tm_wait": "Too many tries. Try again later, or ask the owner for a new code.", "u_pin_rm": "Code (6 digits)", "u_newpin_rm": "New code (empty: keep the old one)", "u_code6": "The code must have 6 digits.", "u_code_weak": "This code is too easy. Choose 6 other digits.", "u_max": "100 accounts at most.", "u_help_rm": "Add the people on your team. Each one signs in on their own phone, with their name and code, and sees only the pages you choose.", "u_note_rm": "Give each person their exact name and code. If they forget it, write a new code here.", "u_lim1_rm": "Each name is unique across Ghalla: two people can't have the same one.", "u_lim2_rm": "A new code, or deleting the account, signs out that person's phones as soon as they are online.", "u_lim3_rm": "A page you didn't choose is hidden, but the phone still receives the farm's data. Give accounts only to people you trust."});
+Object.assign(L.es,{"sy_ok": "Guardado en línea, en la cuenta de su explotación.", "sy_wait": "Guardado en este teléfono, esperando internet", "sy_need_net": "Sin conexión con el servidor. Compruebe internet e inténtelo de nuevo.", "sy_out": "Su sesión ha terminado. Escriba su nombre y su código.", "sy_owner": "Solo el propietario puede cambiar esto.", "sy_nofarm": "El propietario aún no ha creado la finca.", "tm_wait": "Demasiados intentos. Inténtelo más tarde o pida un código nuevo al propietario.", "u_pin_rm": "Código (6 cifras)", "u_newpin_rm": "Código nuevo (vacío: mantener el anterior)", "u_code6": "El código debe tener 6 cifras.", "u_code_weak": "Este código es demasiado fácil. Elija otras 6 cifras.", "u_max": "100 cuentas como máximo.", "u_help_rm": "Añada a las personas de su equipo. Cada una entra desde su propio teléfono, con su nombre y su código, y ve solo las páginas elegidas.", "u_note_rm": "Dé a cada persona su nombre exacto y su código. Si lo olvida, escriba aquí un código nuevo.", "u_lim1_rm": "Cada nombre es único en todo Ghalla: dos personas no pueden tener el mismo.", "u_lim2_rm": "Un código nuevo, o borrar la cuenta, cierra la sesión en los teléfonos de esa persona en cuanto tienen internet.", "u_lim3_rm": "Una página no elegida queda oculta, pero el teléfono recibe igualmente los datos de la finca. Dé cuentas solo a personas de confianza."});
+Object.assign(L.pt,{"sy_ok": "Guardado online, na conta da sua exploração.", "sy_wait": "Guardado neste telefone, à espera de internet", "sy_need_net": "Sem ligação ao servidor. Verifique a internet e tente de novo.", "sy_out": "A sua sessão terminou. Escreva o seu nome e o seu código.", "sy_owner": "Só o proprietário pode mudar isto.", "sy_nofarm": "O proprietário ainda não criou a exploração.", "tm_wait": "Demasiadas tentativas. Tente mais tarde ou peça um novo código ao proprietário.", "u_pin_rm": "Código (6 dígitos)", "u_newpin_rm": "Novo código (vazio: manter o antigo)", "u_code6": "O código deve ter 6 dígitos.", "u_code_weak": "Este código é demasiado fácil. Escolha outros 6 dígitos.", "u_max": "100 contas no máximo.", "u_help_rm": "Adicione as pessoas da sua equipa. Cada uma entra no seu próprio telefone, com o seu nome e código, e vê só as páginas escolhidas.", "u_note_rm": "Dê a cada pessoa o seu nome exato e o seu código. Se o esquecer, escreva aqui um novo código.", "u_lim1_rm": "Cada nome é único em todo o Ghalla: duas pessoas não podem ter o mesmo.", "u_lim2_rm": "Um novo código, ou apagar a conta, termina a sessão nos telefones dessa pessoa assim que tiverem internet.", "u_lim3_rm": "Uma página não escolhida fica oculta, mas o telefone recebe na mesma os dados da exploração. Dê contas só a pessoas de confiança."});
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -1999,12 +2017,12 @@ const ref=id=>S.db.doc('data/users/'+S.uid+'/'+id);
 /* ghalla.v1 keeps {cfg,days} as before; the client's own figures (Mes chiffres) are kept apart in xd */
 function saveLocal(){if(typeof isRO==='function'&&isRO())return;try{const o={cfg:S.cfg,days:S.allDays};if(S.xd&&Object.keys(S.xd).length)o.xd=S.xd;localStorage.setItem('ghalla.v1',JSON.stringify(o))}catch(e){}}
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem('ghalla.v1')||'null');if(o){S.cfg=o.cfg||null;S.days=o.days||{};S.xd=o.xd&&typeof o.xd==='object'?o.xd:{}}}catch(e){}}
-async function putCfg(){if(S.demo)return;roGuard();if(S.mode==='cloud')return wq('config',()=>ref('config').set(JSON.parse(JSON.stringify(S.cfg))));saveLocal()}
-async function putDay(dt){if(S.demo)return;roGuard();const v=S.days[dt];
+async function putCfg(){if(S.demo)return;roGuard();if(RM()&&SY.org)return syMark(['config']);if(S.mode==='cloud')return wq('config',()=>ref('config').set(JSON.parse(JSON.stringify(S.cfg))));saveLocal()}
+async function putDay(dt){if(S.demo)return;roGuard();if(RM()&&SY.org)return syMark(['d-'+dt]);const v=S.days[dt];
   if(S.mode==='cloud')return wq('d-'+dt,()=>v?ref('d-'+dt).set({date:dt,v:v,ts:Date.now()}):ref('d-'+dt).delete());
   saveLocal()}
 /* Mes chiffres of one day: local in ghalla.v1 (key xd), in the cloud as x-AAAA-MM-JJ, never inside the d- documents */
-async function putX(dt){if(S.demo)return;roGuard();const v=S.xd[dt];
+async function putX(dt){if(S.demo)return;roGuard();if(RM()&&SY.org)return syMark(['x-'+dt]);const v=S.xd[dt];
   if(S.mode==='cloud')return wq('x-'+dt,()=>v&&Object.keys(v).length?ref('x-'+dt).set({date:dt,v:v,ts:Date.now()}):ref('x-'+dt).delete());
   saveLocal()}
 async function withRetry(fn){try{return await fn()}catch(e){if(e&&e.code==='unavailable'){await sleep(600+Math.random()*800);return fn()}throw e}}
@@ -2025,14 +2043,109 @@ async function boot(){
       $('#app').innerHTML=`<section class="card"><p>${esc(t('load_err'))}</p><button class="btn" id="rt" type="button">${esc(t('retry'))}</button></section>`;
       $('#rt').onclick=()=>{S.mode='local';S.db=null;boot()};return;
     }
-  }else loadLocal();
-  if(S.cfg&&S.cfg.lang)lang=S.cfg.lang;
+  }else{loadLocal();if(RM())syBoot()}
+  if(S.cfg&&S.cfg.lang){let own=null;if(RM())try{own=localStorage.getItem('ghalla.lang')}catch(e){}if(!own)lang=S.cfg.lang}
   route();
+  if(RM()){syWatch();syRun()}
 }
 
 
 /* an administrator who only reads (role «Administrateur») never writes anything */
 function roGuard(){if(typeof isRO==='function'&&isRO()){const e=new Error('read only');e.code='read_only';throw e}}
+/* ---------- accounts and data online (Supabase): the installed app and the website, not the claude.ai test page.
+   This phone always works on its own copy (ghalla.v1) and exchanges only what changed, so it also works with no internet.
+   Database side: supabase/001-comptes-et-donnees.sql ---------- */
+const RM=()=>!auPrevHost();
+const SY={org:null,id:null,rev:0,srv:{},dirty:{},members:[],gen:0,p:null,st:'',setup:false};
+const syJ=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
+const tmGet=()=>{const v=syJ('ghalla.tm');return v&&v.token&&v.me?v:null},tmPut=v=>syJ('ghalla.tm',v||null);
+const sySub=()=>{try{return JSON.parse(atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||''}catch(e){return''}};
+const syId=()=>{const m=tmGet();return m?'m:'+m.me.id:sbGet()?'o:'+sySub():null};
+const syReady=()=>SY.setup||!!SY.org&&SY.id===syId();
+const clone=o=>JSON.parse(JSON.stringify(o));
+const canon=o=>Array.isArray(o)?'['+o.map(canon).join()+']':o&&typeof o==='object'?'{'+Object.keys(o).filter(k=>o[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join()+'}':JSON.stringify(o===undefined?null:o);
+const syDiff=(a,b)=>{const set={},del=[];for(const k in b)if(b[k]!==undefined&&(!(k in a)||canon(a[k])!==canon(b[k])))set[k]=b[k];for(const k in a)if(b[k]===undefined)del.push(k);return Object.keys(set).length||del.length?{set,del}:null};
+const syApply=(o,p)=>{const r=clone(o||{});if(p){p.del.forEach(k=>delete r[k]);Object.assign(r,clone(p.set))}return r};
+/* three versions of one day: what the form showed, what it holds now, what the phone received meanwhile */
+const syMerge=(shown,form,now)=>syApply(now||{},syDiff(shown||{},form||{}));
+function syLoc(id){if(id==='config'){if(!S.cfg)return{};const c=clone(S.cfg);delete c.users;delete c.rec;return c}const k=id.slice(2);return clone((id[0]==='d'?S.allDays[k]:S.xd[k])||{})}
+function syPut(id,o){const has=Object.keys(o).length>0;if(id==='config'){S.cfg=has&&Array.isArray(o.farms)?clone(o):null;return}
+  const k=id.slice(2),T=id[0]==='d'?S.allDays:S.xd;if(has)T[k]=clone(o);else delete T[k]}
+const syAll=()=>[...(S.cfg?['config']:[]),...Object.keys(S.allDays).filter(isDay).map(k=>'d-'+k),...Object.keys(S.xd||{}).filter(isDay).map(k=>'x-'+k)];
+function syStore(){if(S.demo)return;syJ('ghalla.v1',S.cfg||Object.keys(S.allDays).length?{cfg:S.cfg,days:S.allDays,xd:S.xd||{}}:null);
+  syJ('ghalla.sync',SY.org?{org:SY.org,id:SY.id,rev:SY.rev,srv:SY.srv,dirty:SY.dirty,members:SY.members}:null)}
+function sySet(o){Object.assign(SY,{org:null,id:null,rev:0,srv:{},dirty:{},members:[]},o||{})}
+function syBoot(){const o=syJ('ghalla.sync');sySet(o);if(o&&!syJ('ghalla.v1')&&!Object.keys(SY.dirty).length){SY.rev=0;SY.srv={}}}
+const syPending=()=>Object.keys(SY.dirty).length;
+/* who may change what; the database checks it again */
+function syCan(id){if(ownerSess())return true;const u=curUser();return!!u&&!u.view&&(u.pages||[]).includes(id==='config'?'reglages':'saisie')}
+function syMark(ids){for(const id of ids){if(!syCan(id)){const e=new Error('owner only');e.code='owner_only';throw e}}
+  ids.forEach(id=>{SY.dirty[id]=1});syStore();clearTimeout(SY.tm);SY.tm=setTimeout(()=>syRun(),300);syShow()}
+async function syRpc(fn,args,open){const tm=tmGet();const tok=open||tm?null:await sbTok();if(!open&&!tm&&!tok)return{error:'session'};
+  const ac=new AbortController(),t0=setTimeout(()=>ac.abort(),40000);
+  try{const r=await fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',signal:ac.signal,headers:{apikey:SB.key,'Content-Type':'application/json',Authorization:'Bearer '+(tok||SB.key)},body:JSON.stringify(args)});
+    let j=null;try{j=await r.json()}catch(e){}
+    if(r.ok)return j||{};if(r.status===404)return{error:'setup'};if(r.status===401)return{error:'session'};throw new Error('server '+r.status)}
+  finally{clearTimeout(t0)}}
+const sySend=(since,ops)=>syRpc('gh_sync',{p_tok:tmGet()?tmGet().token:null,p_since:since,p_ops:ops});
+/* take what the server sent, and put this phone's own unsent changes back on top */
+function syTake(r){let ch=false;for(const d of r.docs||[]){const loc=syLoc(d.id),p=SY.dirty[d.id]?syDiff(SY.srv[d.id]||{},loc):null,nu=syApply(d.data,p);
+    SY.srv[d.id]=d.data;if(canon(nu)!==canon(loc)){syPut(d.id,nu);ch=true}
+    if(canon(nu)===canon(d.data))delete SY.dirty[d.id]}
+  SY.rev=r.rev;if(r.members){if(canon(r.members)!==canon(SY.members))ch=true;SY.members=r.members}
+  if(r.me){const m=tmGet();if(m&&canon(m.me)!==canon(r.me)){m.me=r.me;tmPut(m);ch=true}}return ch}
+async function syOnce(){const gen=SY.gen,ops=[],sent={};
+  for(const id of Object.keys(SY.dirty)){const loc=syLoc(id),p=syDiff(SY.srv[id]||{},loc);if(!p){delete SY.dirty[id];continue}if(ops.length<400){ops.push(Object.assign({id},p));sent[id]=loc}else SY.again=true}
+  const r=await sySend(SY.rev,ops);if(gen!==SY.gen)return;
+  if(r.error==='session'){syLost();return}
+  if(r.error==='setup'){SY.setup=true;throw new Error('setup')}
+  if(r.error)throw new Error(r.error);
+  if(r.org!==SY.org){SY.org=null;route();return}
+  const got=new Set((r.docs||[]).map(d=>d.id));let ch=syTake(r);
+  for(const id of r.denied||[]){delete SY.dirty[id];if(sent[id]){syPut(id,SY.srv[id]||{});ch=true}}
+  for(const id in sent)if(!got.has(id)&&SY.dirty[id]){SY.srv[id]=sent[id];if(canon(syLoc(id))===canon(sent[id]))delete SY.dirty[id]}
+  if(syPending())SY.again=true;
+  syStore();if(ch)syDraw()}
+function syRun(){if(!RM()||S.demo||!authOk()||!syReady()||SY.setup)return Promise.resolve();if(SY.p){SY.again=true;return SY.p}
+  SY.p=(async()=>{SY.st='run';syShow();try{let n=0;do{SY.again=false;await syOnce()}while(SY.again&&++n<20);SY.st='ok'}catch(e){SY.st='off'}finally{SY.p=null;syShow()}})();return SY.p}
+/* the page is not redrawn under someone who is typing */
+function syDraw(){const a=document.activeElement,h=(location.hash||'').slice(1);if(S.demo)return;
+  if(!$('#dlg').hidden||BD.on||a&&a.closest&&a.closest('#app')&&a.matches('input,textarea,select'))return;
+  if(['reglages','profil','users'].includes(h)&&S.cfg)return;if(h==='saisie'&&($('#i-msg')||{}).textContent)return;
+  const y=window.scrollY;route();window.scrollTo(0,y)}
+const storeTxt=()=>S.mode==='cloud'?t('store_cloud'):!RM()||!authOk()||!SY.org?t('store_local'):syPending()?t('sy_wait'):t('sy_ok');
+function syShow(){const w=$('#when');if(!w)return;let b=$('#sy-tag');if(!b){b=document.createElement('span');b.id='sy-tag';b.className='ro-tag';b.setAttribute('role','status');w.parentNode.appendChild(b)}
+  const on=RM()&&!S.demo&&!!SY.org&&syPending()>0&&SY.st==='off';b.hidden=!on;b.textContent=on?t('sy_wait'):'';$$('.sy-store').forEach(x=>{x.textContent=storeTxt()})}
+/* first exchange after signing in: which farm is it, and what is already online */
+async function syLink(){const gen=++SY.gen,r=await sySend(0,[]);if(gen!==SY.gen)return;
+  if(r.error==='setup'&&!tmGet()){SY.setup=true;return}if(r.error==='session'){syLost();return}if(r.error)throw new Error(r.error);
+  const own=!tmGet(),remote=(r.docs||[]).some(d=>d.id==='config'&&Array.isArray(d.data.farms));
+  if(SY.org&&SY.org!==r.org){syStash();S.cfg=null;S.days={};S.xd={}}
+  if(SY.org!==r.org){const old=syJ('ghalla.org.'+r.org),free=!SY.org;
+    if(old){S.cfg=old.v1&&old.v1.cfg||null;S.days=old.v1&&old.v1.days||{};S.xd=old.v1&&old.v1.xd||{};sySet(old.sync);syJ('ghalla.org.'+r.org,null)}
+    else{sySet();if(free&&S.cfg){if(own&&!remote)syAll().forEach(id=>{SY.dirty[id]=1});
+        else{syJ('ghalla.v1.avant',{cfg:S.cfg,days:S.allDays,xd:S.xd});S.cfg=null;S.days={};S.xd={}}}}}
+  SY.org=r.org;SY.id=syId();syTake(r);
+  if(!S.cfg&&own&&AU.co){S.cfg=newCfg(AU.co);SY.dirty.config=1}
+  AU.co='';syStore();syRun()}
+function syStash(){if(SY.org&&syPending())syJ('ghalla.org.'+SY.org,{v1:{cfg:S.cfg,days:S.allDays,xd:S.xd},sync:{org:SY.org,id:SY.id,rev:SY.rev,srv:SY.srv,dirty:SY.dirty,members:[]}})}
+/* signing out: this phone keeps nothing of the farm, except changes that could not be sent yet */
+function syOut(){if(!RM()||S.demo)return;SY.gen++;syStash();if(SY.org){S.cfg=null;S.days={};S.xd={}}sySet();syStore();SY.st=''}
+function syLost(){if(tmGet()){syOut();tmPut(null);AU.step='staff';AU.note=t('sy_out')}else sbPut(null);location.hash='';route()}
+async function tmLogin(name,code){const r=await syRpc('gh_login',{p_name:name,p_code:code},true);if(r.error)return r.error;sbPut(null);tmPut({token:r.token,me:r.me});return null}
+function renderLink(){document.body.classList.add('bare');$('#tabs').innerHTML='';$('#bbar').innerHTML='';
+  const box=h=>{$('#app').innerHTML=`<div class="lockw"><section class="card lockc">${h}</section></div>`};box(`<p role="status">${esc(t('loading'))}</p>`);
+  if(SY.linking)return;SY.linking=true;
+  syLink().then(()=>{SY.linking=false;document.body.classList.remove('bare');route()}).catch(()=>{SY.linking=false;
+    box(`<p>${esc(t('sy_need_net'))}</p><button class="btn" id="sy-rt" type="button">${esc(t('retry'))}</button><button class="lkf" id="sy-ou" type="button">${esc(t('lk_out'))}</button>`);
+    $('#sy-rt').onclick=()=>route();$('#sy-ou').onclick=()=>logout()})}
+function renderNoFarm(){document.body.classList.add('bare');$('#app').innerHTML=`<div class="lockw"><section class="card lockc"><p>${esc(t('sy_nofarm'))}</p><button class="btn" id="sy-rt" type="button">${esc(t('retry'))}</button><button class="lkf" id="sy-ou" type="button">${esc(t('lk_out'))}</button></section></div>`;
+  $('#sy-rt').onclick=()=>syRun().then(()=>route());$('#sy-ou').onclick=()=>logout()}
+/* team accounts, made by the owner */
+async function syMember(id,v){let r;try{r=await syRpc('gh_member_save',{p_id:id||null,p_name:v.name,p_code:v.p||null,p_role:v.view?'v':'u',p_pages:v.view?[]:v.pages})}catch(e){return'sy_need_net'}
+  if(r.error)return{taken:'u_dup',code:'u_code_weak',name:'u_noname',max:'u_max'}[r.error]||'err_save';await syRun();return null}
+async function syMemberDel(id){try{const r=await syRpc('gh_member_del',{p_id:id});if(r.error)return'err_save'}catch(e){return'sy_need_net'}await syRun();return null}
+let syOn=false;function syWatch(){if(syOn)return;syOn=true;addEventListener('online',()=>syRun());document.addEventListener('visibilitychange',()=>{if(!document.hidden)syRun()});setInterval(()=>{if(!document.hidden)syRun()},30000)}
 /* ---------- calculs ---------- */
 function met(s,a){a=a||[];const v=i=>+a[i]||0;
   if(s.mode==='station'){const r=v(0),x=v(1)+v(2),ef=v(5);return{x,d:ef,base:r+ef,r,st:v(3)+v(4),has:a.some(z=>+z>0)}}
@@ -2189,6 +2302,7 @@ function route(){EXPL=(S.cfg&&typeof S.cfg.expLabel==='string'&&S.cfg.expLabel.t
   killCharts();{const th=S.cfg?.theme;if(th==='light'||th==='dark')document.documentElement.dataset.theme=th;else delete document.documentElement.dataset.theme}
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $('#sub').textContent=t('sub');document.body.classList.toggle('bare',!S.cfg);
+  if(RM()&&!S.demo){if(!authOk())return renderAuth();if(!syReady())return renderLink();if(!S.cfg&&tmGet())return renderNoFarm()}
   if(!S.cfg){$('#tabs').innerHTML='';return renderOnb()}
   {const co=S.cfg.company||'Ghalla';$('#co').textContent=co;avSet($('#av1'),co);avSet($('#av2'),co);$('#st').textContent=`${S.cfg.farms.length} ${t('farms_n')} · ${serresOf().length} ${t('serres_n')}`}
   if(!S.demo&&!authOk())return renderAuth();
@@ -2209,7 +2323,7 @@ function route(){EXPL=(S.cfg&&typeof S.cfg.expLabel==='string'&&S.cfg.expLabel.t
   const fn={tableau:renderDash,smart:renderSmart,saisie:renderIn,journal:renderJr,dechets:renderDJ,compare:renderCP,perso:renderMy,rapport:renderRp,reglages:renderSet,camps:renderCamps,users:renderUsers,profil:renderPf}[r];
   if(r!=='reglages'&&r!=='users'&&r!=='profil'&&!serresOf().length){$('#app').innerHTML=top+`<section class="card"><p>${esc(t('empty_cfg'))}</p><a class="btn" href="#reglages" style="display:inline-block;text-decoration:none">${esc(t('open_set'))}</a></section>`;bindTop();return}
   $('#tact').innerHTML='';
-  fn(top);bindTop();setTopH();afterRender();pinHeads();
+  syShow();fn(top);bindTop();setTopH();afterRender();pinHeads();
 }
 /* journals: column heads and the total row stay in view; their heights place them under one another */
 let pinRO=null;
@@ -2264,7 +2378,7 @@ function sha256(str){const b=new TextEncoder().encode(str),K=[],H=[1779033703,31
   return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
 function pinHash(pin,salt){let h=salt+':'+pin;for(let i=0;i<3000;i++)h=sha256(h+salt);return h}
 const newSalt=()=>{const a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(_){for(let i=0;i<12;i++)a[i]=Math.random()*256|0}return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
-const usersOf=()=>Array.isArray(S.cfg?.users)?S.cfg.users:[];
+const usersOf=()=>RM()?SY.members.map(m=>Object.assign({},m,{admin:false,view:m.role==='v'})):Array.isArray(S.cfg?.users)?S.cfg.users:[];
 const RCA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function genRec(){const a=new Uint32Array(12);try{crypto.getRandomValues(a)}catch(_){for(let i=0;i<12;i++)a[i]=Math.random()*4294967296>>>0}let s='';for(let i=0;i<12;i++){s+=RCA[a[i]%RCA.length];if(i===3||i===7)s+='-'}return s}
 const normRec=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -2276,55 +2390,58 @@ function showRec(code,lead,after){const d=$('#dlg');$('#dlg-in').innerHTML=`<p s
   $('#dl-no').onclick=()=>{d.hidden=true;delete d.dataset.keep;after&&after()};$('#dl-no').focus()}
 function getSess(){try{return sessionStorage.getItem('ghalla.sess')}catch(_){return S._sess||null}}
 function setSess(id){S._sess=id;try{id?sessionStorage.setItem('ghalla.sess',id):sessionStorage.removeItem('ghalla.sess')}catch(_){}}
-function curUser(){const id=S._sess||getSess();return usersOf().find(u=>u.id===id)||null}
+function curUser(){if(RM()){const m=S.demo?null:tmGet();return m?{id:m.me.id,name:m.me.name,admin:false,view:m.me.role==='v',pages:m.me.pages||[]}:null}const id=S._sess||getSess();return usersOf().find(u=>u.id===id)||null}
 /* the official account (Gmail) is the owner: it needs no PIN and has every right */
-function ownerSess(){try{const v=sessionStorage.getItem('ghalla.own');if(v==='1')return true;if(v==='0')return false}catch(_){}return typeof sbGet==='function'&&!!sbGet()}
+function ownerSess(){if(RM())return!S.demo&&!tmGet()&&!!sbGet();try{const v=sessionStorage.getItem('ghalla.own');if(v==='1')return true;if(v==='0')return false}catch(_){}return typeof sbGet==='function'&&!!sbGet()}
 function ownerSet(on){try{if(on)sessionStorage.setItem('ghalla.own','1');else sessionStorage.setItem('ghalla.own','0')}catch(_){}}
-const needLogin=()=>!S.demo&&usersOf().length>0&&!curUser()&&!ownerSess();
-const isAdmin=()=>!usersOf().length||(curUser()?!!curUser().admin:ownerSess());
+const needLogin=()=>!RM()&&!S.demo&&usersOf().length>0&&!curUser()&&!ownerSess();
+const isAdmin=()=>RM()?S.demo||ownerSess():!usersOf().length||(curUser()?!!curUser().admin:ownerSess());
 /* «Administrateur»: sees every page with figures, changes nothing (view:true, kept apart from admin) */
 const isRO=()=>!!curUser()?.view&&!curUser()?.admin;
 const RO_HIDE=['saisie','reglages','profil'];
 const roleOf=u=>u.admin?'o':u.view?'v':'u';
 function allowed(){if(isAdmin())return ROUTES.slice();if(isRO())return PAGES.filter(k=>!RO_HIDE.includes(k));const u=curUser();return PAGES.filter(k=>(u?.pages||[]).includes(k))}
-function logout(){setSess(null);draft=null;location.hash='';route()}
+function logout(){if(RM())authSet(false);setSess(null);draft=null;location.hash='';route()}
 const tries={n:0,until:0};
+/* a name belongs to one person only: capitals, accents and extra spaces do not make another name */
+const nameKey=x=>String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+/* name + code, typed by the person. The list of accounts is never shown, and a wrong name and a wrong code give the same answer. */
+const teamForm=()=>`<div class="field"><label for="tm-n">${esc(t('tm_name'))}</label><input id="tm-n" type="text" autocomplete="username" autocapitalize="words" spellcheck="false" maxlength="40"></div>
+    <div class="field"><label for="tm-p">${esc(t('tm_code'))}</label><input id="tm-p" class="pinf" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6"></div>`;
+function bindTeam(btn,msg,done){const n=$('#tm-n'),p=$('#tm-p');
+  const go=()=>{if(!nameKey(n.value)){msg(t('tm_need_n'));n.focus();return}
+    if(!p.value.trim()){msg(t('tm_need_p'));p.focus();return}
+    if(RM()){if(btn.disabled)return;btn.disabled=true;msg(t('au_wait'));tmLogin(n.value,p.value.trim()).then(e=>{btn.disabled=false;if(!e){done(null);return}msg(t(e==='wait'?'tm_wait':e==='bad'?'tm_bad':'err_save'));p.value='';p.focus()}).catch(()=>{btn.disabled=false;msg(t('sy_need_net'))});return}
+    if(Date.now()<tries.until){msg(t('lk_wait'));return}
+    const k=nameKey(n.value),pin=p.value.trim(),u=usersOf().find(x=>nameKey(x.name)===k&&pinHash(pin,x.salt)===x.pin);
+    if(u){tries.n=0;done(u);return}
+    tries.n++;if(tries.n>=5){tries.n=0;tries.until=Date.now()+30000;msg(t('lk_wait'))}else msg(t('tm_bad'));p.value='';p.focus()};
+  btn.onclick=go;p.onkeydown=e=>{if(e.key==='Enter')go()};n.onkeydown=e=>{if(e.key==='Enter'){if(p.value)go();else p.focus()}};n.focus()}
 function renderLock(){
-  const us=usersOf();let sel=us.length===1?us[0].id:null;
   $('#app').innerHTML=`<div class="lockw"><section class="card lockc"><div style="display:flex;align-items:center;gap:12px"><span class="av hasl" style="display:grid">${avHTML(S.cfg.company||'Ghalla')}</span><div><b>${esc(S.cfg.company||'Ghalla')}</b></div></div>
-    <h1>${esc(t('lk_t'))}</h1><div class="ulist" role="group">${us.map(u=>`<button class="ubtn" type="button" data-u="${esc(u.id)}" aria-pressed="${u.id===sel}"><span class="av">${esc(ini(u.name))}</span><span>${esc(u.name)}</span></button>`).join('')}</div>
-    <div class="field"><label for="lk-pin">${esc(t('lk_pin'))}</label><input id="lk-pin" class="pinf" type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]*"></div>
+    <h1>${esc(t('au_staff_t'))}</h1>${teamForm()}
     <button class="btn" id="lk-go" type="button">${esc(t('lk_go'))}</button><p class="msg" id="lk-msg" role="status"></p><button class="lkf" id="lk-fg" type="button">${esc(t('lk_forgot'))}</button></section></div>`;
-  const msg=(s,k)=>{const m=$('#lk-msg');m.textContent=s;m.className='msg '+(k||'')};
-  $$('.ubtn').forEach(b=>b.onclick=()=>{sel=b.dataset.u;$$('.ubtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));$('#lk-pin').focus()});
-  const go=()=>{const u=us.find(x=>x.id===sel);if(!u){msg(t('lk_t'),'err');return}
-    if(Date.now()<tries.until){msg(t('lk_wait'),'err');return}
-    const pin=$('#lk-pin').value.trim();
-    if(pinHash(pin,u.salt)===u.pin){tries.n=0;setSess(u.id);document.body.classList.remove('bare');route()}
-    else{tries.n++;if(tries.n>=5){tries.n=0;tries.until=Date.now()+30000;msg(t('lk_wait'),'err')}else msg(t('lk_bad'),'err');$('#lk-pin').value='';$('#lk-pin').focus()}};
-  $('#lk-go').onclick=go;$('#lk-pin').onkeydown=e=>{if(e.key==='Enter')go()};
-  $('#lk-fg').onclick=()=>renderRecover(sel);
+  bindTeam($('#lk-go'),m=>{const e=$('#lk-msg');e.textContent=m;e.className='msg err'},u=>{setSess(u.id);document.body.classList.remove('bare');route()});
+  $('#lk-fg').onclick=()=>renderRecover();
 }
-function renderRecover(pre){
+function renderRecover(){
   const ads=usersOf().filter(u=>u.admin),rec=recOf();
   const head=`<div class="lockw"><section class="card lockc"><h1>${esc(t('rc_lk_t'))}</h1>`,back=`<button class="lkf" id="rc-back" type="button">${esc(t('rc_back'))}</button>`;
   if(!rec){$('#app').innerHTML=head+`<p class="note" style="margin:0">${esc(t('rc_lk_no'))}</p><p class="note" style="margin:0">${esc(t('rc_lk_user'))}</p>${back}</section></div>`;$('#rc-back').onclick=renderLock;return}
-  let sel=ads.some(u=>u.id===pre)?pre:ads.length===1?ads[0].id:null;
   $('#app').innerHTML=head+`<p class="note" style="margin:0">${esc(t('rc_lk_help'))}</p><p class="note" style="margin:0">${esc(t('rc_lk_user'))}</p>
-    <div class="ulist" role="group" aria-label="${esc(t('rc_who'))}">${ads.map(u=>`<button class="ubtn" type="button" data-u="${esc(u.id)}" aria-pressed="${u.id===sel}"><span class="av">${esc(ini(u.name))}</span><span>${esc(u.name)}</span></button>`).join('')}</div>
+    <div class="field"><label for="rc-n">${esc(t('tm_name'))}</label><input id="rc-n" type="text" autocomplete="username" spellcheck="false" maxlength="40"></div>
     <div class="field"><label for="rc-c">${esc(t('rc_code'))}</label><input id="rc-c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" style="direction:ltr;text-align:center;letter-spacing:.08em;text-transform:uppercase;font-weight:700"></div>
     <div class="field"><label for="rc-p">${esc(t('u_pin'))}</label><input id="rc-p" class="pinf" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div>
     <div class="field"><label for="rc-p2">${esc(t('u_pin2'))}</label><input id="rc-p2" class="pinf" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div>
     <button class="btn" id="rc-go" type="button">${esc(t('rc_go'))}</button><p class="msg" id="rc-m" role="status"></p>${back}</section></div>`;
   const msg=(s,k)=>{const m=$('#rc-m');m.textContent=s;m.className='msg '+(k||'')};
   $('#rc-back').onclick=renderLock;
-  $$('.ubtn').forEach(b=>b.onclick=()=>{sel=b.dataset.u;$$('.ubtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));$('#rc-c').focus()});
   let busy=false;
-  $('#rc-go').onclick=async()=>{if(busy)return;const u=ads.find(x=>x.id===sel);if(!u){msg(t('rc_who'),'err');return}
+  $('#rc-go').onclick=async()=>{if(busy)return;const u=ads.find(x=>nameKey(x.name)===nameKey($('#rc-n').value));if(!nameKey($('#rc-n').value)){msg(t('tm_need_n'),'err');return}
     if(Date.now()<tries.until){msg(t('lk_wait'),'err');return}
     const p=$('#rc-p').value.trim(),p2=$('#rc-p2').value.trim();
     if(!/^\d{4,6}$/.test(p)){msg(t('u_pinrule'),'err');return}if(p!==p2){msg(t('u_pinmis'),'err');return}
-    if(pinHash(normRec($('#rc-c').value),rec.salt)!==rec.h){tries.n++;if(tries.n>=5){tries.n=0;tries.until=Date.now()+30000;msg(t('lk_wait'),'err')}else msg(t('rc_bad'),'err');return}
+    if(!u||pinHash(normRec($('#rc-c').value),rec.salt)!==rec.h){tries.n++;if(tries.n>=5){tries.n=0;tries.until=Date.now()+30000;msg(t('lk_wait'),'err')}else msg(t('rc_bad'),'err');return}
     busy=true;const nr=mkRec(),salt=newSalt(),oldU=S.cfg.users,oldR=S.cfg.rec;
     S.cfg.users=usersOf().map(x=>x.id===u.id?Object.assign({},x,{salt,pin:pinHash(p,salt)}):x);S.cfg.rec=nr.rec;msg(t('pending'));
     try{await withRetry(putCfg)}catch(e){S.cfg.users=oldU;S.cfg.rec=oldR;busy=false;msg(errMsg(e),'err');return}
@@ -2335,30 +2452,31 @@ function renderUsers(top){
   const us=usersOf(),me=curUser();
   const pgBoxes=(pre,u)=>`<div class="pgs">${PAGES.map(k=>`<label class="chk"><input type="checkbox" data-pg="${k}" id="${pre}-${k}"${(u?u.pages||[]:['tableau','saisie']).includes(k)?' checked':''}>${esc(t(NAV[k]))}</label>`).join('')}</div>`;
   const form=(pre,u)=>`<div class="row"><div class="field"><label for="${pre}-n">${esc(t('u_name'))}</label><input id="${pre}-n" value="${esc(u?u.name:'')}" maxlength="40"></div>
-    <div class="field" style="flex:0 1 170px"><label for="${pre}-p">${esc(t(u?'u_newpin':'u_pin'))}</label><input id="${pre}-p" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div>
+    <div class="field" style="flex:0 1 170px"><label for="${pre}-p">${esc(t((u?'u_newpin':'u_pin')+(RM()?'_rm':'')))}</label><input id="${pre}-p" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div>
     <div class="field" style="flex:0 1 170px"><label for="${pre}-p2">${esc(t('u_pin2'))}</label><input id="${pre}-p2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div></div>
     ${us.length||u||ownerSess()?`<div class="roles" role="radiogroup" aria-label="${esc(t('u_role_t'))}">${[['u','u_role_u','u_role_u_s'],['v','u_role_v','u_role_v_s']].concat(u&&u.admin||!ownerSess()?[['o','u_role_o','u_role_o_s']]:[]).map(([k,l,d])=>`<label class="role"><input type="radio" name="${pre}-r" value="${k}"${(u?roleOf(u):'u')===k?' checked':''}><span><b>${esc(t(l))}</b><small>${esc(t(d))}</small></span></label>`).join('')}</div>
     <div class="pg-w" id="${pre}-w"${u&&roleOf(u)!=='u'?' hidden':''}><div class="note" style="margin:0 0 4px">${esc(t('u_pages'))}</div>${pgBoxes(pre,u)}</div>`:''}`;
-  $('#app').innerHTML=top+`<section class="card"><h2>${esc(t('u_title'))}</h2><p class="note" style="margin:0 0 12px">${esc(t(us.length?'u_help':'u_first'))}</p>
+  $('#app').innerHTML=top+`<section class="card"><h2>${esc(t('u_title'))}</h2><p class="note" style="margin:0 0 12px">${esc(t(RM()?'u_help_rm':us.length?'u_help':'u_first'))}</p>
    <div style="display:flex;flex-direction:column;gap:12px">${us.map(u=>`<div class="urow" data-id="${esc(u.id)}"><div class="hd"><span class="av hasl" style="display:grid">${esc(ini(u.name))}</span><b>${esc(u.name)}</b><span class="tag r-${roleOf(u)}">${esc(t({o:'u_role_o',v:'u_role_v',u:'u_role_u'}[roleOf(u)]))}</span>${me&&me.id===u.id?`<small class="note" style="margin:0">(${esc(t('u_me'))})</small>`:''}
      <span style="margin-inline-start:auto;display:flex;gap:8px"><button class="btn ghost" type="button" data-act="ued">${esc(t('u_edit'))}</button><button class="btn danger" type="button" data-act="udel">${esc(t('u_del'))}</button></span></div>
      ${uEdit===u.id?`<div class="ued">${form('e',u)}<div class="row"><button class="btn" type="button" data-act="usave">${esc(t('u_save'))}</button><button class="btn ghost" type="button" data-act="ucan">${esc(t('u_cancel'))}</button></div></div>`
        :`<div class="note" style="margin:0">${esc(u.admin?t('u_role_o_s'):u.view?t('u_role_v_s'):(u.pages||[]).map(k=>t(NAV[k])).join(' · ')||'—')}</div>`}</div>`).join('')}</div></section>
   <section class="card"><h2>${esc(t(us.length?'u_add':'u_role_a'))}</h2>${form('n',null)}<div class="row" style="margin-top:8px"><button class="btn" type="button" id="u-add">${esc(t(us.length?'u_add':'u_save'))}</button></div>
-   <p class="note">${esc(t('u_note'))}</p><p class="msg" id="u-msg" role="status"></p></section>
-  ${us.length?`<section class="card"><h2>${esc(t('rc_t'))}</h2><p class="note" style="margin:0 0 8px">${esc(t('rc_help'))}</p><p style="margin:0 0 12px;font-weight:700">${esc(t(recOf()?'rc_has':'rc_none'))}</p><button class="btn${recOf()?' ghost':''}" type="button" id="rc-mk">${esc(t(recOf()?'rc_new':'rc_make'))}</button><p class="msg" id="rc-msg" role="status"></p></section>`:''}
-  <section class="card"><h2>${esc(t('u_lim_t'))}</h2><ul class="lims"><li>${esc(t('u_lim1'))}</li><li>${esc(t('u_lim2'))}</li><li>${esc(t('u_lim3'))}</li><li>${esc(t('u_lim4'))}</li></ul></section>`;
+   <p class="note">${esc(t(RM()?'u_note_rm':'u_note'))}</p><p class="msg" id="u-msg" role="status"></p></section>
+  ${us.length&&!RM()?`<section class="card"><h2>${esc(t('rc_t'))}</h2><p class="note" style="margin:0 0 8px">${esc(t('rc_help'))}</p><p style="margin:0 0 12px;font-weight:700">${esc(t(recOf()?'rc_has':'rc_none'))}</p><button class="btn${recOf()?' ghost':''}" type="button" id="rc-mk">${esc(t(recOf()?'rc_new':'rc_make'))}</button><p class="msg" id="rc-msg" role="status"></p></section>`:''}
+  <section class="card"><h2>${esc(t('u_lim_t'))}</h2><ul class="lims">${(RM()?['u_lim1_rm','u_lim2_rm','u_lim3_rm']:['u_lim1','u_lim2','u_lim3','u_lim4']).map(k=>`<li>${esc(t(k))}</li>`).join('')}</ul></section>`;
   const msg=(s,k)=>{const m=$('#u-msg');if(m){m.textContent=s;m.className='msg '+(k||'')}};
   const bindAdm=pre=>{const w=$('#'+pre+'-w');$$('input[name="'+pre+'-r"]').forEach(r=>r.onchange=()=>{if(w)w.hidden=r.value!=='u'})};bindAdm('n');bindAdm('e');
-  const read=(pre,u)=>{const name=$('#'+pre+'-n').value.trim(),p=$('#'+pre+'-p').value.trim(),p2=$('#'+pre+'-p2').value.trim();
+  const read=(pre,u)=>{const name=$('#'+pre+'-n').value.replace(/\s+/g,' ').trim(),p=$('#'+pre+'-p').value.trim(),p2=$('#'+pre+'-p2').value.trim();
     const rr=$('input[name="'+pre+'-r"]:checked'),role=rr?rr.value:'o',admin=role==='o',view=role==='v',pages=$$('#'+pre+'-w [data-pg]').filter(x=>x.checked).map(x=>x.dataset.pg);
-    if(!name)return{err:'u_noname'};if(usersOf().some(x=>x.name.toLowerCase()===name.toLowerCase()&&(!u||x.id!==u.id)))return{err:'u_dup'};
-    if(!u||p||p2){if(!/^\d{4,6}$/.test(p))return{err:'u_pinrule'};if(p!==p2)return{err:'u_pinmis'}}
+    if(!name)return{err:'u_noname'};if(usersOf().some(x=>nameKey(x.name)===nameKey(name)&&(!u||x.id!==u.id)))return{err:'u_dup'};
+    if(!u||p||p2){if(!(RM()?/^\d{6}$/:/^\d{4,6}$/).test(p))return{err:RM()?'u_code6':'u_pinrule'};if(p!==p2)return{err:'u_pinmis'}}
     if(role==='u'&&!pages.length)return{err:'u_nopg'};return{name,p,admin,view,pages}};
   const commit=async(list,after)=>{const old=S.cfg.users;S.cfg.users=list;msg(t('pending'));
     try{await withRetry(putCfg);after&&after();uEdit=null;draft=null;route();const m=$('#u-msg');if(m)msg(t('u_saved')+' ✓','ok')}catch(e){S.cfg.users=old;msg(errMsg(e),'err')}};
+  const online=async(fn)=>{msg(t('pending'));$$('#app button').forEach(b=>b.disabled=true);const e=await fn();$$('#app button').forEach(b=>b.disabled=false);if(e){msg(t(e),'err');return}uEdit=null;route();const m=$('#u-msg');if(m)msg(t('u_saved')+' ✓','ok')};
   const adminsAfter=list=>ownerSess()?1:list.filter(x=>x.admin).length;
-  $('#u-add').onclick=()=>{const v=read('n',null);if(v.err){msg(t(v.err),'err');return}
+  $('#u-add').onclick=()=>{const v=read('n',null);if(v.err){msg(t(v.err),'err');return}if(RM()){online(()=>syMember(null,v));return}
     const salt=newSalt(),u={id:uid(),name:v.name,salt,pin:pinHash(v.p,salt),admin:v.admin,pages:v.admin||v.view?[]:v.pages};if(v.view)u.view=true;
     const first=!usersOf().length&&!ownerSess();let rc=null;if(first&&!recOf()){rc=mkRec();S.cfg.rec=rc.rec}
     commit([...usersOf(),u],()=>{if(first)setSess(u.id)}).then(()=>{if(!rc)return;if(usersOf().some(x=>x.id===u.id))showRec(rc.code);else if(S.cfg.rec===rc.rec)delete S.cfg.rec})};
@@ -2368,16 +2486,16 @@ function renderUsers(top){
   $('#app').onclick=e=>{const b=e.target.closest('[data-act]');if(!b||!b.closest('.urow'))return;const id=b.closest('.urow').dataset.id,u=usersOf().find(x=>x.id===id);if(!u)return;
     if(b.dataset.act==='ued'){uEdit=uEdit===id?null:id;renderUsers(topBanner());bindTop();return}
     if(b.dataset.act==='ucan'){uEdit=null;renderUsers(topBanner());bindTop();return}
-    if(b.dataset.act==='usave'){const v=read('e',u);if(v.err){msg(t(v.err),'err');return}
+    if(b.dataset.act==='usave'){const v=read('e',u);if(v.err){msg(t(v.err),'err');return}if(RM()){online(()=>syMember(id,v));return}
       const nu=Object.assign({},u,{name:v.name,admin:v.admin,pages:v.admin||v.view?[]:v.pages});if(v.view)nu.view=true;else delete nu.view;if(v.p){nu.salt=newSalt();nu.pin=pinHash(v.p,nu.salt)}
       const list=usersOf().map(x=>x.id===id?nu:x);if(!adminsAfter(list)){msg(t('u_last'),'err');return}commit(list);return}
-    if(b.dataset.act==='udel'){const list=usersOf().filter(x=>x.id!==id);if(list.length&&!adminsAfter(list)){msg(t('u_last'),'err');return}
+    if(b.dataset.act==='udel'){if(RM()){ask(t('u_del_q')+' '+u.name,t('u_del'),()=>online(()=>syMemberDel(id)));return}const list=usersOf().filter(x=>x.id!==id);if(list.length&&!adminsAfter(list)){msg(t('u_last'),'err');return}
       ask(t('u_del_q')+' '+u.name,t('u_del'),()=>commit(list,()=>{if(me&&me.id===id)setSess(null)}))}};
 }
 function topBanner(){return campBanner()+(S.demo?`<div class="banner"><span>${esc(t('demo_ban'))}</span><button class="btn" id="b-create" type="button">${esc(t(S.demoOver?'demo_quit':'create'))}</button></div>`:'')}
 /* leaving the example: over real data, load the real data again; otherwise back to the welcome page */
 function bindTop(){{const ab=$('#b-arc');if(ab)ab.onclick=campExit}const b=$('#b-create');if(b)b.onclick=()=>{if(S.demoOver){S.demoOver=false;S.demo=false;S.cfg=null;S.days={};S.xd={};location.hash='#tableau';boot();return}
-  S.demo=false;S.cfg=null;S.days={};if(S.mode==='local')loadLocal();route()}}
+  S.demo=false;S.cfg=null;S.days={};S.xd={};if(S.mode==='local')loadLocal();if(RM()&&!authOk())AU.step='new';route()}}
 
 /* ---------- sign-in page: Google, or email + password; « Créer un compte » (code by email to confirm); « Mot de passe oublié » (code by email, then a new password).
    Real check through Supabase Auth (plain fetch, no library). The public "anon" key is safe in the page.
@@ -2388,10 +2506,11 @@ const AU={step:'in',mail:'',name:'',co:'',busy:false,note:''};
 const auPrevHost=()=>{try{return location.origin==='null'||location.protocol==='blob:'||/claude|anthropic|usercontent/i.test(location.hostname)}catch(e){return true}};
 function sbGet(){try{const v=JSON.parse(localStorage.getItem('ghalla.sb')||'null');return v&&v.refresh_token?v:null}catch(e){return null}}
 function sbPut(v){try{if(v)localStorage.setItem('ghalla.sb',JSON.stringify({access_token:v.access_token,refresh_token:v.refresh_token,expires_at:v.expires_at||(Math.floor(Date.now()/1000)+(+v.expires_in||3600)),email:(v.user&&v.user.email)||v.email||''}));else localStorage.removeItem('ghalla.sb')}catch(e){}}
-async function sbCall(path,body,tok,method){const ac=typeof AbortController!=='undefined'?new AbortController():null;const tm=ac?setTimeout(()=>ac.abort(),12000):0;const r=await fetch(SB.url+'/auth/v1/'+path,{signal:ac?ac.signal:undefined,method:method||'POST',headers:{'apikey':SB.key,'Content-Type':'application/json','Authorization':'Bearer '+(tok||SB.key)},body:body?JSON.stringify(body):undefined});
+async function sbCall(path,body,tok,method){const ac=typeof AbortController!=='undefined'?new AbortController():null;const tm=ac?setTimeout(()=>ac.abort(),40000):0;const r=await fetch(SB.url+'/auth/v1/'+path,{signal:ac?ac.signal:undefined,method:method||'POST',headers:{'apikey':SB.key,'Content-Type':'application/json','Authorization':'Bearer '+(tok||SB.key)},body:body?JSON.stringify(body):undefined});
   clearTimeout(tm);let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,st:r.status,j}}
-const authOk=()=>{if(sbGet())return true;try{return sessionStorage.getItem('ghalla.auth')==='1'}catch(e){return true}};
-function authSet(on){try{if(on)sessionStorage.setItem('ghalla.auth','1');else{sessionStorage.removeItem('ghalla.auth');sessionStorage.setItem('ghalla.own','0')}}catch(e){}if(!on&&typeof setSess==='function')setSess(null);
+const authOk=()=>{if(RM())return!!(sbGet()||tmGet());if(sbGet())return true;try{return sessionStorage.getItem('ghalla.auth')==='1'}catch(e){return true}};
+function authSet(on){if(RM()&&!on){const m=tmGet();syOut();if(m){syRpc('gh_logout',{p_tok:m.token},true).catch(()=>{});tmPut(null)}}
+  try{if(on)sessionStorage.setItem('ghalla.auth','1');else{sessionStorage.removeItem('ghalla.auth');sessionStorage.setItem('ghalla.own','0')}}catch(e){}if(!on&&typeof setSess==='function')setSess(null);
   if(!on){const s=sbGet();sbPut(null);if(s)sbCall('logout',null,s.access_token).catch(()=>{})}}
 function auErr(r){const m=((r.j&&(r.j.error_code||'')+' '+(r.j.msg||r.j.message||r.j.error_description||''))||'').toLowerCase();
   if(r.st===429||/rate|security purposes/.test(m))return t('au_err_rate');
@@ -2418,19 +2537,26 @@ async function auBack(url){if(!url||!String(url).startsWith(AU_BACK))return;cons
   catch(e){show(t('au_err_net'))}}
 (function(){const A=auNative();if(!A)return;A.addListener('appUrlOpen',e=>auBack(e&&e.url));
   A.getLaunchUrl().then(r=>auBack(r&&r.url)).catch(()=>{})})();
+let sbP=null;
+/* a valid key for the database, renewed when it is about to end (one renewal at a time) */
+function sbTok(left){const s=sbGet();if(!s)return Promise.resolve(null);if(s.expires_at-Date.now()/1000>(left||60))return Promise.resolve(s.access_token);
+  if(!sbP)sbP=sbCall('token?grant_type=refresh_token',{refresh_token:s.refresh_token}).then(r=>{if(r.ok&&r.j.access_token){sbPut(Object.assign({},r.j,{email:s.email}));return r.j.access_token}
+    if(r.st===400||r.st===401||r.st===403){sbPut(null);try{route()}catch(e){}return null}throw new Error('net')}).finally(()=>{sbP=null});return sbP}
+/* the code screen survives a restart of the app (going to the mail app and back) */
+function auKeep(){try{if(AU.step==='code')localStorage.setItem('ghalla.au',JSON.stringify({mail:AU.mail,co:AU.co,name:AU.name,vt:AU.vt,at:Date.now()}));else if(AU.step!=='staff')localStorage.removeItem('ghalla.au')}catch(e){}}
+(function(){try{const v=JSON.parse(localStorage.getItem('ghalla.au')||'null');if(v&&Date.now()-v.at<3600000&&!sbGet())Object.assign(AU,{mail:v.mail,co:v.co,name:v.name,vt:v.vt,step:'code'})}catch(e){}})();
 /* keep the session fresh when online; a session the server no longer knows sends the person back to sign in */
 (function(){const s=sbGet();if(!s||!navigator.onLine)return;if(s.expires_at&&s.expires_at-Date.now()/1000>600)return;
-  sbCall('token?grant_type=refresh_token',{refresh_token:s.refresh_token}).then(r=>{if(r.ok)sbPut(Object.assign({},r.j,{email:s.email}));else if(r.st===400||r.st===401){sbPut(null);try{route()}catch(e){}}}).catch(()=>{})})();
+  sbTok(600).catch(()=>{})})();
 const GLOGO=`<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
-function renderAuth(){document.body.classList.add('bare');$('#tabs').innerHTML='';const bb=$('#bbar');if(bb)bb.innerHTML='';
+function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').innerHTML='';const bb=$('#bbar');if(bb)bb.innerHTML='';
   const co=S.cfg&&S.cfg.company?S.cfg.company:'';const L=LANGS.map(([k,n])=>`<option value="${k}"${k===lang?' selected':''}>${n}</option>`).join('');
   const feat=['onb_f1','onb_f2','onb_f3'].map(k=>`<li>${icon('check')}<span>${esc(t(k))}</span></li>`).join('');
   let body='';
-  if(AU.step==='staff'){const us=usersOf();body=`<h1>${esc(t('au_staff_t'))}</h1><p class="au-s">${esc(t('au_staff_s'))}</p>
-      ${us.length?`<div class="ulist au-ul" role="group">${us.map(u=>`<button class="ubtn" type="button" data-su="${esc(u.id)}" aria-pressed="${us.length===1}"><span class="av">${esc(ini(u.name))}</span><span>${esc(u.name)}</span></button>`).join('')}</div>
-      <div class="field"><label for="au-pin">${esc(t('lk_pin'))}</label><input id="au-pin" class="pinf" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></div>
-      <button class="btn au-main" type="button" id="au-sgo">${esc(t('lk_go'))}</button>`:`<p class="au-prev">${esc(t('au_staff_none'))}</p>`}
-      <p class="au-foot"><button class="lkf" type="button" id="au-own">${esc(t('au_owner'))}</button></p>`}
+  if(AU.step==='staff'){body=`<h1>${esc(t('au_staff_t'))}</h1><p class="au-s">${esc(t('au_staff_s'))}</p>
+      ${teamForm()}
+      <button class="btn au-main" type="button" id="au-sgo">${esc(t('lk_go'))}</button>
+      <p class="au-foot"><button class="lkf" type="button" id="au-own">${esc(t('rc_back'))}</button></p>`}
   else if(AU.step==='code'){body=`<h1>${esc(t(AU.vt==='recovery'?'au_rc_t':'au_code_t'))}</h1><p class="au-s">${esc(tf('au_code_s',{m:AU.mail}))}</p>
       <div class="au-code" dir="ltr">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="${i+1}" data-ci="${i}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
       <button class="btn au-main" type="button" id="au-verify">${esc(t(AU.vt==='recovery'?'au_rc_go':'au_verify'))}</button>
@@ -2457,15 +2583,15 @@ function renderAuth(){document.body.classList.add('bare');$('#tabs').innerHTML='
       <div class="au-fgl"><button class="lkf" type="button" id="au-forgot">${esc(t('au_fg'))}</button></div>
       <button class="btn au-main" type="button" id="au-login">${esc(t('au_login_go'))}</button>
       <p class="au-foot">${esc(t('au_new_q'))} <button class="lkf" type="button" id="au-sw">${esc(t('au_new'))}</button></p>
-      <button class="btn ghost au-staff" type="button" id="au-team">${icon('users')}<span>${esc(t('au_staff'))}</span></button>`}
+      <button class="btn ghost au-staff" type="button" id="au-team">${icon('users')}<span>${esc(t('au_staff'))}</span></button>${RM()?`<p class="au-foot"><button class="lkf" type="button" id="au-demo">${esc(t('try_demo'))}</button></p>`:''}`}
   $('#app').innerHTML=`<div class="auw au-x"><div class="au-fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="au-grid"></span>${Array.from({length:14},(_,i)=>`<em style="--x:${(i*37)%100}%;--d:${8+(i*7)%9}s;--w:${(i*5)%7+1}s;--s:${.5+((i*3)%5)/5}"></em>`).join('')}</div><section class="au-side"><div class="au-brand"><span class="au-logo">${GHLOGO}</span><div><b>Ghalla</b><small class="au-tag">${esc(t('au_hero'))}</small></div></div>
       <div class="au-gw"><table class="au-tb" aria-hidden="true"><thead><tr><th></th>${['S1','S2','S3','S4','S5','S6'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${[['FR',[412,388,455,501,470,523]],['MR',[96,104,88,117,121,109]],['MYR',[64,71,69,80,77,86]],['%',[4.2,3.8,5.1,3.6,4.4,3.9]]].map(([k,v])=>`<tr><td>${k}</td>${v.map(n=>`<td>${n}</td>`).join('')}</tr>`).join('')}</tbody></table><svg class="au-graph" viewBox="0 0 400 150" aria-hidden="true"><defs><linearGradient id="aug" x1="0" x2="1"><stop offset="0" stop-color="#6fd39a"/><stop offset="1" stop-color="#ff6fa1"/></linearGradient><linearGradient id="auf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6fa1" stop-opacity=".35"/><stop offset="1" stop-color="#ff6fa1" stop-opacity="0"/></linearGradient></defs><g class="au-gl">${[30,60,90,120].map(y=>`<line x1="0" x2="400" y1="${y}" y2="${y}"/>`).join('')}</g><path class="au-area" d="M0 130 C40 125 60 110 90 112 S140 90 170 92 S220 60 250 66 S300 40 330 34 S380 18 400 14 V150 H0Z" fill="url(#auf)"/><path class="au-line" d="M0 130 C40 125 60 110 90 112 S140 90 170 92 S220 60 250 66 S300 40 330 34 S380 18 400 14" fill="none" stroke="url(#aug)" stroke-width="4" stroke-linecap="round"/><circle class="au-dot" cx="400" cy="14" r="7"/></svg></div></section>
     <section class="card au-card"><div class="au-top"><select id="au-lg" aria-label="${esc(t('lang'))}">${L}</select></div>${body}
-      <p class="msg" id="au-msg" role="status"></p>${auPrevHost()?`<p class="au-prev">${esc(t('au_prev'))}</p>`:''}</section></div>`;
+      <p class="msg" id="au-msg" role="status"></p>${auPrevHost()&&AU.step!=='staff'?`<p class="au-prev">${esc(t('au_prev'))}</p>`:''}</section></div>`;
   const msg=(m,ok)=>{const e=$('#au-msg');e.textContent=m||'';e.className='msg '+(ok?'ok':'err')};
   if(AU.note){msg(AU.note);AU.note=''}
   const enter=()=>{authSet(true);ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
-  const done=(v)=>{sbPut(v);ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
+  const done=(v)=>{sbPut(v);if(RM()){tmPut(null);const md=v.user&&v.user.user_metadata;AU.co=AU.co||md&&md.company||''}ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
   const busy=(b,el)=>{AU.busy=b;document.querySelectorAll('.au-card .btn').forEach(x=>x.disabled=b);if(el&&b){el.dataset.lb=el.innerHTML;el.textContent=t('au_wait')}else if(el&&el.dataset.lb)el.innerHTML=el.dataset.lb};
   /* network blocked: on the claude.ai test page keep the preview, elsewhere say the internet is needed */
   const offline=(go)=>{if(auPrevHost())go();else msg(t('au_err_net'))};
@@ -2476,16 +2602,10 @@ function renderAuth(){document.body.classList.add('bare');$('#tabs').innerHTML='
       const nat=auNative();const ch=nat?await auPkce():'';
       location.href=SB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(nat?AU_BACK:location.origin+location.pathname)+(nat?'&code_challenge='+ch+'&code_challenge_method=s256':'')}
     catch(e){busy(false,g);offline(enter)}};
+  const dm=$('#au-demo');if(dm)dm.onclick=()=>{makeDemo('');document.body.classList.remove('bare');location.hash='#tableau';route()};
   const tm=$('#au-team');if(tm)tm.onclick=()=>{AU.step='staff';renderAuth()};
   const ow=$('#au-own');if(ow)ow.onclick=()=>{AU.step='in';renderAuth()};
-  {let sel=usersOf().length===1?usersOf()[0].id:null;
-   $$('[data-su]').forEach(b=>b.onclick=()=>{sel=b.dataset.su;$$('[data-su]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));const p=$('#au-pin');if(p)p.focus()});
-   const sg=$('#au-sgo'),pin=$('#au-pin');
-   const sgo=()=>{const u=usersOf().find(x=>x.id===sel);if(!u){msg(t('lk_t'));return}
-     if(Date.now()<tries.until){msg(t('lk_wait'));return}
-     if(pinHash(pin.value.trim(),u.salt)===u.pin){tries.n=0;authSet(true);ownerSet(false);setSess(u.id);AU.step='in';document.body.classList.remove('bare');location.hash='';route()}
-     else{tries.n++;if(tries.n>=5){tries.n=0;tries.until=Date.now()+30000;msg(t('lk_wait'))}else msg(t('lk_bad'));pin.value='';pin.focus()}};
-   if(sg)sg.onclick=sgo;if(pin)pin.onkeydown=e=>{if(e.key==='Enter')sgo()}}
+  {const sg=$('#au-sgo');if(sg)bindTeam(sg,msg,u=>{if(!u){AU.step='in';document.body.classList.remove('bare');location.hash='';route();return}authSet(true);ownerSet(false);setSess(u.id);AU.step='in';document.body.classList.remove('bare');location.hash='';route()})}
   const sw=$('#au-sw');if(sw)sw.onclick=()=>{AU.step=AU.step==='new'?'in':'new';renderAuth()};
   const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
   const rd=id=>{const e=$('#'+id);return e?e.value:''};
@@ -2510,9 +2630,12 @@ function renderAuth(){document.body.classList.add('bare');$('#tabs').innerHTML='
     busy(true,cr);try{const r=await sbCall('signup',{email:m,password:pw,data:{name:AU.name,company:AU.co}});busy(false,cr);
       if(!r.ok){msg(/already|registered|exists/i.test(JSON.stringify(r.j))?t('au_exists'):auErr(r));return}
       if(r.j.access_token){done(r.j);return}
-      if(r.j.identities&&!r.j.identities.length){msg(t('au_exists'));return}
+      /* the email already has an account: if it was never confirmed, send its code again and open the code screen */
+      if(r.j.identities&&!r.j.identities.length){busy(true,cr);let ok=false;try{const r2=await sbCall('resend',{type:'signup',email:m});ok=r2.ok}catch(_){}busy(false,cr);
+        if(ok){toCode('signup');msg(t('au_code_again'),true);return}msg(t('au_exists'));return}
       toCode('signup')}
-    catch(e){busy(false,cr);offline(()=>toCode('signup'))}};
+    /* a slow answer (the mail server can take a while) still sent the code: open the code screen instead of an internet error */
+    catch(e){busy(false,cr);if(e&&e.name==='AbortError'){toCode('signup');msg(t('au_code_slow'),true);return}offline(()=>toCode('signup'))}};
   const fg=$('#au-forgot');if(fg)fg.onclick=()=>{AU.mail=rd('au-mail').trim()||AU.mail;AU.step='forgot';renderAuth()};
   const tl=$('#au-tologin');if(tl)tl.onclick=()=>{AU.mail=rd('au-mail').trim()||AU.mail;AU.step='in';renderAuth()};
   const fgo=$('#au-fgo');if(fgo)fgo.onclick=async()=>{if(AU.busy)return;const m=rd('au-mail').trim();AU.mail=m;if(!okMail(m)){msg(t('au_bad_mail'));return}
@@ -2564,15 +2687,16 @@ function renderOnb(){
     <div class="form"><div class="row"><div class="field"><label for="o-co">${esc(t('company'))}</label><input id="o-co" autocomplete="organization"></div>
     <div class="field" style="flex:0 1 160px"><label for="o-lg">${esc(t('lang'))}</label><select id="o-lg">${LANGS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div></div>
     <div class="btns"><button class="btn" id="o-new" type="button">${esc(t('create'))}</button><button class="btn ghost" id="o-demo" type="button">${esc(t('try_demo'))}</button></div>
-    <p class="note" style="color:#f3d2df">${esc(S.mode==='cloud'?t('store_cloud'):t('store_local'))}</p></div>
+    <p class="note" style="color:#f3d2df">${esc(storeTxt())}</p></div>
   </div>${art}</section>`;
   $('#o-lg').value=lang;
   $('#o-lg').onchange=e=>{lang=e.target.value;try{localStorage.setItem('ghalla.lang',lang)}catch(_){}const v=$('#o-co').value;route();$('#o-co').value=v};
   $('#o-new').onclick=async()=>{
-    S.cfg={company:$('#o-co').value.trim(),lang,seuil:13,seasonMonth:7,farms:[{id:uid(),name:t('farm_new')+' 1',serres:[1,2,3].map(i=>({id:uid(),name:t('serre_new')+' '+i,m2:10000,crop:t('rasp'),variety:'',mode:'simple'}))}]};
+    S.cfg=newCfg($('#o-co').value.trim());
     S.demo=false;try{await putCfg()}catch(e){}location.hash='#tableau';route()};
   $('#o-demo').onclick=()=>{makeDemo($('#o-co').value.trim());location.hash='#tableau';route()};
 }
+function newCfg(co){return{company:co,lang,seuil:13,seasonMonth:7,farms:[{id:uid(),name:t('farm_new')+' 1',serres:[1,2,3].map(i=>({id:uid(),name:t('serre_new')+' '+i,m2:10000,crop:t('rasp'),variety:'',mode:'simple'}))}]}}
 function makeDemo(co){
   /* example only: 3 farms of 5 greenhouses, 60 harvest days, raspberry, blackberry and blueberry; nothing is saved */
   let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
@@ -3349,7 +3473,7 @@ function renderDash(top){dfFix();const X=dCtx();X.ov=[];X.draw=[];const R=X.R;co
       const rest=k+1<show.length?part(DF3(),show.slice(k+1),k+1,'c'):'';
       return up+`<div class="blk s-l fl-wrap">${df2BarHTML(X)}</div>`+syn+rest})()}</div>
     ${BD.on?`<button class="addblk" type="button" id="p-add2">${icon('plus')}${esc(t('p_add_l'))}</button>`:''}
-    <p class="note">${esc(S.mode==='cloud'?t('store_cloud'):t('store_local'))}${window.GHALLA_BUILD?' · v. '+esc(window.GHALLA_BUILD):''}</p>`;
+    <p class="note"><span class="sy-store">${esc(storeTxt())}</span>${window.GHALLA_BUILD?' · v. '+esc(window.GHALLA_BUILD):''}</p>`;
   bindDf($('#app'));const op=$('#df-open');if(op)op.onclick=openDfSheet;const gl=$('#df-last');if(gl)gl.onclick=()=>{const L=lastDay();DF.kind='week';DF.wk=monday(L);route()};
   X.draw.forEach(f=>{try{f()}catch(e){console.warn(e)}});
   (X.parts||[]).forEach(([st,Y])=>inDF(st,()=>Y.draw.forEach(f=>{try{f()}catch(e){console.warn(e)}})));
@@ -3724,6 +3848,7 @@ function renderIn(top){
     <button class="btn" id="i-save" type="button">${icon('check')}${esc(t('save_day'))}</button></div>`;
   const go=d=>{if(!d)return;IN.date=d>today()?today():d;renderIn(topBanner());bindTop()};
   $('#i-prev').onclick=()=>go(add(IN.date,-1));$('#i-next').onclick=()=>go(add(IN.date,1));$('#i-date').onchange=e=>go(e.target.value);
+  let shown=clone(day),shownX=clone(xd);
   const val=id=>{const el=document.getElementById(id);return el&&el.value!==''?Math.max(0,+el.value||0):null};
   const read=()=>{const v={};for(const s of serresOf()){const n=FIELDS[s.mode||'simple'].length;const a=[];let any=false;
       for(let i=0;i<n;i++){const x=val('v-'+s.id+'-'+i);a.push(x);if(x)any=true}
@@ -3741,9 +3866,9 @@ function renderIn(top){
   $('#app').onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('.ins input'))return;e.preventDefault();const L=ins(),i=L.indexOf(e.target);const n=L[i+1];if(n){n.focus();n.select&&n.select()}else $('#i-save').focus()};
   $('#app').onfocusin=e=>{if(e.target.matches('.ins input')&&isPhone())setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),250)};
   const msg=(s,c)=>{const m=$('#i-msg');m.textContent=s;m.className='msg '+(c||'')};
-  $('#i-save').onclick=async()=>{const v=read(),xv=readX();const btn=$('#i-save');btn.disabled=true;msg(t('pending'));
+  $('#i-save').onclick=async()=>{const f=read(),fx=readX(),v=RM()?syMerge(shown,f,S.days[dt]):f,xv=RM()?syMerge(shownX,fx,S.xd[dt]):fx;const btn=$('#i-save');btn.disabled=true;msg(t('pending'));
     const old=S.days[dt],oldX=S.xd[dt];if(Object.keys(v).length)S.days[dt]=v;else delete S.days[dt];if(Object.keys(xv).length)S.xd[dt]=xv;else delete S.xd[dt];
-    try{await withRetry(()=>putDay(dt));if(CF.length||oldX)await withRetry(()=>putX(dt));msg(t('saved')+' ✓','ok');$('#i-del').disabled=!S.days[dt]}
+    try{await withRetry(()=>putDay(dt));if(CF.length||oldX)await withRetry(()=>putX(dt));shown=clone(f);shownX=clone(fx);msg(t(RM()&&!navigator.onLine?'sy_wait':'saved')+' ✓','ok');$('#i-del').disabled=!S.days[dt]}
     catch(e){if(old)S.days[dt]=old;else delete S.days[dt];if(oldX)S.xd[dt]=oldX;else delete S.xd[dt];msg(errMsg(e),'err')}btn.disabled=false};
   $('#i-del').onclick=()=>ask(t('confirm_del'),t('yes'),async()=>{const old=S.days[dt],oldX=S.xd[dt];delete S.days[dt];delete S.xd[dt];
     try{await withRetry(()=>putDay(dt));if(oldX)await withRetry(()=>putX(dt));renderIn(topBanner());bindTop();msg(t('deleted'),'ok')}catch(e){S.days[dt]=old;if(oldX)S.xd[dt]=oldX;msg(errMsg(e),'err')}});
@@ -3842,7 +3967,7 @@ function bindPh(upd){phInit();const inp=$('#ph-file');if(!inp)return;
   inp.onchange=()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;if(PH.url)URL.revokeObjectURL(PH.url);PH.file=f;PH.url=URL.createObjectURL(f);PH.res=null;PH.undo=null;phRead(upd,false)};
   if(PH.pending&&PH.res){PH.pending=false;phApply(upd)}else if(PH.file&&PH.res){PH.undo=null;phShow(`<div class="ph-row">${phThumb()}<div class="ph-st"><p>${esc(t('ph_new_day'))}</p><div class="ph-act"><button class="btn" type="button" id="ph-fd">${esc(tf('ph_fill_on',{d:fD(IN.date)}))}</button><button class="btn ghost" type="button" id="ph-again">${esc(t('ph_again'))}</button></div></div></div>`);$('#ph-fd').onclick=()=>phApply(upd);phBind(upd)}}
 
-const errMsg=e=>e&&e.code==='read_only'?t('u_ro_msg'):e&&e.code==='quota_exceeded'?(e.message||t('err_save')):t('err_save');
+const errMsg=e=>e&&e.code==='read_only'?t('u_ro_msg'):e&&e.code==='owner_only'?t('sy_owner'):e&&e.code==='quota_exceeded'?(e.message||t('err_save')):t('err_save');
 
 /* ---------- journal ---------- */
 /* ---------- journaux export et déchets (comme l'app de production) ---------- */
@@ -4618,7 +4743,7 @@ function pfResize(file){return new Promise((ok,ko)=>{const rd=new FileReader();r
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(!x)return ko(new Error('bad'));x.drawImage(im,0,0,w,h);
   let u=c.toDataURL('image/png');if(u.length>250000){const c2=document.createElement('canvas');c2.width=w;c2.height=h;const y=c2.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,w,h);y.drawImage(c,0,0);u=c2.toDataURL('image/jpeg',.88)}
   LOGO_OK(u)?ok(u):ko(new Error('bad'))};im.src=rd.result};rd.readAsDataURL(file)})}
-function renderPf(top){const ro=(S.cfg.users||[]).length>0&&!isAdmin();
+function renderPf(top){const ro=!isAdmin();
   if(!PF)PF={co:S.cfg.company||'',logo:logoOf()};
   const L0=PF.logo;
   $('#app').innerHTML=top+`<section class="card"><h2>${esc(t('pf_h'))}</h2><div class="pf">
@@ -4670,7 +4795,7 @@ function renderSet(top){
     return`<section class="card"><h2>${esc(t('ab_t'))}</h2><p class="note" style="margin:0 0 10px">${esc(t('ab_help'))}</p><div class="row">${L.map((k,i)=>`<div class="field" style="flex:0 1 150px"><label for="ab-${i}"><b class="cab" style="--cc:${cropColor(k)}">${esc(AB[k])}</b> ${esc(k)}</label><input id="ab-${i}" data-cab="${esc(k)}" value="${esc((c.cropAb||{})[k]||'')}" placeholder="${esc(AB[k])}" maxlength="4" style="text-transform:uppercase"></div>`).join('')}</div></section>`})()}
   <div class="sticky-act"><span class="msg" id="g-msg" role="status" style="margin-inline-end:auto"></span><button class="btn" id="g-save" type="button">${esc(t('save'))}</button></div>
   ${campSetHTML()}
-  <section class="card"${isAdmin()?'':' hidden'}><h2>${esc(t('data'))}</h2><p class="note" style="margin:0 0 10px">${esc(S.demo?t('demo_ban'):S.mode==='cloud'?t('store_cloud'):t('store_local'))}</p>
+  <section class="card"${isAdmin()?'':' hidden'}><h2>${esc(t('data'))}</h2><p class="note" style="margin:0 0 10px">${S.demo?esc(t('demo_ban')):`<span class="sy-store">${esc(storeTxt())}</span>`}</p>
    <div class="row"><button class="btn dark" id="d-bk" type="button">${esc(t('backup'))}</button>
    <label class="btn ghost" for="d-in" style="display:inline-flex;align-items:center">${esc(t('restore'))}</label><input id="d-in" type="file" accept=".json,application/json" hidden>
    <button class="btn danger" id="d-er" type="button">${esc(t('erase'))}</button></div><p class="note">${esc(t('import_hint'))}</p><p class="msg" id="d-msg" role="status"></p></section>`;
@@ -4694,10 +4819,11 @@ function renderSet(top){
   $('#d-bk').onclick=async()=>{try{await saveFile(`ghalla-sauvegarde-${today()}.json`,JSON.stringify(Object.assign({app:'ghalla',v:1,cfg:S.cfg,days:S.allDays},S.xd&&Object.keys(S.xd).length?{xd:S.xd}:{})))}catch(e){if(!(e&&e.code==='declined'))dm(t('dl_no'),'err')}};
   $('#d-in').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;let o;try{o=JSON.parse(await fl.text())}catch(_){o=null}
     if(!o||o.app!=='ghalla'||!o.cfg||!Array.isArray(o.cfg.farms)){dm(t('bad_file'),'err');return}
-    dm(t('restoring'));S.demo=false;if(!Array.isArray(o.cfg.users))o.cfg.users=JSON.parse(JSON.stringify(S.cfg?.users||[]));if(!o.cfg.rec&&S.cfg?.rec)o.cfg.rec=JSON.parse(JSON.stringify(S.cfg.rec));S.cfg=o.cfg;S.days=o.days&&typeof o.days==='object'?o.days:{};S.xd=o.xd&&typeof o.xd==='object'?o.xd:{};
-    try{await withRetry(putCfg);if(S.mode==='cloud'){for(const dt of Object.keys(S.allDays))if(/^\d{4}-\d{2}-\d{2}$/.test(dt))await withRetry(()=>putDay(dt));for(const dt of Object.keys(S.xd))if(/^\d{4}-\d{2}-\d{2}$/.test(dt))await withRetry(()=>putX(dt))}else saveLocal();
+    if(RM()&&SY.org&&!ownerSess()){dm(t('sy_owner'),'err');return}dm(t('restoring'));S.demo=false;const had=syAll();if(!Array.isArray(o.cfg.users))o.cfg.users=JSON.parse(JSON.stringify(S.cfg?.users||[]));if(!o.cfg.rec&&S.cfg?.rec)o.cfg.rec=JSON.parse(JSON.stringify(S.cfg.rec));S.cfg=o.cfg;S.days=o.days&&typeof o.days==='object'?o.days:{};S.xd=o.xd&&typeof o.xd==='object'?o.xd:{};
+    try{await withRetry(putCfg);if(RM()&&SY.org)syMark([...new Set([...had,...syAll()])]);else if(S.mode==='cloud'){for(const dt of Object.keys(S.allDays))if(/^\d{4}-\d{2}-\d{2}$/.test(dt))await withRetry(()=>putDay(dt));for(const dt of Object.keys(S.xd))if(/^\d{4}-\d{2}-\d{2}$/.test(dt))await withRetry(()=>putX(dt))}else saveLocal();
       draft=null;lang=S.cfg.lang||lang;if(!curUser())setSess(null);route();if($('#d-msg'))dm(t('restored')+' ✓','ok')}catch(err){dm(errMsg(err),'err')}};
   $('#d-er').onclick=()=>ask(t('erase_q'),t('erase_ok'),async()=>{
+    if(!S.demo&&RM()&&SY.org){if(!ownerSess()){dm(t('sy_owner'),'err');return}const had=syAll();S.cfg=null;S.days={};S.xd={};syMark(had);draft=null;location.hash='';route();return}
     if(!S.demo){try{if(S.mode==='cloud'){for(const dt of Object.keys(S.allDays))await withRetry(()=>ref('d-'+dt).delete());for(const dt of Object.keys(S.xd||{}))await withRetry(()=>ref('x-'+dt).delete());await withRetry(()=>ref('config').delete())}else localStorage.removeItem('ghalla.v1')}catch(e){dm(errMsg(e),'err');return}}
     S.cfg=null;S.days={};S.xd={};S.demo=false;draft=null;setSess(null);location.hash='';route()});
 }
