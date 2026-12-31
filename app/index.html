@@ -1639,7 +1639,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 03:18';
+window.GHALLA_BUILD='31/12 03:58';
 {
 /* ---------- textes ---------- */
 const L={
@@ -2010,6 +2010,12 @@ Object.assign(L.ar,{"gm_x": "إلغاء", "gm_t": "بأشمن Gmail؟", "gm_l": 
 Object.assign(L.en,{"gm_x": "Cancel", "gm_t": "Which Gmail?", "gm_l": "Your Gmail address", "gm_go": "Continue", "gm_list": "Choose from Google's list", "gm_bad": "Enter your Gmail address."});
 Object.assign(L.es,{"gm_x": "Cancelar", "gm_t": "¿Con qué Gmail?", "gm_l": "Su dirección de Gmail", "gm_go": "Continuar", "gm_list": "Elegir en la lista de Google", "gm_bad": "Escriba su dirección de Gmail."});
 Object.assign(L.pt,{"gm_x": "Cancelar", "gm_t": "Com que Gmail?", "gm_l": "O seu endereço Gmail", "gm_go": "Continuar", "gm_list": "Escolher na lista do Google", "gm_bad": "Escreva o seu endereço Gmail."});
+/* Google on « Créer un compte »: farm name, then the code */
+Object.assign(L.fr,{"gf_t": "Terminez votre compte", "gf_s": "Google a confirmé {m}. Écrivez le nom de votre ferme : nous vous envoyons ensuite un code par email.", "gf_l": "Nom de la ferme", "gf_go": "Envoyer le code", "gf_need": "Écrivez le nom de la ferme.", "gf_x": "Utiliser un autre Gmail"});
+Object.assign(L.ar,{"gf_t": "كمل الحساب ديالك", "gf_s": "Google أكد {m}. كتب سمية الضيعة، ومن بعد غادي نصيفطو ليك كود فالإيميل.", "gf_l": "سمية الضيعة", "gf_go": "صيفط الكود", "gf_need": "كتب سمية الضيعة.", "gf_x": "استعمل Gmail آخر"});
+Object.assign(L.en,{"gf_t": "Finish your account", "gf_s": "Google confirmed {m}. Enter your farm's name, then we email you a code.", "gf_l": "Farm name", "gf_go": "Send the code", "gf_need": "Enter the farm name.", "gf_x": "Use another Gmail"});
+Object.assign(L.es,{"gf_t": "Termine su cuenta", "gf_s": "Google confirmó {m}. Escriba el nombre de su finca y le enviaremos un código por correo.", "gf_l": "Nombre de la finca", "gf_go": "Enviar el código", "gf_need": "Escriba el nombre de la finca.", "gf_x": "Usar otro Gmail"});
+Object.assign(L.pt,{"gf_t": "Termine a sua conta", "gf_s": "O Google confirmou {m}. Escreva o nome da sua quinta e enviamos um código por email.", "gf_l": "Nome da quinta", "gf_go": "Enviar o código", "gf_need": "Escreva o nome da quinta.", "gf_x": "Usar outro Gmail"});
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -2100,6 +2106,9 @@ const SY={org:null,id:null,rev:0,srv:{},dirty:{},members:[],gen:0,p:null,st:'',s
 const syJ=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
 const tmGet=()=>{const v=syJ('ghalla.tm');return v&&v.token&&v.me?v:null},tmPut=v=>syJ('ghalla.tm',v||null);
 const sySub=()=>{try{return JSON.parse(atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||''}catch(e){return''}};
+const syMail=()=>{try{return JSON.parse(atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch(e){return''}};
+/* signed in with Google, but the account is not finished yet */
+const syHalf=()=>RM()&&!!sbGet()&&!tmGet()&&giGet()==='new'&&(AU.step==='gfin'||AU.step==='code'&&AU.vt==='google');
 const syId=()=>{const m=tmGet();return m?'m:'+m.me.id:sbGet()?'o:'+sySub():null};
 const syReady=()=>SY.setup||!!SY.org&&SY.id===syId();
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -2161,7 +2170,11 @@ const giGet=()=>{try{return localStorage.getItem('ghalla.gi')}catch(e){return nu
 async function syLink(){const gen=++SY.gen;
   /* Google on the sign-in page opens only an account that exists; a new person goes to « Créer un compte » */
   if(giGet()==='in'&&!tmGet()){const k=await syRpc('gh_known',{});if(gen!==SY.gen)return;if(k.error==='session'){giSet(null);syLost();return}
-    if(k.known===false){giSet(null);let em='';try{em=JSON.parse(atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch(e){}sbPut(null);AU.mail=em;AU.step='new';AU.none=true;return}if(k.error&&k.error!=='setup')throw new Error(k.error)}
+    if(k.known===false){giSet(null);const em=syMail();sbPut(null);AU.mail=em;AU.step='new';AU.none=true;return}if(k.error&&k.error!=='setup')throw new Error(k.error)}
+  /* Google on « Créer un compte »: a new person first gives the farm name and the code sent by email (step 'gfin', then 'code') */
+  if(giGet()==='new'&&!tmGet()){const k=await syRpc('gh_has',{});if(gen!==SY.gen)return;if(k.error==='session'){giSet(null);syLost();return}
+    if(k.known===false){AU.mail=syMail();AU.none=false;const v=syJ('ghalla.au');if(v&&v.vt==='google'&&v.mail===AU.mail&&Date.now()-v.at<3600000)Object.assign(AU,{co:v.co,vt:'google',step:'code'});else AU.step='gfin';return}
+    if(k.error&&k.error!=='setup')throw new Error(k.error)}
   const r=await sySend(0,[]);if(gen!==SY.gen)return;
   if(r.error==='setup'&&!tmGet()){SY.setup=true;return}if(r.error==='session'){syLost();return}if(r.error)throw new Error(r.error);
   const own=!tmGet(),remote=(r.docs||[]).some(d=>d.id==='config'&&Array.isArray(d.data.farms));
@@ -2348,7 +2361,7 @@ function route(){EXPL=(S.cfg&&typeof S.cfg.expLabel==='string'&&S.cfg.expLabel.t
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $('#sub').textContent=t('sub');document.body.classList.toggle('bare',!S.cfg);
   if(!S.demo&&!authOk())return renderAuth();
-  if(RM()&&!S.demo){if(!syReady())return renderLink();if(!S.cfg&&tmGet())return renderNoFarm()}
+  if(RM()&&!S.demo){if(!syReady())return syHalf()?renderAuth():renderLink();if(!S.cfg&&tmGet())return renderNoFarm()}
   if(!S.cfg){$('#tabs').innerHTML='';return renderOnb()}
   {const co=S.cfg.company||'Ghalla';$('#co').textContent=co;avSet($('#av1'),co);avSet($('#av2'),co);$('#st').textContent=`${S.cfg.farms.length} ${t('farms_n')} · ${serresOf().length} ${t('serres_n')}`}
   if(!S.demo&&!authOk())return renderAuth();
@@ -2620,6 +2633,10 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="au-code" dir="ltr">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="${i+1}" data-ci="${i}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
       <button class="btn au-main" type="button" id="au-verify">${esc(t(AU.vt==='recovery'?'au_rc_go':'au_verify'))}</button>
       <div class="au-links"><button class="lkf" type="button" id="au-resend">${esc(t('au_resend'))}</button><button class="lkf" type="button" id="au-back">${esc(t('au_change'))}</button></div>`}
+  else if(AU.step==='gfin'){body=`<h1>${esc(t('gf_t'))}</h1><p class="au-s">${esc(tf('gf_s',{m:AU.mail}))}</p>
+      <div class="field"><label for="au-co">${esc(t('gf_l'))}</label><input id="au-co" autocomplete="organization" maxlength="80" value="${esc(AU.co)}"></div>
+      <button class="btn au-main" type="button" id="au-gfgo">${esc(t('gf_go'))}</button>
+      <p class="au-foot"><button class="lkf" type="button" id="au-gfx">${esc(t('gf_x'))}</button></p>`}
   else if(AU.step==='newpw'){body=`<h1>${esc(t('au_np_t'))}</h1><p class="au-s">${esc(t('au_np_s'))}</p>
       <div class="field au-pwf"><label for="au-pw1">${esc(t('au_np'))}</label><div class="au-pw"><input id="au-pw1" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw1" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div><div class="field au-pwf"><label for="au-pw2">${esc(t('au_pw2'))}</label><div class="au-pw"><input id="au-pw2" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw2" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div>
       ${codeTips('au-pw1')}<button class="btn ghost au-gen" type="button" data-gen="au-pw1" data-gen2="au-pw2">${esc(t('cd_genpw'))}</button><p class="au-genn" hidden>${esc(t('cd_keep'))}</p>
@@ -2661,11 +2678,11 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
   $('#au-lg').onchange=e=>{lang=e.target.value;try{localStorage.setItem('ghalla.lang',lang)}catch(_){}renderAuth()};
   const g=$('#au-google');if(g)g.onclick=async()=>{if(AU.busy)return;
     /* the claude.ai test page cannot ask Google: it lets the tester see both cases */
-    if(auPrevHost()){if(AU.step==='new'){enter();return}const d=$('#dlg');$('#dlg-in').innerHTML=`<p style="margin:0;font-weight:600">${esc(t('au_sim'))}</p><div class="row"><button class="btn" id="dl-yes" type="button">${esc(t('au_sim_y'))}</button><button class="btn ghost" id="dl-new" type="button">${esc(t('au_sim_n'))}</button></div>`;d.hidden=false;
-      $('#dl-yes').onclick=()=>{d.hidden=true;enter()};$('#dl-new').onclick=()=>{d.hidden=true;AU.mail='nouveau.client@gmail.com';AU.none=true;AU.step='new';renderAuth()};$('#dl-yes').focus();return}
+    const prev=m=>{if(m)AU.mail=m;if(AU.step==='new'){AU.mail=AU.mail||'nouveau.client@gmail.com';AU.none=false;AU.step='gfin';renderAuth();return}const d=$('#dlg');$('#dlg-in').innerHTML=`<p style="margin:0;font-weight:600">${esc(t('au_sim'))}</p><div class="row"><button class="btn" id="dl-yes" type="button">${esc(t('au_sim_y'))}</button><button class="btn ghost" id="dl-new" type="button">${esc(t('au_sim_n'))}</button></div>`;d.hidden=false;
+      $('#dl-yes').onclick=()=>{d.hidden=true;enter()};$('#dl-new').onclick=()=>{d.hidden=true;AU.mail=m||'nouveau.client@gmail.com';AU.none=true;AU.step='new';renderAuth()};$('#dl-yes').focus()};
     /* Google's own account list sometimes ignores every click (seen on 31/12/2026: no request leaves the page). So the Gmail is
        chosen here and given to Google as login_hint, which skips that list; the list stays available as a second way. */
-    const go=async m=>{busy(true,g);
+    const go=async m=>{if(auPrevHost()){prev(m);return}busy(true,g);
       try{const r=await sbCall('settings',null,null,'GET');busy(false,g);
         if(!r.ok||!(r.j.external&&r.j.external.google)){msg(t('au_err_g'));return}
         if(m)AU.mail=m;if(RM())giSet(AU.step==='new'?'new':'in');
@@ -2692,7 +2709,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
   const toCode=vt=>{AU.vt=vt;AU.from=AU.step;AU.step='code';renderAuth();const f=$('[data-ci="0"]');if(f)f.focus()};
   const pwPair=()=>{const a=rd('au-pw1'),b=rd('au-pw2');if(!codeOK(a)){msg(t('pw_rule'));return null}if(a!==b){msg(t('au_pw_diff'));return null}return a};
   /* send (again) the code of this step: sign-up confirmation or password reset */
-  const sendAgain=async(el)=>{busy(true,el);try{const r=AU.vt==='recovery'?await sbCall('recover',{email:AU.mail}):await sbCall('resend',{type:'signup',email:AU.mail});busy(false,el);if(!r.ok){msg(auErr(r));return false}return true}
+  const sendAgain=async(el)=>{busy(true,el);try{const r=AU.vt==='recovery'?await sbCall('recover',{email:AU.mail}):AU.vt==='google'?await sbCall('otp',{email:AU.mail,create_user:false}):await sbCall('resend',{type:'signup',email:AU.mail});busy(false,el);if(!r.ok){msg(auErr(r));return false}return true}
     catch(e){busy(false,el);return null}};
   const lg=$('#au-login');if(lg)lg.onclick=async()=>{if(AU.busy)return;const m=rd('au-mail').trim(),pw=rd('au-pw1');AU.mail=m;
     if(!okMail(m)){msg(t('au_bad_mail'));return}if(!pw){msg(t('au_pw_need'));return}
@@ -2715,6 +2732,14 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       toCode('signup')}
     /* a slow answer (the mail server can take a while) still sent the code: open the code screen instead of an internet error */
     catch(e){busy(false,cr);if(e&&e.name==='AbortError'){toCode('signup');msg(t('au_code_slow'),true);return}offline(()=>toCode('signup'))}};
+  /* new person with Google: farm name, then the code by email; the farm is made only after the code */
+  const gf=$('#au-gfgo');if(gf){gf.onclick=async()=>{if(AU.busy)return;AU.co=rd('au-co').trim();if(!AU.co){msg(t('gf_need'));$('#au-co').focus();return}
+      if(auPrevHost()){toCode('google');return}
+      busy(true,gf);try{const r=await sbCall('otp',{email:AU.mail,create_user:false});busy(false,gf);
+        if(r.ok||r.st===429&&AU.sent===AU.mail){AU.sent=AU.mail;toCode('google')}else msg(auErr(r))}
+      catch(e){busy(false,gf);if(e&&e.name==='AbortError'){AU.sent=AU.mail;toCode('google');msg(t('au_code_slow'),true);return}msg(t('au_err_net'))}};
+    $('#au-co').onkeydown=e=>{if(e.key==='Enter')gf.click()};
+    $('#au-gfx').onclick=async()=>{if(AU.busy)return;if(RM()){busy(true);try{await syRpc('gh_known',{})}catch(e){}busy(false);giSet(null);sbPut(null)}AU.mail='';AU.none=false;AU.step='new';route()}}
   const fg=$('#au-forgot');if(fg)fg.onclick=()=>{AU.mail=rd('au-mail').trim()||AU.mail;AU.step='forgot';renderAuth()};
   const tl=$('#au-tologin');if(tl)tl.onclick=()=>{AU.mail=rd('au-mail').trim()||AU.mail;AU.step='in';renderAuth()};
   const fgo=$('#au-fgo');if(fgo)fgo.onclick=async()=>{if(AU.busy)return;const m=rd('au-mail').trim();AU.mail=m;if(!okMail(m)){msg(t('au_bad_mail'));return}
@@ -2738,7 +2763,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       if(r.ok){const v=AU.tmp;AU.tmp=null;done(v)}else msg(/same|different/i.test(JSON.stringify(r.j))?t('au_pw_same'):auErr(r))}
     catch(e){busy(false,np);msg(t('au_err_net'))}};
   const rs=$('#au-resend');if(rs)rs.onclick=async()=>{if(AU.busy)return;if(auPrevHost()){msg(t('au_sent'),true);return}const ok=await sendAgain(rs);if(ok!==false)msg(t('au_sent'),true)};
-  const bk=$('#au-back');if(bk)bk.onclick=()=>{AU.step=AU.vt==='recovery'?'forgot':(AU.from||'in');renderAuth()};
+  const bk=$('#au-back');if(bk)bk.onclick=()=>{AU.step=AU.vt==='recovery'?'forgot':AU.vt==='google'?'gfin':(AU.from||'in');renderAuth()};
   [['au-pw1','au-login'],['au-pw2','au-create'],['au-pw2','au-npgo'],['au-mail','au-fgo']].forEach(([f,bn])=>{const e=$('#'+f),b=$('#'+bn);if(e&&b)e.addEventListener('keydown',ev=>{if(ev.key==='Enter')b.click()})})}
 /* ---------- accueil ---------- */
 function renderOnb(){
