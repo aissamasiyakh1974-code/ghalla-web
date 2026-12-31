@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghalla · Politique de confidentialité</title>
+<meta name="description" content="Quelles données Ghalla enregistre, où elles sont gardées, qui peut les voir et comment les faire effacer.">
+<link rel="icon" type="image/svg+xml" href="img/ghalla-logo.svg">
+<style>
+:root{--deep:#0b3d2c;--mint:#a9f2bf;--rasp:#c2185b;--cream:#f6f1ea;--ink:#13241d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--deep);color:#fff}.in{max-width:760px;margin:0 auto;padding:18px 22px}
+header .in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}header img{width:34px;height:34px;border-radius:9px}
+select{margin-inline-start:auto;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--mint);background:transparent;color:#fff}select option{color:#13241d}
+main{padding-bottom:60px!important}h1{font-size:32px;line-height:1.2;margin:28px 0 4px}h2{font-size:20px;margin:32px 0 6px}p,ul{margin:0 0 12px}ul{padding-inline-start:22px}li{margin-bottom:6px}
+.d{opacity:.75}main a{color:var(--rasp);font-weight:600;overflow-wrap:anywhere}article[hidden]{display:none}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="./"><img src="img/ghalla-logo.svg" alt="">Ghalla</a>
+<select id="l" aria-label="Langue"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option></select></div></header>
+<main class="in" id="m"></main>
+<script>
+const M='<a href="mailto:ghallaapk@gmail.com"><bdi dir="ltr">ghallaapk@gmail.com</bdi></a>',G='<a href="https://developers.google.com/terms/api-services-user-data-policy"><bdi dir="ltr">Google API Services User Data Policy</bdi></a>';
+const T={
+fr:['Politique de confidentialité','Dernière mise à jour : 31 décembre 2026',[
+['Qui sommes-nous',`<p>Ghalla est une application de suivi de récolte, proposée sous le nom <b>Agro Development Solutions</b>, au Maroc. Pour toute question sur vos données : ${M}.</p>`],
+['Ce que nous enregistrons',`<ul><li><b>Compte du propriétaire :</b> email, nom, nom de l'exploitation et mot de passe. Le mot de passe est chiffré : nous ne pouvons pas le lire.</li><li><b>Si vous entrez avec Google :</b> votre nom, votre email et votre photo de profil. Nous ne voyons ni votre mot de passe Google, ni vos emails, ni vos contacts.</li><li><b>Comptes de l'équipe :</b> le nom, le code (chiffré) et les pages permises, choisis par le propriétaire.</li><li><b>Données de la ferme :</b> fermes, serres, récoltes, déchets, prix, logo et réglages.</li><li><b>Sécurité :</b> après un code d'équipe incorrect, l'adresse internet de l'appareil, pour bloquer les essais répétés.</li></ul>`],
+['À quoi elles servent','<p>Seulement à faire fonctionner Ghalla : ouvrir votre compte, enregistrer vos récoltes, les montrer sur vos téléphones et protéger l\'accès. Pas de publicité, et nous ne vendons ni ne louons vos données.</p>'],
+['Qui peut les voir','<p>Le propriétaire voit tout. Les membres de l\'équipe voient les pages choisies par le propriétaire, mais leur téléphone reçoit les données de la ferme. Les autres fermes ne voient rien. Nous pouvons accéder à la base pour réparer un problème ou répondre à votre demande.</p>'],
+['Nos prestataires','<p>Supabase garde les comptes et les données (Francfort, Allemagne). Brevo envoie les codes par email. Google sert à la connexion si vous la choisissez. GitHub, Google Fonts et Cloudflare livrent le site et reçoivent, comme tout site, l\'adresse internet de votre appareil. Vos données peuvent donc être traitées hors de votre pays.</p>'],
+['Sur votre appareil','<p>L\'application garde une copie de vos données sur votre téléphone ou votre navigateur, pour fonctionner sans internet. « Déconnexion » l\'efface, sauf les saisies pas encore envoyées.</p>'],
+['Combien de temps','<p>Tant que votre compte existe. Quand un jour est modifié ou effacé, son ancien contenu est gardé pour pouvoir réparer une erreur, jusqu\'à la suppression du compte.</p>'],
+['Vos droits et la suppression',`<p>Vous pouvez demander à voir, corriger, recevoir ou effacer vos données. Pour supprimer votre compte et toutes les données de votre ferme, écrivez à ${M} depuis l'email du compte. Nous le faisons sous 30 jours. Les membres d'une équipe s'adressent d'abord au propriétaire de la ferme.</p>`],
+['Données reçues de Google',`<p>L'utilisation par Ghalla des informations reçues des API Google respecte la ${G}, y compris les exigences d'utilisation limitée (Limited Use).</p>`],
+['Changements','<p>Si cette page change, la nouvelle date est écrite en haut.</p>']]],
+ar:['سياسة الخصوصية','آخر تحديث: 31 دجنبر 2026',[
+['من نحن',`<p>غلة (Ghalla) تطبيق لتتبع الإنتاج الفلاحي، يُقدَّم باسم <bdi dir="ltr"><b>Agro Development Solutions</b></bdi> في المغرب. لأي سؤال حول بياناتك: ${M}.</p>`],
+['ما الذي نسجله',`<ul><li><b>حساب المالك:</b> البريد الإلكتروني، الاسم، اسم الضيعة وكلمة السر. كلمة السر مشفرة ولا يمكننا قراءتها.</li><li><b>إذا دخلت بحساب Google:</b> اسمك وبريدك وصورة حسابك. لا نرى كلمة سر Google ولا رسائلك ولا جهات اتصالك.</li><li><b>حسابات الفريق:</b> الاسم والكود (مشفر) والصفحات المسموحة، ويختارها المالك.</li><li><b>بيانات الضيعة:</b> الضيعات والبيوت المغطاة والإنتاج والفاقد والأثمنة والشعار والإعدادات.</li><li><b>الحماية:</b> بعد إدخال كود فريق خاطئ، عنوان الإنترنت للجهاز، لمنع المحاولات المتكررة.</li></ul>`],
+['لماذا نستعملها','<p>فقط لتشغيل غلة: فتح حسابك، تسجيل إنتاجك، إظهاره على هواتفك وحماية الدخول. لا إعلانات، ولا نبيع بياناتك ولا نؤجرها.</p>'],
+['من يمكنه رؤيتها','<p>المالك يرى كل شيء. أعضاء الفريق يرون الصفحات التي اختارها المالك، لكن هواتفهم تستقبل بيانات الضيعة. الضيعات الأخرى لا ترى شيئا. يمكننا الدخول إلى قاعدة البيانات لإصلاح مشكل أو للرد على طلبك.</p>'],
+['مقدمو الخدمات','<p>Supabase يحفظ الحسابات والبيانات (فرانكفورت، ألمانيا). Brevo يرسل الأكواد بالبريد. Google يُستعمل للدخول إذا اخترته. وتوصل GitHub وGoogle Fonts وCloudflare الموقع، وتستقبل كأي موقع عنوان الإنترنت لجهازك. لذلك يمكن أن تُعالج بياناتك خارج بلدك.</p>'],
+['على جهازك','<p>يحتفظ التطبيق بنسخة من بياناتك على هاتفك أو متصفحك ليعمل بدون إنترنت. «تسجيل الخروج» يمسحها، إلا الإدخالات التي لم تُرسل بعد.</p>'],
+['مدة الحفظ','<p>ما دام حسابك موجودا. عند تعديل يوم أو مسحه، يُحفظ محتواه القديم لإصلاح الأخطاء، إلى أن يُحذف الحساب.</p>'],
+['حقوقك والحذف',`<p>يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو استلامها أو مسحها. لحذف حسابك وكل بيانات ضيعتك، راسلنا على ${M} من بريد الحساب. ننفذ ذلك خلال 30 يوما. أعضاء الفريق يتواصلون أولا مع مالك الضيعة.</p>`],
+['البيانات المستلمة من Google',`<p>استعمال غلة للمعلومات المستلمة من واجهات Google يحترم ${G}، بما فيها شروط الاستعمال المحدود (Limited Use).</p>`],
+['التغييرات','<p>إذا تغيرت هذه الصفحة، يُكتب التاريخ الجديد في الأعلى.</p>']]],
+en:['Privacy policy','Last updated: 31 December 2026',[
+['Who we are',`<p>Ghalla is a harvest tracking app, offered under the name <b>Agro Development Solutions</b>, in Morocco. For any question about your data: ${M}.</p>`],
+['What we store',`<ul><li><b>Owner account:</b> email, name, farm name and password. The password is hashed: we can't read it.</li><li><b>If you sign in with Google:</b> your name, email and profile picture. We don't see your Google password, your emails or your contacts.</li><li><b>Team accounts:</b> the name, the code (hashed) and the allowed pages, chosen by the owner.</li><li><b>Farm data:</b> farms, greenhouses, harvests, waste, prices, logo and settings.</li><li><b>Security:</b> after a wrong team code, the device's internet address, to block repeated tries.</li></ul>`],
+['What we use it for','<p>Only to run Ghalla: open your account, save your harvests, show them on your phones and protect access. No advertising, and we don\'t sell or rent your data.</p>'],
+['Who can see it','<p>The owner sees everything. Team members see the pages the owner chose, but their phone receives the farm\'s data. Other farms see nothing. We can access the database to fix a problem or answer your request.</p>'],
+['Our providers','<p>Supabase keeps the accounts and data (Frankfurt, Germany). Brevo sends the email codes. Google is used for sign-in if you choose it. GitHub, Google Fonts and Cloudflare deliver the site and, like any site, receive your device\'s internet address. Your data may therefore be processed outside your country.</p>'],
+['On your device','<p>The app keeps a copy of your data on your phone or browser so it works without internet. Signing out erases it, except entries not sent yet.</p>'],
+['How long','<p>As long as your account exists. When a day is changed or deleted, its earlier content is kept so a mistake can be repaired, until the account is deleted.</p>'],
+['Your rights and deletion',`<p>You can ask to see, correct, receive or erase your data. To delete your account and all your farm's data, write to ${M} from the account's email. We do it within 30 days. Team members should first contact the farm owner.</p>`],
+['Data received from Google',`<p>Ghalla's use of information received from Google APIs will adhere to the ${G}, including the Limited Use requirements.</p>`],
+['Changes','<p>If this page changes, the new date is written at the top.</p>']]],
+es:['Política de privacidad','Última actualización: 31 de diciembre de 2026',[
+['Quiénes somos',`<p>Ghalla es una aplicación de seguimiento de cosecha, ofrecida con el nombre <b>Agro Development Solutions</b>, en Marruecos. Para cualquier pregunta sobre sus datos: ${M}.</p>`],
+['Qué guardamos',`<ul><li><b>Cuenta del propietario:</b> correo, nombre, nombre de la explotación y contraseña. La contraseña está cifrada: no podemos leerla.</li><li><b>Si entra con Google:</b> su nombre, correo y foto de perfil. No vemos su contraseña de Google, sus correos ni sus contactos.</li><li><b>Cuentas del equipo:</b> el nombre, el código (cifrado) y las páginas permitidas, elegidos por el propietario.</li><li><b>Datos de la finca:</b> fincas, invernaderos, cosechas, mermas, precios, logotipo y ajustes.</li><li><b>Seguridad:</b> tras un código de equipo incorrecto, la dirección de internet del aparato, para bloquear intentos repetidos.</li></ul>`],
+['Para qué sirven','<p>Solo para que Ghalla funcione: abrir su cuenta, guardar sus cosechas, mostrarlas en sus teléfonos y proteger el acceso. Sin publicidad, y no vendemos ni alquilamos sus datos.</p>'],
+['Quién puede verlos','<p>El propietario lo ve todo. Los miembros del equipo ven las páginas elegidas por el propietario, pero su teléfono recibe los datos de la finca. Las demás fincas no ven nada. Podemos acceder a la base para reparar un problema o responder a su solicitud.</p>'],
+['Nuestros proveedores','<p>Supabase guarda las cuentas y los datos (Fráncfort, Alemania). Brevo envía los códigos por correo. Google se usa para entrar si usted lo elige. GitHub, Google Fonts y Cloudflare sirven el sitio y, como en cualquier sitio, reciben la dirección de internet de su aparato. Sus datos pueden tratarse, por tanto, fuera de su país.</p>'],
+['En su aparato','<p>La aplicación guarda una copia de sus datos en su teléfono o navegador para funcionar sin internet. Al cerrar sesión se borra, salvo los registros aún no enviados.</p>'],
+['Cuánto tiempo','<p>Mientras exista su cuenta. Cuando se cambia o borra un día, su contenido anterior se conserva para poder reparar un error, hasta que se elimine la cuenta.</p>'],
+['Sus derechos y la eliminación',`<p>Puede pedir ver, corregir, recibir o borrar sus datos. Para eliminar su cuenta y todos los datos de su finca, escriba a ${M} desde el correo de la cuenta. Lo hacemos en un plazo de 30 días. Los miembros del equipo se dirigen primero al propietario.</p>`],
+['Datos recibidos de Google',`<p>El uso por Ghalla de la información recibida de las API de Google cumple la ${G}, incluidos los requisitos de uso limitado (Limited Use).</p>`],
+['Cambios','<p>Si esta página cambia, la nueva fecha se escribe arriba.</p>']]],
+pt:['Política de privacidade','Última atualização: 31 de dezembro de 2026',[
+['Quem somos',`<p>O Ghalla é uma aplicação de acompanhamento de colheita, oferecida com o nome <b>Agro Development Solutions</b>, em Marrocos. Para qualquer questão sobre os seus dados: ${M}.</p>`],
+['O que guardamos',`<ul><li><b>Conta do proprietário:</b> email, nome, nome da exploração e palavra-passe. A palavra-passe está cifrada: não a conseguimos ler.</li><li><b>Se entrar com o Google:</b> o seu nome, email e foto de perfil. Não vemos a sua palavra-passe Google, os seus emails nem os seus contactos.</li><li><b>Contas da equipa:</b> o nome, o código (cifrado) e as páginas permitidas, escolhidos pelo proprietário.</li><li><b>Dados da exploração:</b> explorações, estufas, colheitas, perdas, preços, logótipo e definições.</li><li><b>Segurança:</b> após um código de equipa errado, o endereço de internet do aparelho, para bloquear tentativas repetidas.</li></ul>`],
+['Para que servem','<p>Só para o Ghalla funcionar: abrir a sua conta, guardar as suas colheitas, mostrá-las nos seus telefones e proteger o acesso. Sem publicidade, e não vendemos nem alugamos os seus dados.</p>'],
+['Quem os pode ver','<p>O proprietário vê tudo. Os membros da equipa veem as páginas escolhidas pelo proprietário, mas o telefone deles recebe os dados da exploração. As outras explorações não veem nada. Podemos aceder à base para reparar um problema ou responder ao seu pedido.</p>'],
+['Os nossos prestadores','<p>O Supabase guarda as contas e os dados (Frankfurt, Alemanha). O Brevo envia os códigos por email. O Google serve para entrar, se o escolher. O GitHub, o Google Fonts e a Cloudflare entregam o site e, como em qualquer site, recebem o endereço de internet do seu aparelho. Os seus dados podem, por isso, ser tratados fora do seu país.</p>'],
+['No seu aparelho','<p>A aplicação guarda uma cópia dos seus dados no telefone ou navegador para funcionar sem internet. Terminar a sessão apaga-a, exceto os registos ainda não enviados.</p>'],
+['Quanto tempo','<p>Enquanto a sua conta existir. Quando um dia é alterado ou apagado, o conteúdo anterior é guardado para se poder reparar um erro, até à eliminação da conta.</p>'],
+['Os seus direitos e a eliminação',`<p>Pode pedir para ver, corrigir, receber ou apagar os seus dados. Para eliminar a sua conta e todos os dados da sua exploração, escreva para ${M} a partir do email da conta. Fazemo-lo no prazo de 30 dias. Os membros da equipa contactam primeiro o proprietário.</p>`],
+['Dados recebidos do Google',`<p>O uso pelo Ghalla das informações recebidas das API do Google respeita a ${G}, incluindo os requisitos de utilização limitada (Limited Use).</p>`],
+['Alterações','<p>Se esta página mudar, a nova data é escrita no topo.</p>']]]};
+const s=document.getElementById('l');function show(k){const [h,d,L]=T[k];document.documentElement.lang=k;document.documentElement.dir=k==='ar'?'rtl':'ltr';document.title='Ghalla · '+h;s.value=k;
+  document.getElementById('m').innerHTML=`<h1>${h}</h1><p class="d">${d}</p>`+L.map(([a,b])=>`<h2>${a}</h2>${b}`).join('')}
+let k='fr';try{k=new URLSearchParams(location.search).get('l')||localStorage.getItem('ghalla.site.lang')||(navigator.language||'fr').slice(0,2)}catch(e){}show(T[k]?k:'fr');
+s.onchange=()=>{show(s.value);try{localStorage.setItem('ghalla.site.lang',s.value)}catch(e){}};
+</script>
+</body>
+</html>
