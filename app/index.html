@@ -468,6 +468,7 @@ html[dir=rtl] .pv-scale{transform-origin:top right}
 .cdl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
 .cdl li::before{content:"○";margin-inline-end:6px}.cdl li.ok{font-weight:700}.cdl li.ok::before{content:"✓"}
 .cdl li:not(.ok){opacity:.75}
+.cdg{width:100%}
 .au-gen{width:100%;margin-top:10px}.au-genn{margin:8px 0 0;font-size:14px;font-weight:700}.au-genn[hidden]{display:none}
 .cdr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:10px 0 14px}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
@@ -1636,7 +1637,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 01:39';
+window.GHALLA_BUILD='31/12 01:44';
 {
 /* ---------- textes ---------- */
 const L={
@@ -2486,7 +2487,7 @@ function renderUsers(top){
   const form=(pre,u)=>`<div class="row"><div class="field"><label for="${pre}-n">${esc(t('u_name'))}</label><input id="${pre}-n" value="${esc(u?u.name:'')}" maxlength="40"></div>
     ${codeIn(pre+'-p',t(u?'u_newpin':'u_pin'),'new-password')}
     ${codeIn(pre+'-p2',t('u_pin2'),'new-password')}</div>
-    <div class="cdr">${codeTips(pre+'-p')}<button class="btn ghost" type="button" data-gen="${pre}-p">${esc(t('cd_gen'))}</button></div>
+    <div class="cdr">${codeTips(pre+'-p')}<button class="btn sec cdg" type="button" data-gen="${pre}-p">${esc(t('cd_gen'))}</button></div>
     ${us.length||u||ownerSess()?`<div class="roles" role="radiogroup" aria-label="${esc(t('u_role_t'))}">${[['u','u_role_u','u_role_u_s'],['v','u_role_v','u_role_v_s']].concat(u&&u.admin||!ownerSess()?[['o','u_role_o','u_role_o_s']]:[]).map(([k,l,d])=>`<label class="role"><input type="radio" name="${pre}-r" value="${k}"${(u?roleOf(u):'u')===k?' checked':''}><span><b>${esc(t(l))}</b><small>${esc(t(d))}</small></span></label>`).join('')}</div>
     <div class="pg-w" id="${pre}-w"${u&&roleOf(u)!=='u'?' hidden':''}><div class="note" style="margin:0 0 4px">${esc(t('u_pages'))}</div>${pgBoxes(pre,u)}</div>`:''}`;
   $('#app').innerHTML=top+`<section class="card"><h2>${esc(t('u_title'))}</h2><p class="note" style="margin:0 0 12px">${esc(t(RM()?'u_help_rm':us.length?'u_help':'u_first'))}</p>
@@ -2494,7 +2495,7 @@ function renderUsers(top){
      <span style="margin-inline-start:auto;display:flex;gap:8px"><button class="btn ghost" type="button" data-act="ued">${esc(t('u_edit'))}</button><button class="btn danger" type="button" data-act="udel">${esc(t('u_del'))}</button></span></div>
      ${uEdit===u.id?`<div class="ued">${form('e',u)}<div class="row"><button class="btn" type="button" data-act="usave">${esc(t('u_save'))}</button><button class="btn ghost" type="button" data-act="ucan">${esc(t('u_cancel'))}</button></div></div>`
        :`<div class="note" style="margin:0">${esc(u.admin?t('u_role_o_s'):u.view?t('u_role_v_s'):(u.pages||[]).map(k=>t(NAV[k])).join(' · ')||'—')}</div>`}</div>`).join('')}</div></section>
-  <section class="card"><h2>${esc(t(us.length?'u_add':'u_role_a'))}</h2>${form('n',null)}<div class="row" style="margin-top:8px"><button class="btn" type="button" id="u-add">${esc(t(us.length?'u_add':'u_save'))}</button></div>
+  <section class="card"><h2>${esc(t(us.length||RM()?'u_add':'u_role_a'))}</h2>${form('n',null)}<div class="row" style="margin-top:8px"><button class="btn" type="button" id="u-add">${esc(t(us.length||RM()?'u_add':'u_save'))}</button></div>
    <p class="note">${esc(t(RM()?'u_note_rm':'u_note'))}</p><p class="msg" id="u-msg" role="status"></p></section>
   ${us.length&&!RM()?`<section class="card"><h2>${esc(t('rc_t'))}</h2><p class="note" style="margin:0 0 8px">${esc(t('rc_help'))}</p><p style="margin:0 0 12px;font-weight:700">${esc(t(recOf()?'rc_has':'rc_none'))}</p><button class="btn${recOf()?' ghost':''}" type="button" id="rc-mk">${esc(t(recOf()?'rc_new':'rc_make'))}</button><p class="msg" id="rc-msg" role="status"></p></section>`:''}
   <section class="card"><h2>${esc(t('u_lim_t'))}</h2><ul class="lims">${(RM()?['u_lim1_rm','u_lim2_rm','u_lim3_rm']:['u_lim1','u_lim2','u_lim3','u_lim4']).map(k=>`<li>${esc(t(k))}</li>`).join('')}</ul></section>`;
