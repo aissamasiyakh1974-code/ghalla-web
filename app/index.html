@@ -1638,7 +1638,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 02:48';
+window.GHALLA_BUILD='31/12 03:09';
 {
 /* ---------- textes ---------- */
 const L={
@@ -2661,7 +2661,8 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       if(!r.ok||!(r.j.external&&r.j.external.google)){msg(t('au_err_g'));return}
       if(RM())giSet(AU.step==='new'?'new':'in');
       const nat=auNative();const ch=nat?await auPkce():'';
-      location.href=SB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(nat?AU_BACK:location.origin+location.pathname)+(nat?'&code_challenge='+ch+'&code_challenge_method=s256':'')}
+      /* prompt=select_account : sans lui, la page de choix de Google ne réagit plus au clic (constaté le 31/12/2026) */
+      location.href=SB.url+'/auth/v1/authorize?provider=google&prompt=select_account&redirect_to='+encodeURIComponent(nat?AU_BACK:location.origin+location.pathname)+(nat?'&code_challenge='+ch+'&code_challenge_method=s256':'')}
     catch(e){busy(false,g);offline(enter)}};
   const dm=$('#au-demo');if(dm)dm.onclick=()=>{makeDemo('');document.body.classList.remove('bare');location.hash='#tableau';route()};
   const tm=$('#au-team');if(tm)tm.onclick=()=>{AU.step='staff';renderAuth()};
