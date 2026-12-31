@@ -461,6 +461,14 @@ html[dir=rtl] .pv-scale{transform-origin:top right}
 .lockc{width:min(440px,100%);display:flex;flex-direction:column;gap:16px}
 .lockc h1{font-size:22px}
 .lockc .field{flex:none}
+/* codes: show button, live rules, suggestion */
+.cdw{position:relative}.cdw input{width:100%;padding-inline-end:48px;text-align:start}
+.cde{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:inherit;opacity:.7;cursor:pointer;border-radius:8px}
+.cde .ic{width:18px;height:18px}
+.cdl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.cdl li::before{content:"○";margin-inline-end:6px}.cdl li.ok{font-weight:700}.cdl li.ok::before{content:"✓"}
+.cdl li:not(.ok){opacity:.75}
+.cdr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:10px 0 14px}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .ubtn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer;min-height:96px}
 .ubtn[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
@@ -1627,7 +1635,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 01:18';
+window.GHALLA_BUILD='31/12 01:29';
 {
 /* ---------- textes ---------- */
 const L={
@@ -1970,6 +1978,12 @@ Object.assign(L.ar,{"sy_ok": "مسجل على الأنترنيت، فالحسا�
 Object.assign(L.en,{"sy_ok": "Saved online, in your farm's account.", "sy_wait": "Saved on this phone, waiting for internet", "sy_need_net": "Can't reach the server. Check the internet and try again.", "sy_out": "Your session has ended. Enter your name and code.", "sy_owner": "Only the owner can change this.", "sy_nofarm": "The owner hasn't created the farm yet.", "tm_wait": "Too many tries. Try again later, or ask the owner for a new code.", "u_pin_rm": "Code (6 digits)", "u_newpin_rm": "New code (empty: keep the old one)", "u_code6": "The code must have 6 digits.", "u_code_weak": "This code is too easy. Choose 6 other digits.", "u_max": "100 accounts at most.", "u_help_rm": "Add the people on your team. Each one signs in on their own phone, with their name and code, and sees only the pages you choose.", "u_note_rm": "Give each person their exact name and code. If they forget it, write a new code here.", "u_lim1_rm": "Each name is unique across Ghalla: two people can't have the same one.", "u_lim2_rm": "A new code, or deleting the account, signs out that person's phones as soon as they are online.", "u_lim3_rm": "A page you didn't choose is hidden, but the phone still receives the farm's data. Give accounts only to people you trust."});
 Object.assign(L.es,{"sy_ok": "Guardado en línea, en la cuenta de su explotación.", "sy_wait": "Guardado en este teléfono, esperando internet", "sy_need_net": "Sin conexión con el servidor. Compruebe internet e inténtelo de nuevo.", "sy_out": "Su sesión ha terminado. Escriba su nombre y su código.", "sy_owner": "Solo el propietario puede cambiar esto.", "sy_nofarm": "El propietario aún no ha creado la finca.", "tm_wait": "Demasiados intentos. Inténtelo más tarde o pida un código nuevo al propietario.", "u_pin_rm": "Código (6 cifras)", "u_newpin_rm": "Código nuevo (vacío: mantener el anterior)", "u_code6": "El código debe tener 6 cifras.", "u_code_weak": "Este código es demasiado fácil. Elija otras 6 cifras.", "u_max": "100 cuentas como máximo.", "u_help_rm": "Añada a las personas de su equipo. Cada una entra desde su propio teléfono, con su nombre y su código, y ve solo las páginas elegidas.", "u_note_rm": "Dé a cada persona su nombre exacto y su código. Si lo olvida, escriba aquí un código nuevo.", "u_lim1_rm": "Cada nombre es único en todo Ghalla: dos personas no pueden tener el mismo.", "u_lim2_rm": "Un código nuevo, o borrar la cuenta, cierra la sesión en los teléfonos de esa persona en cuanto tienen internet.", "u_lim3_rm": "Una página no elegida queda oculta, pero el teléfono recibe igualmente los datos de la finca. Dé cuentas solo a personas de confianza."});
 Object.assign(L.pt,{"sy_ok": "Guardado online, na conta da sua exploração.", "sy_wait": "Guardado neste telefone, à espera de internet", "sy_need_net": "Sem ligação ao servidor. Verifique a internet e tente de novo.", "sy_out": "A sua sessão terminou. Escreva o seu nome e o seu código.", "sy_owner": "Só o proprietário pode mudar isto.", "sy_nofarm": "O proprietário ainda não criou a exploração.", "tm_wait": "Demasiadas tentativas. Tente mais tarde ou peça um novo código ao proprietário.", "u_pin_rm": "Código (6 dígitos)", "u_newpin_rm": "Novo código (vazio: manter o antigo)", "u_code6": "O código deve ter 6 dígitos.", "u_code_weak": "Este código é demasiado fácil. Escolha outros 6 dígitos.", "u_max": "100 contas no máximo.", "u_help_rm": "Adicione as pessoas da sua equipa. Cada uma entra no seu próprio telefone, com o seu nome e código, e vê só as páginas escolhidas.", "u_note_rm": "Dê a cada pessoa o seu nome exato e o seu código. Se o esquecer, escreva aqui um novo código.", "u_lim1_rm": "Cada nome é único em todo o Ghalla: duas pessoas não podem ter o mesmo.", "u_lim2_rm": "Um novo código, ou apagar a conta, termina a sessão nos telefones dessa pessoa assim que tiverem internet.", "u_lim3_rm": "Uma página não escolhida fica oculta, mas o telefone recebe na mesma os dados da exploração. Dê contas só a pessoas de confiança."});
+/* strong codes */
+Object.assign(L.fr,{"u_pin": "Code", "u_newpin": "Nouveau code (vide : garder l'ancien)", "u_pinrule": "Le code doit avoir 8 caractères ou plus, sans espace, avec une majuscule, un chiffre et un signe (- . ! @).", "u_pin2": "Confirmer le code", "u_pinmis": "Les deux codes ne sont pas pareils.", "cd_len": "8 caractères ou plus, sans espace", "cd_up": "Une majuscule", "cd_num": "Un chiffre", "cd_sym": "Un signe : - . ! @", "cd_gen": "Proposer un code", "cd_show": "Afficher", "pw_rule": "Le mot de passe doit avoir 8 à 32 caractères, sans espace, avec une majuscule, un chiffre et un signe (- . ! @)."});
+Object.assign(L.ar,{"u_pin": "الكود", "u_newpin": "كود جديد (خاوي: يبقى القديم)", "u_pinrule": "الكود خاصو 8 ديال الحروف ولا كثر، بلا فراغ، وفيه حرف كبير (A-Z) ورقم وعلامة (- . ! @).", "u_pin2": "عاود الكود", "u_pinmis": "الكودات ماشي بحال بحال.", "cd_len": "8 ولا كثر، بلا فراغ", "cd_up": "حرف كبير (A-Z)", "cd_num": "رقم", "cd_sym": "علامة: - . ! @", "cd_gen": "اقترح عليا كود", "cd_show": "بين", "pw_rule": "كلمة السر خاصها من 8 حتى 32 حرف، بلا فراغ، وفيها حرف كبير (A-Z) ورقم وعلامة (- . ! @)."});
+Object.assign(L.en,{"u_pin": "Code", "u_newpin": "New code (empty: keep the old one)", "u_pinrule": "The code needs 8 characters or more, no space, with a capital letter, a digit and a sign (- . ! @).", "u_pin2": "Confirm the code", "u_pinmis": "The two codes don't match.", "cd_len": "8 characters or more, no space", "cd_up": "A capital letter", "cd_num": "A digit", "cd_sym": "A sign: - . ! @", "cd_gen": "Suggest a code", "cd_show": "Show", "pw_rule": "The password needs 8 to 32 characters, no space, with a capital letter, a digit and a sign (- . ! @)."});
+Object.assign(L.es,{"u_pin": "Código", "u_newpin": "Código nuevo (vacío: mantener el anterior)", "u_pinrule": "El código debe tener 8 caracteres o más, sin espacios, con una mayúscula, una cifra y un signo (- . ! @).", "u_pin2": "Confirmar el código", "u_pinmis": "Los dos códigos no coinciden.", "cd_len": "8 caracteres o más, sin espacios", "cd_up": "Una mayúscula", "cd_num": "Una cifra", "cd_sym": "Un signo: - . ! @", "cd_gen": "Proponer un código", "cd_show": "Mostrar", "pw_rule": "La contraseña debe tener de 8 a 32 caracteres, sin espacios, con una mayúscula, una cifra y un signo (- . ! @)."});
+Object.assign(L.pt,{"u_pin": "Código", "u_newpin": "Novo código (vazio: manter o antigo)", "u_pinrule": "O código deve ter 8 caracteres ou mais, sem espaços, com uma maiúscula, um algarismo e um sinal (- . ! @).", "u_pin2": "Confirmar o código", "u_pinmis": "Os dois códigos não coincidem.", "cd_len": "8 caracteres ou mais, sem espaços", "cd_up": "Uma maiúscula", "cd_num": "Um algarismo", "cd_sym": "Um sinal: - . ! @", "cd_gen": "Sugerir um código", "cd_show": "Mostrar", "pw_rule": "A palavra-passe deve ter 8 a 32 caracteres, sem espaços, com uma maiúscula, um algarismo e um sinal (- . ! @)."});
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -2143,7 +2157,7 @@ function renderNoFarm(){document.body.classList.add('bare');$('#app').innerHTML=
   $('#sy-rt').onclick=()=>syRun().then(()=>route());$('#sy-ou').onclick=()=>logout()}
 /* team accounts, made by the owner */
 async function syMember(id,v){let r;try{r=await syRpc('gh_member_save',{p_id:id||null,p_name:v.name,p_code:v.p||null,p_role:v.view?'v':'u',p_pages:v.view?[]:v.pages})}catch(e){return'sy_need_net'}
-  if(r.error)return{taken:'u_dup',code:'u_code_weak',name:'u_noname',max:'u_max'}[r.error]||'err_save';await syRun();return null}
+  if(r.error)return{taken:'u_dup',code:'u_pinrule',name:'u_noname',max:'u_max'}[r.error]||'err_save';await syRun();return null}
 async function syMemberDel(id){try{const r=await syRpc('gh_member_del',{p_id:id});if(r.error)return'err_save'}catch(e){return'sy_need_net'}await syRun();return null}
 let syOn=false;function syWatch(){if(syOn)return;syOn=true;addEventListener('online',()=>syRun());document.addEventListener('visibilitychange',()=>{if(!document.hidden)syRun()});setInterval(()=>{if(!document.hidden)syRun()},30000)}
 /* ---------- calculs ---------- */
@@ -2405,10 +2419,22 @@ function logout(){if(RM())authSet(false);setSess(null);draft=null;location.hash=
 const tries={n:0,until:0};
 /* a name belongs to one person only: capitals, accents and extra spaces do not make another name */
 const nameKey=x=>String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+/* a strong code: 8 to 32 characters, no space, with a capital letter, a digit and a sign. The database checks team codes again. */
+const CD_RULES=[['len',p=>p.length>=8&&p.length<=32&&!/\s/.test(p)],['up',p=>/[A-Z]/.test(p)],['num',p=>/[0-9]/.test(p)],['sym',p=>/[^A-Za-z0-9\s]/.test(p)]];
+const codeOK=p=>CD_RULES.every(r=>r[1](p));
+const codeIn=(id,label,ac)=>`<div class="field"><label for="${id}">${esc(label)}</label><div class="cdw"><input id="${id}" type="password" dir="ltr" autocomplete="${ac}" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="32"><button class="cde" type="button" data-cde="${id}" aria-label="${esc(t('cd_show'))}">${icon('eye')}</button></div></div>`;
+const codeTips=id=>`<ul class="cdl" data-tips="${id}">${CD_RULES.map(([k])=>`<li data-r="${k}">${esc(t('cd_'+k))}</li>`).join('')}</ul>`;
+/* an easy-to-read random code: no letter that looks like a digit */
+function codeNew(){const G=['ABCDEFGHJKLMNPQRSTUVWXYZ','abcdefghijkmnpqrstuvwxyz','23456789'],a=new Uint32Array(8);crypto.getRandomValues(a);const c=(g,i)=>G[g][a[i]%G[g].length];
+  return c(0,0)+c(1,1)+c(1,2)+c(2,3)+'-'+c(0,4)+c(1,5)+c(1,6)+c(2,7)}
+const codeSee=(id,on)=>{const f=$('#'+id),b=$(`[data-cde="${id}"]`);if(!f)return;f.type=on?'text':'password';if(b)b.innerHTML=icon(on?'eyeoff':'eye')};
+function bindCodes(){$$('[data-cde]').forEach(b=>b.onclick=()=>codeSee(b.dataset.cde,$('#'+b.dataset.cde).type==='password'));
+  $$('[data-tips]').forEach(u=>{const f=$('#'+u.dataset.tips),up=()=>CD_RULES.forEach(([k,fn])=>u.querySelector(`[data-r="${k}"]`).classList.toggle('ok',fn(f.value)));f.addEventListener('input',up);up()});
+  $$('[data-gen]').forEach(b=>b.onclick=()=>{const c=codeNew();[b.dataset.gen,b.dataset.gen+'2'].forEach(id=>{const f=$('#'+id);f.value=c;f.dispatchEvent(new Event('input'));codeSee(id,true)})})}
 /* name + code, typed by the person. The list of accounts is never shown, and a wrong name and a wrong code give the same answer. */
 const teamForm=()=>`<div class="field"><label for="tm-n">${esc(t('tm_name'))}</label><input id="tm-n" type="text" autocomplete="username" autocapitalize="words" spellcheck="false" maxlength="40"></div>
-    <div class="field"><label for="tm-p">${esc(t('tm_code'))}</label><input id="tm-p" class="pinf" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6"></div>`;
-function bindTeam(btn,msg,done){const n=$('#tm-n'),p=$('#tm-p');
+    ${codeIn('tm-p',t('tm_code'),'current-password')}`;
+function bindTeam(btn,msg,done){bindCodes();const n=$('#tm-n'),p=$('#tm-p');
   const go=()=>{if(!nameKey(n.value)){msg(t('tm_need_n'));n.focus();return}
     if(!p.value.trim()){msg(t('tm_need_p'));p.focus();return}
     if(RM()){if(btn.disabled)return;btn.disabled=true;msg(t('au_wait'));tmLogin(n.value,p.value.trim()).then(e=>{btn.disabled=false;if(!e){done(null);return}msg(t(e==='wait'?'tm_wait':e==='bad'?'tm_bad':'err_save'));p.value='';p.focus()}).catch(()=>{btn.disabled=false;msg(t('sy_need_net'))});return}
@@ -2431,16 +2457,16 @@ function renderRecover(){
   $('#app').innerHTML=head+`<p class="note" style="margin:0">${esc(t('rc_lk_help'))}</p><p class="note" style="margin:0">${esc(t('rc_lk_user'))}</p>
     <div class="field"><label for="rc-n">${esc(t('tm_name'))}</label><input id="rc-n" type="text" autocomplete="username" spellcheck="false" maxlength="40"></div>
     <div class="field"><label for="rc-c">${esc(t('rc_code'))}</label><input id="rc-c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" style="direction:ltr;text-align:center;letter-spacing:.08em;text-transform:uppercase;font-weight:700"></div>
-    <div class="field"><label for="rc-p">${esc(t('u_pin'))}</label><input id="rc-p" class="pinf" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div>
-    <div class="field"><label for="rc-p2">${esc(t('u_pin2'))}</label><input id="rc-p2" class="pinf" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div>
+    ${codeIn('rc-p',t('u_pin'),'new-password')}${codeTips('rc-p')}
+    ${codeIn('rc-p2',t('u_pin2'),'new-password')}
     <button class="btn" id="rc-go" type="button">${esc(t('rc_go'))}</button><p class="msg" id="rc-m" role="status"></p>${back}</section></div>`;
   const msg=(s,k)=>{const m=$('#rc-m');m.textContent=s;m.className='msg '+(k||'')};
-  $('#rc-back').onclick=renderLock;
+  $('#rc-back').onclick=renderLock;bindCodes();
   let busy=false;
   $('#rc-go').onclick=async()=>{if(busy)return;const u=ads.find(x=>nameKey(x.name)===nameKey($('#rc-n').value));if(!nameKey($('#rc-n').value)){msg(t('tm_need_n'),'err');return}
     if(Date.now()<tries.until){msg(t('lk_wait'),'err');return}
     const p=$('#rc-p').value.trim(),p2=$('#rc-p2').value.trim();
-    if(!/^\d{4,6}$/.test(p)){msg(t('u_pinrule'),'err');return}if(p!==p2){msg(t('u_pinmis'),'err');return}
+    if(!codeOK(p)){msg(t('u_pinrule'),'err');return}if(p!==p2){msg(t('u_pinmis'),'err');return}
     if(!u||pinHash(normRec($('#rc-c').value),rec.salt)!==rec.h){tries.n++;if(tries.n>=5){tries.n=0;tries.until=Date.now()+30000;msg(t('lk_wait'),'err')}else msg(t('rc_bad'),'err');return}
     busy=true;const nr=mkRec(),salt=newSalt(),oldU=S.cfg.users,oldR=S.cfg.rec;
     S.cfg.users=usersOf().map(x=>x.id===u.id?Object.assign({},x,{salt,pin:pinHash(p,salt)}):x);S.cfg.rec=nr.rec;msg(t('pending'));
@@ -2452,8 +2478,9 @@ function renderUsers(top){
   const us=usersOf(),me=curUser();
   const pgBoxes=(pre,u)=>`<div class="pgs">${PAGES.map(k=>`<label class="chk"><input type="checkbox" data-pg="${k}" id="${pre}-${k}"${(u?u.pages||[]:['tableau','saisie']).includes(k)?' checked':''}>${esc(t(NAV[k]))}</label>`).join('')}</div>`;
   const form=(pre,u)=>`<div class="row"><div class="field"><label for="${pre}-n">${esc(t('u_name'))}</label><input id="${pre}-n" value="${esc(u?u.name:'')}" maxlength="40"></div>
-    <div class="field" style="flex:0 1 170px"><label for="${pre}-p">${esc(t((u?'u_newpin':'u_pin')+(RM()?'_rm':'')))}</label><input id="${pre}-p" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div>
-    <div class="field" style="flex:0 1 170px"><label for="${pre}-p2">${esc(t('u_pin2'))}</label><input id="${pre}-p2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div></div>
+    ${codeIn(pre+'-p',t(u?'u_newpin':'u_pin'),'new-password')}
+    ${codeIn(pre+'-p2',t('u_pin2'),'new-password')}</div>
+    <div class="cdr">${codeTips(pre+'-p')}<button class="btn ghost" type="button" data-gen="${pre}-p">${esc(t('cd_gen'))}</button></div>
     ${us.length||u||ownerSess()?`<div class="roles" role="radiogroup" aria-label="${esc(t('u_role_t'))}">${[['u','u_role_u','u_role_u_s'],['v','u_role_v','u_role_v_s']].concat(u&&u.admin||!ownerSess()?[['o','u_role_o','u_role_o_s']]:[]).map(([k,l,d])=>`<label class="role"><input type="radio" name="${pre}-r" value="${k}"${(u?roleOf(u):'u')===k?' checked':''}><span><b>${esc(t(l))}</b><small>${esc(t(d))}</small></span></label>`).join('')}</div>
     <div class="pg-w" id="${pre}-w"${u&&roleOf(u)!=='u'?' hidden':''}><div class="note" style="margin:0 0 4px">${esc(t('u_pages'))}</div>${pgBoxes(pre,u)}</div>`:''}`;
   $('#app').innerHTML=top+`<section class="card"><h2>${esc(t('u_title'))}</h2><p class="note" style="margin:0 0 12px">${esc(t(RM()?'u_help_rm':us.length?'u_help':'u_first'))}</p>
@@ -2466,11 +2493,11 @@ function renderUsers(top){
   ${us.length&&!RM()?`<section class="card"><h2>${esc(t('rc_t'))}</h2><p class="note" style="margin:0 0 8px">${esc(t('rc_help'))}</p><p style="margin:0 0 12px;font-weight:700">${esc(t(recOf()?'rc_has':'rc_none'))}</p><button class="btn${recOf()?' ghost':''}" type="button" id="rc-mk">${esc(t(recOf()?'rc_new':'rc_make'))}</button><p class="msg" id="rc-msg" role="status"></p></section>`:''}
   <section class="card"><h2>${esc(t('u_lim_t'))}</h2><ul class="lims">${(RM()?['u_lim1_rm','u_lim2_rm','u_lim3_rm']:['u_lim1','u_lim2','u_lim3','u_lim4']).map(k=>`<li>${esc(t(k))}</li>`).join('')}</ul></section>`;
   const msg=(s,k)=>{const m=$('#u-msg');if(m){m.textContent=s;m.className='msg '+(k||'')}};
-  const bindAdm=pre=>{const w=$('#'+pre+'-w');$$('input[name="'+pre+'-r"]').forEach(r=>r.onchange=()=>{if(w)w.hidden=r.value!=='u'})};bindAdm('n');bindAdm('e');
+  const bindAdm=pre=>{const w=$('#'+pre+'-w');$$('input[name="'+pre+'-r"]').forEach(r=>r.onchange=()=>{if(w)w.hidden=r.value!=='u'})};bindAdm('n');bindAdm('e');bindCodes();
   const read=(pre,u)=>{const name=$('#'+pre+'-n').value.replace(/\s+/g,' ').trim(),p=$('#'+pre+'-p').value.trim(),p2=$('#'+pre+'-p2').value.trim();
     const rr=$('input[name="'+pre+'-r"]:checked'),role=rr?rr.value:'o',admin=role==='o',view=role==='v',pages=$$('#'+pre+'-w [data-pg]').filter(x=>x.checked).map(x=>x.dataset.pg);
     if(!name)return{err:'u_noname'};if(usersOf().some(x=>nameKey(x.name)===nameKey(name)&&(!u||x.id!==u.id)))return{err:'u_dup'};
-    if(!u||p||p2){if(!(RM()?/^\d{6}$/:/^\d{4,6}$/).test(p))return{err:RM()?'u_code6':'u_pinrule'};if(p!==p2)return{err:'u_pinmis'}}
+    if(!u||p||p2){if(!codeOK(p))return{err:'u_pinrule'};if(p!==p2)return{err:'u_pinmis'}}
     if(role==='u'&&!pages.length)return{err:'u_nopg'};return{name,p,admin,view,pages}};
   const commit=async(list,after)=>{const old=S.cfg.users;S.cfg.users=list;msg(t('pending'));
     try{await withRetry(putCfg);after&&after();uEdit=null;draft=null;route();const m=$('#u-msg');if(m)msg(t('u_saved')+' ✓','ok')}catch(e){S.cfg.users=old;msg(errMsg(e),'err')}};
@@ -2563,6 +2590,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="au-links"><button class="lkf" type="button" id="au-resend">${esc(t('au_resend'))}</button><button class="lkf" type="button" id="au-back">${esc(t('au_change'))}</button></div>`}
   else if(AU.step==='newpw'){body=`<h1>${esc(t('au_np_t'))}</h1><p class="au-s">${esc(t('au_np_s'))}</p>
       <div class="field au-pwf"><label for="au-pw1">${esc(t('au_np'))}</label><div class="au-pw"><input id="au-pw1" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw1" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div><div class="field au-pwf"><label for="au-pw2">${esc(t('au_pw2'))}</label><div class="au-pw"><input id="au-pw2" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw2" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div>
+      ${codeTips('au-pw1')}
       <button class="btn au-main" type="button" id="au-npgo">${esc(t('au_np_go'))}</button>`}
   else if(AU.step==='forgot'){body=`<h1>${esc(t('au_fg_t'))}</h1><p class="au-s">${esc(t('au_fg_s'))}</p>
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
@@ -2574,6 +2602,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="field"><label for="au-co">${esc(t('au_co'))}</label><input id="au-co" autocomplete="organization" value="${esc(AU.co)}"></div></div>
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
       <div class="au-2"><div class="field au-pwf"><label for="au-pw1">${esc(t('au_pw'))}</label><div class="au-pw"><input id="au-pw1" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw1" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div><div class="field au-pwf"><label for="au-pw2">${esc(t('au_pw2'))}</label><div class="au-pw"><input id="au-pw2" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw2" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div></div>
+      ${codeTips('au-pw1')}
       <button class="btn au-main" type="button" id="au-create">${esc(t('au_create'))}</button>
       <p class="au-foot">${esc(t('au_have'))} <button class="lkf" type="button" id="au-sw">${esc(t('au_login'))}</button></p>`}
   else{body=`<h1>${esc(t('au_t'))}</h1><p class="au-s">${esc(t('au_s'))}</p>
@@ -2606,12 +2635,13 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
   const tm=$('#au-team');if(tm)tm.onclick=()=>{AU.step='staff';renderAuth()};
   const ow=$('#au-own');if(ow)ow.onclick=()=>{AU.step='in';renderAuth()};
   {const sg=$('#au-sgo');if(sg)bindTeam(sg,msg,u=>{if(!u){AU.step='in';document.body.classList.remove('bare');location.hash='';route();return}authSet(true);ownerSet(false);setSess(u.id);AU.step='in';document.body.classList.remove('bare');location.hash='';route()})}
+  if($('[data-tips]'))bindCodes();
   const sw=$('#au-sw');if(sw)sw.onclick=()=>{AU.step=AU.step==='new'?'in':'new';renderAuth()};
   const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
   const rd=id=>{const e=$('#'+id);return e?e.value:''};
   $$('[data-eye]').forEach(b=>b.onclick=()=>{const f=$('#'+b.dataset.eye);const sh=f.type==='password';f.type=sh?'text':'password';b.innerHTML=icon(sh?'eyeoff':'eye')});
   const toCode=vt=>{AU.vt=vt;AU.from=AU.step;AU.step='code';renderAuth();const f=$('[data-ci="0"]');if(f)f.focus()};
-  const pwPair=()=>{const a=rd('au-pw1'),b=rd('au-pw2');if(a.length<8){msg(t('au_pw_short'));return null}if(a!==b){msg(t('au_pw_diff'));return null}return a};
+  const pwPair=()=>{const a=rd('au-pw1'),b=rd('au-pw2');if(!codeOK(a)){msg(t('pw_rule'));return null}if(a!==b){msg(t('au_pw_diff'));return null}return a};
   /* send (again) the code of this step: sign-up confirmation or password reset */
   const sendAgain=async(el)=>{busy(true,el);try{const r=AU.vt==='recovery'?await sbCall('recover',{email:AU.mail}):await sbCall('resend',{type:'signup',email:AU.mail});busy(false,el);if(!r.ok){msg(auErr(r));return false}return true}
     catch(e){busy(false,el);return null}};
