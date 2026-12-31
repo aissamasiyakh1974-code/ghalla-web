@@ -1637,7 +1637,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 01:44';
+window.GHALLA_BUILD='31/12 02:24';
 {
 /* ---------- textes ---------- */
 const L={
@@ -1991,6 +1991,12 @@ Object.assign(L.ar,{"cd_genpw": "اقترح عليا كلمة السر", "cd_kee
 Object.assign(L.en,{"cd_genpw": "Suggest a password", "cd_keep": "Write this password down before you continue."});
 Object.assign(L.es,{"cd_genpw": "Proponer una contraseña", "cd_keep": "Anote esta contraseña antes de continuar."});
 Object.assign(L.pt,{"cd_genpw": "Sugerir uma palavra-passe", "cd_keep": "Anote esta palavra-passe antes de continuar."});
+/* Google on the sign-in page */
+Object.assign(L.fr,{"au_g_none": "Aucun compte Ghalla avec cet email. Créez d'abord votre compte ici."});
+Object.assign(L.ar,{"au_g_none": "ما كاين حتى حساب ديال Ghalla بهاد الإيميل. صاوب الحساب ديالك هنا الأول."});
+Object.assign(L.en,{"au_g_none": "No Ghalla account with this email. Create your account here first."});
+Object.assign(L.es,{"au_g_none": "No hay ninguna cuenta de Ghalla con este correo. Cree primero su cuenta aquí."});
+Object.assign(L.pt,{"au_g_none": "Não há nenhuma conta Ghalla com este email. Crie primeiro a sua conta aqui."});
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -2138,7 +2144,12 @@ const storeTxt=()=>S.mode==='cloud'?t('store_cloud'):!RM()||!authOk()||!SY.org?t
 function syShow(){const w=$('#when');if(!w)return;let b=$('#sy-tag');if(!b){b=document.createElement('span');b.id='sy-tag';b.className='ro-tag';b.setAttribute('role','status');w.parentNode.appendChild(b)}
   const on=RM()&&!S.demo&&!!SY.org&&syPending()>0&&SY.st==='off';b.hidden=!on;b.textContent=on?t('sy_wait'):'';$$('.sy-store').forEach(x=>{x.textContent=storeTxt()})}
 /* first exchange after signing in: which farm is it, and what is already online */
-async function syLink(){const gen=++SY.gen,r=await sySend(0,[]);if(gen!==SY.gen)return;
+const giGet=()=>{try{return localStorage.getItem('ghalla.gi')}catch(e){return null}},giSet=v=>{try{v?localStorage.setItem('ghalla.gi',v):localStorage.removeItem('ghalla.gi')}catch(e){}};
+async function syLink(){const gen=++SY.gen;
+  /* Google on the sign-in page opens only an account that exists; a new person goes to « Créer un compte » */
+  if(giGet()==='in'&&!tmGet()){const k=await syRpc('gh_known',{});if(gen!==SY.gen)return;if(k.error==='session'){giSet(null);syLost();return}
+    if(k.known===false){giSet(null);sbPut(null);AU.step='new';AU.note=t('au_g_none');return}if(k.error&&k.error!=='setup')throw new Error(k.error)}
+  const r=await sySend(0,[]);if(gen!==SY.gen)return;
   if(r.error==='setup'&&!tmGet()){SY.setup=true;return}if(r.error==='session'){syLost();return}if(r.error)throw new Error(r.error);
   const own=!tmGet(),remote=(r.docs||[]).some(d=>d.id==='config'&&Array.isArray(d.data.farms));
   if(SY.org&&SY.org!==r.org){syStash();S.cfg=null;S.days={};S.xd={}}
@@ -2148,7 +2159,7 @@ async function syLink(){const gen=++SY.gen,r=await sySend(0,[]);if(gen!==SY.gen)
         else{syJ('ghalla.v1.avant',{cfg:S.cfg,days:S.allDays,xd:S.xd});S.cfg=null;S.days={};S.xd={}}}}}
   SY.org=r.org;SY.id=syId();syTake(r);
   if(!S.cfg&&own&&AU.co){S.cfg=newCfg(AU.co);SY.dirty.config=1}
-  AU.co='';syStore();syRun()}
+  AU.co='';giSet(null);syStore();syRun()}
 function syStash(){if(SY.org&&syPending())syJ('ghalla.org.'+SY.org,{v1:{cfg:S.cfg,days:S.allDays,xd:S.xd},sync:{org:SY.org,id:SY.id,rev:SY.rev,srv:SY.srv,dirty:SY.dirty,members:[]}})}
 /* signing out: this phone keeps nothing of the farm, except changes that could not be sent yet */
 function syOut(){if(!RM()||S.demo)return;SY.gen++;syStash();if(SY.org){S.cfg=null;S.days={};S.xd={}}sySet();syStore();SY.st=''}
@@ -2323,7 +2334,8 @@ function route(){EXPL=(S.cfg&&typeof S.cfg.expLabel==='string'&&S.cfg.expLabel.t
   killCharts();{const th=S.cfg?.theme;if(th==='light'||th==='dark')document.documentElement.dataset.theme=th;else delete document.documentElement.dataset.theme}
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $('#sub').textContent=t('sub');document.body.classList.toggle('bare',!S.cfg);
-  if(RM()&&!S.demo){if(!authOk())return renderAuth();if(!syReady())return renderLink();if(!S.cfg&&tmGet())return renderNoFarm()}
+  if(!S.demo&&!authOk())return renderAuth();
+  if(RM()&&!S.demo){if(!syReady())return renderLink();if(!S.cfg&&tmGet())return renderNoFarm()}
   if(!S.cfg){$('#tabs').innerHTML='';return renderOnb()}
   {const co=S.cfg.company||'Ghalla';$('#co').textContent=co;avSet($('#av1'),co);avSet($('#av2'),co);$('#st').textContent=`${S.cfg.farms.length} ${t('farms_n')} · ${serresOf().length} ${t('serres_n')}`}
   if(!S.demo&&!authOk())return renderAuth();
@@ -2611,7 +2623,8 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="au-2"><div class="field au-pwf"><label for="au-pw1">${esc(t('au_pw'))}</label><div class="au-pw"><input id="au-pw1" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw1" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div><div class="field au-pwf"><label for="au-pw2">${esc(t('au_pw2'))}</label><div class="au-pw"><input id="au-pw2" type="password" autocomplete="new-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw2" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div></div>
       ${codeTips('au-pw1')}<button class="btn ghost au-gen" type="button" data-gen="au-pw1" data-gen2="au-pw2">${esc(t('cd_genpw'))}</button><p class="au-genn" hidden>${esc(t('cd_keep'))}</p>
       <button class="btn au-main" type="button" id="au-create">${esc(t('au_create'))}</button>
-      <p class="au-foot">${esc(t('au_have'))} <button class="lkf" type="button" id="au-sw">${esc(t('au_login'))}</button></p>`}
+      <p class="au-foot">${esc(t('au_have'))} <button class="lkf" type="button" id="au-sw">${esc(t('au_login'))}</button></p>
+      <p class="au-foot"><button class="lkf" type="button" id="au-demo">${esc(t('try_demo'))}</button></p>`}
   else{body=`<h1>${esc(t('au_t'))}</h1><p class="au-s">${esc(t('au_s'))}</p>
       <button class="btn ghost au-g" type="button" id="au-google">${GLOGO}<span>${esc(t('au_g'))}</span></button><div class="au-or"><span>${esc(t('au_or'))}</span></div>
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
@@ -2619,15 +2632,15 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <div class="au-fgl"><button class="lkf" type="button" id="au-forgot">${esc(t('au_fg'))}</button></div>
       <button class="btn au-main" type="button" id="au-login">${esc(t('au_login_go'))}</button>
       <p class="au-foot">${esc(t('au_new_q'))} <button class="lkf" type="button" id="au-sw">${esc(t('au_new'))}</button></p>
-      <button class="btn ghost au-staff" type="button" id="au-team">${icon('users')}<span>${esc(t('au_staff'))}</span></button>${RM()?`<p class="au-foot"><button class="lkf" type="button" id="au-demo">${esc(t('try_demo'))}</button></p>`:''}`}
+      <button class="btn ghost au-staff" type="button" id="au-team">${icon('users')}<span>${esc(t('au_staff'))}</span></button>`}
   $('#app').innerHTML=`<div class="auw au-x"><div class="au-fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="au-grid"></span>${Array.from({length:14},(_,i)=>`<em style="--x:${(i*37)%100}%;--d:${8+(i*7)%9}s;--w:${(i*5)%7+1}s;--s:${.5+((i*3)%5)/5}"></em>`).join('')}</div><section class="au-side"><div class="au-brand"><span class="au-logo">${GHLOGO}</span><div><b>Ghalla</b><small class="au-tag">${esc(t('au_hero'))}</small></div></div>
       <div class="au-gw"><table class="au-tb" aria-hidden="true"><thead><tr><th></th>${['S1','S2','S3','S4','S5','S6'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${[['FR',[412,388,455,501,470,523]],['MR',[96,104,88,117,121,109]],['MYR',[64,71,69,80,77,86]],['%',[4.2,3.8,5.1,3.6,4.4,3.9]]].map(([k,v])=>`<tr><td>${k}</td>${v.map(n=>`<td>${n}</td>`).join('')}</tr>`).join('')}</tbody></table><svg class="au-graph" viewBox="0 0 400 150" aria-hidden="true"><defs><linearGradient id="aug" x1="0" x2="1"><stop offset="0" stop-color="#6fd39a"/><stop offset="1" stop-color="#ff6fa1"/></linearGradient><linearGradient id="auf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6fa1" stop-opacity=".35"/><stop offset="1" stop-color="#ff6fa1" stop-opacity="0"/></linearGradient></defs><g class="au-gl">${[30,60,90,120].map(y=>`<line x1="0" x2="400" y1="${y}" y2="${y}"/>`).join('')}</g><path class="au-area" d="M0 130 C40 125 60 110 90 112 S140 90 170 92 S220 60 250 66 S300 40 330 34 S380 18 400 14 V150 H0Z" fill="url(#auf)"/><path class="au-line" d="M0 130 C40 125 60 110 90 112 S140 90 170 92 S220 60 250 66 S300 40 330 34 S380 18 400 14" fill="none" stroke="url(#aug)" stroke-width="4" stroke-linecap="round"/><circle class="au-dot" cx="400" cy="14" r="7"/></svg></div></section>
     <section class="card au-card"><div class="au-top"><select id="au-lg" aria-label="${esc(t('lang'))}">${L}</select></div>${body}
       <p class="msg" id="au-msg" role="status"></p>${auPrevHost()&&AU.step!=='staff'?`<p class="au-prev">${esc(t('au_prev'))}</p>`:''}</section></div>`;
   const msg=(m,ok)=>{const e=$('#au-msg');e.textContent=m||'';e.className='msg '+(ok?'ok':'err')};
   if(AU.note){msg(AU.note);AU.note=''}
-  const enter=()=>{authSet(true);ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
-  const done=(v)=>{sbPut(v);if(RM()){tmPut(null);const md=v.user&&v.user.user_metadata;AU.co=AU.co||md&&md.company||''}ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
+  const enter=()=>{if(!S.cfg){if(AU.step==='in'){msg(t('au_g_none'));return}S.cfg=newCfg(AU.co||'');putCfg().catch(()=>{})}authSet(true);ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
+  const done=(v)=>{sbPut(v);if(RM()){tmPut(null);giSet(null);const md=v.user&&v.user.user_metadata;AU.co=AU.co||md&&md.company||''}ownerSet(true);setSess(null);AU.step='in';document.body.classList.remove('bare');route()};
   const busy=(b,el)=>{AU.busy=b;document.querySelectorAll('.au-card .btn').forEach(x=>x.disabled=b);if(el&&b){el.dataset.lb=el.innerHTML;el.textContent=t('au_wait')}else if(el&&el.dataset.lb)el.innerHTML=el.dataset.lb};
   /* network blocked: on the claude.ai test page keep the preview, elsewhere say the internet is needed */
   const offline=(go)=>{if(auPrevHost())go();else msg(t('au_err_net'))};
@@ -2635,6 +2648,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
   const g=$('#au-google');if(g)g.onclick=async()=>{if(AU.busy)return;if(auPrevHost()){enter();return}busy(true,g);
     try{const r=await sbCall('settings',null,null,'GET');busy(false,g);
       if(!r.ok||!(r.j.external&&r.j.external.google)){msg(t('au_err_g'));return}
+      if(RM())giSet(AU.step==='new'?'new':'in');
       const nat=auNative();const ch=nat?await auPkce():'';
       location.href=SB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(nat?AU_BACK:location.origin+location.pathname)+(nat?'&code_challenge='+ch+'&code_challenge_method=s256':'')}
     catch(e){busy(false,g);offline(enter)}};
