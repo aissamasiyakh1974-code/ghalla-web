@@ -1306,7 +1306,8 @@ body.bare .auw{min-height:100vh}
 .au-card h1{font-size:26px;margin:0}.au-s{margin:-6px 0 4px;color:var(--ink2,#556)}
 .au-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;font-weight:700}
 .au-main{width:100%;min-height:48px}
-.au-home{width:100%;min-height:44px}
+.au-home{align-self:flex-start;min-height:44px;padding:6px 16px}
+@media (min-width:821px){.au-x .au-home{min-height:34px;padding:3px 14px;font-size:13px;margin-top:-6px}}
 .au-g[hidden],.au-gis[hidden]{display:none}.au-gis{display:flex;justify-content:center;min-height:44px;color-scheme:light}
 .au-or{display:flex;align-items:center;gap:10px;color:var(--ink2,#778);font-size:13px}.au-or::before,.au-or::after{content:'';flex:1;height:1px;background:var(--line)}
 .au-code{display:flex;gap:8px;justify-content:space-between}.au-code input{width:100%;max-width:52px;height:56px;text-align:center;font-size:22px;font-weight:800;padding:0}
@@ -1654,7 +1655,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='02/01 05:35';
+window.GHALLA_BUILD='02/01 05:40';
 {
 /* ---------- textes ---------- */
 const L={
@@ -2672,8 +2673,7 @@ function renderAuth(){auKeep();gisHide();document.body.classList.add('bare');$('
   else if(AU.step==='code'){body=`<h1>${esc(t(AU.vt==='recovery'?'au_rc_t':'au_code_t'))}</h1><p class="au-s">${esc(tf('au_code_s',{m:AU.mail}))}</p>
       <div class="au-code" dir="ltr">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="${i+1}" data-ci="${i}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
       <button class="btn au-main" type="button" id="au-verify">${esc(t(AU.vt==='recovery'?'au_rc_go':'au_verify'))}</button>
-      <div class="au-links"><button class="lkf" type="button" id="au-resend">${esc(t('au_resend'))}</button><button class="lkf" type="button" id="au-back">${esc(t('au_change'))}</button></div>
-      <button class="btn ghost au-home" type="button" id="au-home"><span aria-hidden="true">${lang==='ar'?'→':'←'}</span> ${esc(t('au_back_login'))}</button>`}
+      <div class="au-links"><button class="lkf" type="button" id="au-resend">${esc(t('au_resend'))}</button><button class="lkf" type="button" id="au-back">${esc(t('au_change'))}</button></div>`}
   else if(AU.step==='gfin'){body=`<h1>${esc(t('gf_t'))}</h1><p class="au-s">${esc(tf('gf_s',{m:AU.mail}))}</p>
       <div class="field"><label for="au-name">${esc(t('gf_n'))}</label><input id="au-name" autocomplete="name" maxlength="80" value="${esc(AU.name)}"></div>
       <div class="field"><label for="au-co">${esc(t('gf_l'))}</label><input id="au-co" autocomplete="organization" maxlength="80" value="${esc(AU.co)}"></div>
@@ -2707,7 +2707,7 @@ function renderAuth(){auKeep();gisHide();document.body.classList.add('bare');$('
       <button class="btn ghost au-staff" type="button" id="au-team">${icon('users')}<span>${esc(t('au_staff'))}</span></button>`}
   $('#app').innerHTML=`<div class="auw au-x"><div class="au-fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="au-grid"></span>${Array.from({length:14},(_,i)=>`<em style="--x:${(i*37)%100}%;--d:${8+(i*7)%9}s;--w:${(i*5)%7+1}s;--s:${.5+((i*3)%5)/5}"></em>`).join('')}</div><section class="au-side"><div class="au-brand"><span class="au-logo">${GHLOGO}</span><div><b>Ghalla</b><small class="au-tag">${esc(t('au_hero'))}</small></div></div>
       <div class="au-gw"><table class="au-tb" aria-hidden="true"><thead><tr><th></th>${['S1','S2','S3','S4','S5','S6'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${[['FR',[412,388,455,501,470,523]],['MR',[96,104,88,117,121,109]],['MYR',[64,71,69,80,77,86]],['%',[4.2,3.8,5.1,3.6,4.4,3.9]]].map(([k,v])=>`<tr><td>${k}</td>${v.map(n=>`<td>${n}</td>`).join('')}</tr>`).join('')}</tbody></table><svg class="au-graph" viewBox="0 0 400 150" aria-hidden="true"><defs><linearGradient id="aug" x1="0" x2="1"><stop offset="0" stop-color="#6fd39a"/><stop offset="1" stop-color="#ff6fa1"/></linearGradient><linearGradient id="auf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6fa1" stop-opacity=".35"/><stop offset="1" stop-color="#ff6fa1" stop-opacity="0"/></linearGradient></defs><g class="au-gl">${[30,60,90,120].map(y=>`<line x1="0" x2="400" y1="${y}" y2="${y}"/>`).join('')}</g><path class="au-area" d="M0 130 C40 125 60 110 90 112 S140 90 170 92 S220 60 250 66 S300 40 330 34 S380 18 400 14 V150 H0Z" fill="url(#auf)"/><path class="au-line" d="M0 130 C40 125 60 110 90 112 S140 90 170 92 S220 60 250 66 S300 40 330 34 S380 18 400 14" fill="none" stroke="url(#aug)" stroke-width="4" stroke-linecap="round"/><circle class="au-dot" cx="400" cy="14" r="7"/></svg></div></section>
-    <section class="card au-card"><div class="au-top"><select id="au-lg" aria-label="${esc(t('lang'))}">${L}</select></div>${body}
+    <section class="card au-card"><div class="au-top"><select id="au-lg" aria-label="${esc(t('lang'))}">${L}</select></div>${['new','code','gfin'].includes(AU.step)?`<button class="btn ghost au-home" type="button" id="au-home"><span aria-hidden="true">${lang==='ar'?'→':'←'}</span> ${esc(t('rc_back'))}</button>`:''}${body}
       <p class="msg" id="au-msg" role="status"></p>${auPrevHost()&&AU.step!=='staff'?`<p class="au-prev">${esc(t('au_prev'))}</p>`:''}</section></div>`;
   const msg=(m,ok)=>{const e=$('#au-msg');e.textContent=m||'';e.className='msg '+(ok?'ok':'err')};
   if(AU.note){msg(AU.note);AU.note=''}
@@ -2790,8 +2790,8 @@ function renderAuth(){auKeep();gisHide();document.body.classList.add('bare');$('
       catch(e){busy(false,gf);if(e&&e.name==='AbortError'){AU.sent=AU.mail;toCode('google');msg(t('au_code_slow'),true);return}msg(t('au_err_net'))}};
     ['au-name','au-co'].forEach(i=>{$('#'+i).onkeydown=e=>{if(e.key==='Enter')gf.click()}});
     $('#au-gfx').onclick=async()=>{if(AU.busy)return;if(RM()){busy(true);try{await syRpc('gh_known',{})}catch(e){}busy(false);giSet(null);sbPut(null)}AU.mail='';AU.name='';AU.co='';AU.none=false;AU.step='new';route()}}
-  /* code screen: back to the first page; an account started with Google and not finished is left the same way as « au-gfx » */
-  const hm=$('#au-home');if(hm)hm.onclick=async()=>{if(AU.busy)return;if(AU.vt==='google'&&RM()){busy(true);try{await syRpc('gh_known',{})}catch(e){}busy(false);giSet(null);sbPut(null)}
+  /* « Retour » at the top of the sign-up and code screens: back to the first page; an account started with Google and not finished is left the same way as « au-gfx » */
+  const hm=$('#au-home');if(hm)hm.onclick=async()=>{if(AU.busy)return;if((AU.vt==='google'||AU.step==='gfin')&&RM()&&sbGet()){busy(true);try{await syRpc('gh_known',{})}catch(e){}busy(false);giSet(null);sbPut(null)}
     AU.name='';AU.co='';AU.none=false;AU.tmp=null;AU.vt='';AU.step='in';auKeep();route()};
   const fg=$('#au-forgot');if(fg)fg.onclick=()=>{AU.mail=rd('au-mail').trim()||AU.mail;AU.step='forgot';renderAuth()};
   const tl=$('#au-tologin');if(tl)tl.onclick=()=>{AU.mail=rd('au-mail').trim()||AU.mail;AU.step='in';renderAuth()};
