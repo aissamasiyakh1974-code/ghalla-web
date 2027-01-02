@@ -456,7 +456,7 @@ html[dir=rtl] .pv-scale{transform-origin:top right}
 .pf-prev .pf-l{width:84px;height:84px;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;font-weight:800;font-size:28px;color:#3a1238;border:1px solid var(--line)}
 .pf-prev .pf-l img{width:100%;height:100%;object-fit:contain}
 .pf-prev b{font-size:20px;display:block}.pf-prev small{color:var(--ink2)}
-.pf .row{align-items:center}
+.pf .row{align-items:center}.pf .field{flex:none}
 .lockw{min-height:100vh;display:grid;place-items:center;padding:24px}
 .lockc{width:min(440px,100%);display:flex;flex-direction:column;gap:16px}
 .lockc h1{font-size:22px}
@@ -1619,6 +1619,19 @@ body.dl-open{overflow:hidden}
 /* less empty space above charts */
 #board .blk .legend{margin-bottom:2px}
 .stc3 .legend{gap:4px 12px}
+/* Profil: Mon compte */
+.ac{max-width:none}
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:4px 0 14px}
+.ac-i{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);min-width:0}
+.ac-i span{font-size:12px;color:var(--ink2);font-weight:600}
+.ac-i b{font-size:15px;overflow-wrap:anywhere}
+.ac-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px}
+.ac-f .field{margin:0}
+.ac-pw{position:relative}
+.ac-pw input{width:100%;padding-inline-end:44px}
+.ac-eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink2);border-radius:8px;cursor:pointer}
+.ac-eye:hover{background:var(--soft)}
+@media (max-width:560px){.ac-grid{grid-template-columns:1fr 1fr;gap:8px}.ac-i{padding:10px 11px}.ac-i b{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -1640,7 +1653,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='02/01 04:23';
+window.GHALLA_BUILD='02/01 04:49';
 {
 /* ---------- textes ---------- */
 const L={
@@ -1971,6 +1984,16 @@ Object.assign(L.ar,{"au_code_again": "هاد الحساب مازال كيتسن�
 Object.assign(L.en,{"au_code_again": "This account is still waiting for its code: we have emailed it again.", "au_code_slow": "The code was emailed. Type it here, or tap Resend if it doesn't arrive."});
 Object.assign(L.es,{"au_code_again": "Esta cuenta aún espera su código: se lo hemos reenviado por correo.", "au_code_slow": "El código se envió por correo. Escríbalo aquí o pulse Reenviar si no llega."});
 Object.assign(L.pt,{"au_code_again": "Esta conta ainda espera o código: reenviámo-lo por e-mail.", "au_code_slow": "O código foi enviado por e-mail. Escreva-o aqui ou toque em Reenviar se não chegar."});
+Object.assign(L.fr,{"ac_h":"Mon compte","ac_mail":"E-mail du compte","ac_co":"Société / domaine","ac_role":"Rôle","ac_via":"Connexion","ac_google":"Google","ac_email":"E-mail et mot de passe","ac_owner_u":"Nom","ac_pw_h":"Changer le mot de passe","ac_pw_h_new":"Créer un mot de passe","ac_g_note":"Vous entrez avec Google. Créez un mot de passe pour pouvoir aussi entrer avec votre e-mail.","ac_pw_new":"Nouveau mot de passe","ac_pw_go":"Changer le mot de passe","ac_pw_ok":"Mot de passe changé","ac_staff_note":"Votre code est changé par le propriétaire du compte, dans Utilisateurs.","ac_prev":"Aperçu : ici le compte n'est pas relié, rien n'est envoyé.","ac_prev_mail":"votre e-mail Gmail"});
+Object.assign(L.ar,{"ac_h":"الحساب ديالي","ac_mail":"الإيميل ديال الحساب","ac_co":"الشركة / الضيعة","ac_role":"الدور","ac_via":"الدخول","ac_google":"Google","ac_email":"الإيميل وكلمة السر","ac_owner_u":"السمية","ac_pw_h":"بدل كلمة السر","ac_pw_h_new":"دير كلمة السر","ac_g_note":"كتدخل بـ Google. دير كلمة السر باش تقدر تدخل حتى بالإيميل.","ac_pw_new":"كلمة السر الجديدة","ac_pw_go":"بدل كلمة السر","ac_pw_ok":"كلمة السر تبدلات","ac_staff_note":"الكود ديالك كيبدلو مول الحساب، فـ Utilisateurs.","ac_prev":"معاينة: هنا الحساب ما مربوطش، والو ما كيتصيفط.","ac_prev_mail":"الإيميل ديالك Gmail"});
+Object.assign(L.en,{"ac_h":"My account","ac_mail":"Account email","ac_co":"Company / farm","ac_role":"Role","ac_via":"Sign-in","ac_google":"Google","ac_email":"Email and password","ac_owner_u":"Name","ac_pw_h":"Change password","ac_pw_h_new":"Create a password","ac_g_note":"You sign in with Google. Create a password to also sign in with your email.","ac_pw_new":"New password","ac_pw_go":"Change password","ac_pw_ok":"Password changed","ac_staff_note":"Your code is changed by the account owner, in Users.","ac_prev":"Preview: the account is not linked here, nothing is sent.","ac_prev_mail":"your Gmail address"});
+Object.assign(L.es,{"ac_h":"Mi cuenta","ac_mail":"Correo de la cuenta","ac_co":"Empresa / finca","ac_role":"Rol","ac_via":"Acceso","ac_google":"Google","ac_email":"Correo y contraseña","ac_owner_u":"Nombre","ac_pw_h":"Cambiar la contraseña","ac_pw_h_new":"Crear una contraseña","ac_g_note":"Entra con Google. Cree una contraseña para entrar también con su correo.","ac_pw_new":"Nueva contraseña","ac_pw_go":"Cambiar la contraseña","ac_pw_ok":"Contraseña cambiada","ac_staff_note":"El propietario de la cuenta cambia su código, en Usuarios.","ac_prev":"Vista previa: aquí la cuenta no está conectada, no se envía nada.","ac_prev_mail":"su correo Gmail"});
+Object.assign(L.pt,{"ac_h":"A minha conta","ac_mail":"E-mail da conta","ac_co":"Empresa / quinta","ac_role":"Função","ac_via":"Acesso","ac_google":"Google","ac_email":"E-mail e palavra-passe","ac_owner_u":"Nome","ac_pw_h":"Mudar a palavra-passe","ac_pw_h_new":"Criar uma palavra-passe","ac_g_note":"Entra com Google. Crie uma palavra-passe para entrar também com o seu e-mail.","ac_pw_new":"Nova palavra-passe","ac_pw_go":"Mudar a palavra-passe","ac_pw_ok":"Palavra-passe alterada","ac_staff_note":"O proprietário da conta muda o seu código, em Utilizadores.","ac_prev":"Pré-visualização: aqui a conta não está ligada, nada é enviado.","ac_prev_mail":"o seu e-mail Gmail"});
+Object.assign(L.fr,{"pf_name": "Nom de la société / du domaine", "ac_mgr": "Nom du gérant", "ac_tel": "Numéro de téléphone", "ac_go": "Enregistrer mes infos", "ac_ok": "Infos enregistrées", "ac_tel_bad": "Ce numéro de téléphone n’est pas correct.", "ac_relog": "Pour votre sécurité, déconnectez-vous, reconnectez-vous, puis changez le mot de passe."});
+Object.assign(L.ar,{"pf_name": "سمية الشركة / الضيعة", "ac_mgr": "سمية الجيران (المسيّر)", "ac_tel": "نمرة التليفون", "ac_go": "سجل المعلومات ديالي", "ac_ok": "المعلومات تسجلات", "ac_tel_bad": "نمرة التليفون ماشي صحيحة.", "ac_relog": "باش يبقى الحساب محمي، خرج وعاود دخل، ومن بعد بدل كلمة السر."});
+Object.assign(L.en,{"pf_name": "Company / farm name", "ac_mgr": "Manager's name", "ac_tel": "Phone number", "ac_go": "Save my details", "ac_ok": "Details saved", "ac_tel_bad": "This phone number is not valid.", "ac_relog": "For your security, sign out, sign in again, then change the password."});
+Object.assign(L.es,{"pf_name": "Nombre de la empresa / finca", "ac_mgr": "Nombre del gerente", "ac_tel": "Número de teléfono", "ac_go": "Guardar mis datos", "ac_ok": "Datos guardados", "ac_tel_bad": "Este número de teléfono no es válido.", "ac_relog": "Por su seguridad, cierre la sesión, vuelva a entrar y cambie la contraseña."});
+Object.assign(L.pt,{"pf_name": "Nome da empresa / quinta", "ac_mgr": "Nome do gerente", "ac_tel": "Número de telefone", "ac_go": "Guardar os meus dados", "ac_ok": "Dados guardados", "ac_tel_bad": "Este número de telefone não é válido.", "ac_relog": "Para sua segurança, termine a sessão, entre de novo e mude a palavra-passe."});
 /* team sign-in: name + code typed by the person */
 Object.assign(L.fr,{"au_staff_s": "Entrez votre nom et votre code.", "tm_name": "Votre nom", "tm_code": "Votre code", "tm_need_n": "Écrivez votre nom.", "tm_need_p": "Écrivez votre code.", "tm_bad": "Nom ou code incorrect.", "u_dup": "Ce nom est déjà pris. Choisissez un autre nom.", "rc_lk_help": "Entrez le nom de l’administrateur, le code de récupération et un nouveau PIN."});
 Object.assign(L.ar,{"au_staff_s": "دخل السمية والكود ديالك.", "tm_name": "السمية ديالك", "tm_code": "الكود ديالك", "tm_need_n": "كتب السمية ديالك.", "tm_need_p": "كتب الكود ديالك.", "tm_bad": "السمية ولا الكود غالط.", "u_dup": "هاد السمية ديال واحد آخر. اختار سمية أخرى.", "rc_lk_help": "دخل سمية المدير ورمز الاسترجاع ورمز جديد."});
@@ -4881,7 +4904,8 @@ function renderPf(top){const ro=!isAdmin();
    <div class="field"><label>${esc(t('pf_logo'))}</label><div class="row">${ro?'':`<label class="btn ghost" for="p-lg" style="display:inline-flex;align-items:center">${esc(t(L0?'pf_change':'pf_pick'))}</label><input id="p-lg" type="file" accept="image/png,image/jpeg,image/webp,image/*" hidden>${L0?`<button class="btn ghost" type="button" id="p-rm">${esc(t('pf_rm'))}</button>`:''}`}</div><p class="note" style="margin:6px 0 0">${esc(t('pf_hint'))}</p></div>
    <p class="note" style="margin:0">${esc(t(ro?'pf_ro':'pf_note'))}</p>
    ${ro?'':`<div class="row"><button class="btn" type="button" id="p-save">${esc(t('pf_save'))}</button><span class="msg" id="p-msg" role="status"></span></div>`}
-  </div></section>`;
+  </div></section>${acHTML()}`;
+  acBind();
   if(ro)return;
   const pm=(x,k)=>{const m=$('#p-msg');if(m){m.textContent=x;m.className='msg '+(k||'')}};
   $('#p-co').oninput=e=>{PF.co=e.target.value;$('#pf-nm').textContent=PF.co.trim()||'Ghalla';if(!PF.logo)$('.pf-l').textContent=ini(PF.co||'Ghalla')};
@@ -4890,6 +4914,64 @@ function renderPf(top){const ro=!isAdmin();
   $('#p-save').onclick=async()=>{const old=JSON.parse(JSON.stringify(S.cfg));S.cfg.company=(PF.co||'').trim();if(PF.logo)S.cfg.logo=PF.logo;else delete S.cfg.logo;
     pm(t('pending'));try{await withRetry(putCfg);PF=null;draft=null;route();const m=$('#p-msg');if(m){m.textContent=t('pf_saved')+' ✓';m.className='msg ok'}}catch(err){S.cfg=old;pm(errMsg(err),'err')}};
 }
+/* ----- Mon compte: who is signed in, manager / phone, and the account password.
+   Kept with the account in Supabase under own keys ----- */
+let ACC=null;
+const AC_F=[['mgr','ghalla_manager'],['tel','ghalla_phone']];
+const acPrev=()=>!RM()&&!sbGet();
+const acTelOK=v=>!v||/^\+?[\d\s().-]+$/.test(v)&&/^\d{8,15}$/.test(v.replace(/\D/g,''));
+/* one record per account: signing in with another account on the same phone starts afresh */
+function acGet(){const id=sbGet()?sySub():'';if(!ACC||ACC.id!==id)ACC={id,ok:!sbGet(),email:sbGet()?syMail()||sbGet().email||'':'',v:{mgr:'',tel:''},d:{}};return ACC}
+async function acLoad(){const A=acGet();if(A.ok)return true;if(A.p)return A.p;
+  A.p=(async()=>{try{const tok=await sbTok();if(!tok)return false;const r=await sbCall('user',null,tok,'GET');if(!r.ok||!r.j)return false;
+    const u=r.j,m=u.user_metadata||{},am=u.app_metadata||{},pv=am.providers||(am.provider?[am.provider]:[]);
+    A.email=u.email||A.email;A.v={mgr:m.ghalla_manager||'',tel:m.ghalla_phone||''};
+    A.google=pv.includes('google');A.hasPw=pv.includes('email')||!!m.ghalla_pw;A.ok=true;return true}catch(e){return false}finally{A.p=null}})();return A.p}
+const acVal=(A,k)=>k in A.d?A.d[k]:A.v[k];
+const acVia=A=>A.google?t('ac_google')+(A.hasPw?' + '+t('ac_email'):''):t('ac_email');
+function acHTML(){const own=ownerSess()&&!curUser(),u=curUser();if(!own&&!u)return'';
+  const it=(k,v,x)=>`<div class="ac-i"><span>${esc(t(k))}</span><b${x||''}>${esc(v||'—')}</b></div>`;
+  if(!own)return`<section class="card ac"><h2>${esc(t('ac_h'))}</h2><div class="ac-grid">${it('ac_owner_u',u.name)}${it('ac_role',u.admin?t('u_role_o'):u.view?t('u_role_v'):t('u_role_u'))}${it('ac_co',S.cfg.company)}</div>
+      <p class="note" style="margin:0">${esc(t('ac_staff_note'))}</p></section>`;
+  const A=acGet(),neu=A.google&&!A.hasPw;
+  const f=(k,l,x)=>`<div class="field"><label for="ac-${k}">${esc(t(l))}</label><input id="ac-${k}" data-acf="${k}" maxlength="60" value="${esc(acVal(A,k))}" ${x}></div>`;
+  const pw=(id,l)=>`<div class="field"><label for="${id}">${esc(t(l))}</label><div class="ac-pw"><input id="${id}" type="password" autocomplete="new-password"><button class="ac-eye" type="button" data-aceye="${id}" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div>`;
+  return`<section class="card ac"><h2>${esc(t('ac_h'))}</h2>
+    <div class="ac-grid">${it('ac_mail',A.email||(acPrev()?t('ac_prev_mail'):''),' dir="auto" id="ac-mail"')}${it('ac_role',t('u_role_o'))}${it('ac_via',A.ok?acVia(A):'…',' id="ac-via"')}</div>
+    <div class="ac-f">${f('mgr','ac_mgr','autocomplete="off"')}${f('tel','ac_tel','type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+212 6 12 34 56 78"')}</div>
+    <div class="row"><button class="btn" type="button" id="ac-go">${esc(t('ac_go'))}</button><span class="msg" id="ac-msg" role="status"></span></div>
+  </section>
+  <section class="card ac"><h2 id="ac-pwh">${esc(t(neu?'ac_pw_h_new':'ac_pw_h'))}</h2>
+    <p class="note" id="ac-gn" style="margin:0 0 10px"${neu?'':' hidden'}>${esc(t('ac_g_note'))}</p>
+    <div class="ac-f">${pw('ac-pw1','ac_pw_new')}${pw('ac-pw2','au_pw2')}</div>
+    <p class="note" style="margin:0 0 10px">${esc(t('pw_rule'))}</p>
+    <div class="row"><button class="btn" type="button" id="ac-pwgo">${esc(t('ac_pw_go'))}</button><span class="msg" id="ac-pmsg" role="status"></span></div>
+    ${acPrev()?`<p class="note" style="margin:10px 0 0">${esc(t('ac_prev'))}</p>`:''}
+  </section>`}
+function acBind(){const go=$('#ac-go'),pg=$('#ac-pwgo');if(!go)return;const A=acGet();
+  const say=(id,x,k)=>{const e=$(id);if(e){e.textContent=x;e.className='msg '+(k||'')}};
+  const fill=()=>{if(acGet()!==A||!$('#ac-go'))return;$('#ac-mail').textContent=A.email||'—';$('#ac-via').textContent=acVia(A);
+    $$('[data-acf]').forEach(e=>{if(!(e.dataset.acf in A.d))e.value=A.v[e.dataset.acf]});
+    const neu=A.google&&!A.hasPw;$('#ac-pwh').textContent=t(neu?'ac_pw_h_new':'ac_pw_h');$('#ac-gn').hidden=!neu};
+  if(!A.ok)acLoad().then(ok=>{if(ok)fill();else if(acGet()===A)say('#ac-msg',t('au_err_net'),'err')});
+  $$('[data-acf]').forEach(e=>{e.oninput=()=>{A.d[e.dataset.acf]=e.value;say('#ac-msg','')};e.onkeydown=ev=>{if(ev.key==='Enter')go.click()}});
+  $$('[data-aceye]').forEach(b=>b.onclick=()=>{const f=$('#'+b.dataset.aceye),sh=f.type==='password';f.type=sh?'text':'password';b.innerHTML=icon(sh?'eyeoff':'eye')});
+  const put=async body=>{if(acPrev())return{ok:true};const tok=await sbTok();return tok?sbCall('user',body,tok,'PUT'):{ok:false,st:401,j:{}}};
+  /* the saved values are read first, so a phone that could not load them never erases them */
+  go.onclick=async()=>{go.disabled=true;say('#ac-msg',t('pending'));
+    try{if(!await acLoad()){say('#ac-msg',t('au_err_net'),'err');return}fill();
+      const v={};AC_F.forEach(([k])=>v[k]=String(acVal(A,k)).trim());
+      if(!acTelOK(v.tel)){say('#ac-msg',t('ac_tel_bad'),'err');return}
+      const data={};AC_F.forEach(([k,m])=>data[m]=v[k]);
+      const r=await put({data});if(r.ok){A.v=v;A.d={};fill();say('#ac-msg',t('ac_ok')+' ✓','ok')}else say('#ac-msg',auErr(r),'err')}
+    catch(_){say('#ac-msg',t('au_err_net'),'err')}finally{go.disabled=false}};
+  pg.onclick=async()=>{const a=$('#ac-pw1').value,b=$('#ac-pw2').value;if(!codeOK(a)){say('#ac-pmsg',t('pw_rule'),'err');return}if(a!==b){say('#ac-pmsg',t('au_pw_diff'),'err');return}
+    pg.disabled=true;say('#ac-pmsg',t('pending'));
+    try{const r=await put({password:a,data:{ghalla_pw:true}});
+      if(r.ok){A.hasPw=true;const x=$('#ac-pw1'),y=$('#ac-pw2');if(x)x.value='';if(y)y.value='';if(A.ok)fill();say('#ac-pmsg',t('ac_pw_ok')+' ✓','ok')}
+      else{const c=JSON.stringify(r.j||{});say('#ac-pmsg',/same_password|different from the old/i.test(c)?t('au_pw_same'):/reauth/i.test(c)?t('ac_relog'):auErr(r),'err')}}
+    catch(_){say('#ac-pmsg',t('au_err_net'),'err')}finally{pg.disabled=false}};
+  $('#ac-pw2').onkeydown=ev=>{if(ev.key==='Enter')pg.click()}}
 window.addEventListener('hashchange',()=>{if(location.hash!=='#profil')PF=null;if(location.hash!=='#perso'&&VW.dk){VW.dk=null;VW.edit=null}});
 let draft=null;
 function renderSet(top){
