@@ -1306,6 +1306,7 @@ body.bare .auw{min-height:100vh}
 .au-card h1{font-size:26px;margin:0}.au-s{margin:-6px 0 4px;color:var(--ink2,#556)}
 .au-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;font-weight:700}
 .au-main{width:100%;min-height:48px}
+.au-g[hidden],.au-gis[hidden]{display:none}.au-gis{display:flex;justify-content:center;min-height:44px;color-scheme:light}
 .au-or{display:flex;align-items:center;gap:10px;color:var(--ink2,#778);font-size:13px}.au-or::before,.au-or::after{content:'';flex:1;height:1px;background:var(--line)}
 .au-code{display:flex;gap:8px;justify-content:space-between}.au-code input{width:100%;max-width:52px;height:56px;text-align:center;font-size:22px;font-weight:800;padding:0}
 .au-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1639,7 +1640,7 @@ body.dl-open{overflow:hidden}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.GHALLA_BUILD='31/12 04:12';
+window.GHALLA_BUILD='02/01 04:23';
 {
 /* ---------- textes ---------- */
 const L={
@@ -2011,11 +2012,11 @@ Object.assign(L.en,{"gm_x": "Cancel", "gm_t": "Which Gmail?", "gm_l": "Your Gmai
 Object.assign(L.es,{"gm_x": "Cancelar", "gm_t": "¿Con qué Gmail?", "gm_l": "Su dirección de Gmail", "gm_go": "Continuar", "gm_list": "Elegir en la lista de Google", "gm_bad": "Escriba su dirección de Gmail."});
 Object.assign(L.pt,{"gm_x": "Cancelar", "gm_t": "Com que Gmail?", "gm_l": "O seu endereço Gmail", "gm_go": "Continuar", "gm_list": "Escolher na lista do Google", "gm_bad": "Escreva o seu endereço Gmail."});
 /* Google on « Créer un compte »: farm name, then the code */
-Object.assign(L.fr,{"gf_t": "Terminez votre compte", "gf_s": "Google a confirmé {m}. Écrivez le nom de votre ferme : nous vous envoyons ensuite un code par email.", "gf_l": "Nom de la ferme", "gf_go": "Envoyer le code", "gf_need": "Écrivez le nom de la ferme.", "gf_x": "Utiliser un autre Gmail"});
-Object.assign(L.ar,{"gf_t": "كمل الحساب ديالك", "gf_s": "Google أكد {m}. كتب سمية الضيعة، ومن بعد غادي نصيفطو ليك كود فالإيميل.", "gf_l": "سمية الضيعة", "gf_go": "صيفط الكود", "gf_need": "كتب سمية الضيعة.", "gf_x": "استعمل Gmail آخر"});
-Object.assign(L.en,{"gf_t": "Finish your account", "gf_s": "Google confirmed {m}. Enter your farm's name, then we email you a code.", "gf_l": "Farm name", "gf_go": "Send the code", "gf_need": "Enter the farm name.", "gf_x": "Use another Gmail"});
-Object.assign(L.es,{"gf_t": "Termine su cuenta", "gf_s": "Google confirmó {m}. Escriba el nombre de su finca y le enviaremos un código por correo.", "gf_l": "Nombre de la finca", "gf_go": "Enviar el código", "gf_need": "Escriba el nombre de la finca.", "gf_x": "Usar otro Gmail"});
-Object.assign(L.pt,{"gf_t": "Termine a sua conta", "gf_s": "O Google confirmou {m}. Escreva o nome da sua quinta e enviamos um código por email.", "gf_l": "Nome da quinta", "gf_go": "Enviar o código", "gf_need": "Escreva o nome da quinta.", "gf_x": "Usar outro Gmail"});
+Object.assign(L.fr,{"gf_n": "Votre nom", "gf_t": "Terminez votre compte", "gf_s": "Google a confirmé {m}. Vérifiez votre nom et indiquez celui de votre société. Nous vous enverrons ensuite un code par email.", "gf_l": "Nom de la société", "gf_go": "Envoyer le code", "gf_need": "Indiquez le nom de la société.", "gf_x": "Utiliser un autre Gmail"});
+Object.assign(L.ar,{"gf_n": "السمية ديالك", "gf_t": "كمل الحساب ديالك", "gf_s": "Google أكد {m}. تأكد من السمية ديالك وكتب سمية الشركة، ومن بعد غادي نصيفطو ليك كود فالإيميل.", "gf_l": "سمية الشركة", "gf_go": "صيفط الكود", "gf_need": "كتب سمية الشركة.", "gf_x": "استعمل Gmail آخر"});
+Object.assign(L.en,{"gf_n": "Your name", "gf_t": "Finish your account", "gf_s": "Google confirmed {m}. Check your name and enter your company name, then we email you a code.", "gf_l": "Company name", "gf_go": "Send the code", "gf_need": "Enter the company name.", "gf_x": "Use another Gmail"});
+Object.assign(L.es,{"gf_n": "Su nombre", "gf_t": "Termine su cuenta", "gf_s": "Google confirmó {m}. Compruebe su nombre, escriba el de su empresa y le enviaremos un código por correo.", "gf_l": "Nombre de la empresa", "gf_go": "Enviar el código", "gf_need": "Escriba el nombre de la empresa.", "gf_x": "Usar otro Gmail"});
+Object.assign(L.pt,{"gf_n": "O seu nome", "gf_t": "Termine a sua conta", "gf_s": "O Google confirmou {m}. Verifique o seu nome, escreva o da sua empresa e enviamos um código por email.", "gf_l": "Nome da empresa", "gf_go": "Enviar o código", "gf_need": "Escreva o nome da empresa.", "gf_x": "Usar outro Gmail"});
 /* ---------- dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -2107,6 +2108,8 @@ const syJ=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)
 const tmGet=()=>{const v=syJ('ghalla.tm');return v&&v.token&&v.me?v:null},tmPut=v=>syJ('ghalla.tm',v||null);
 const sySub=()=>{try{return JSON.parse(atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||''}catch(e){return''}};
 const syMail=()=>{try{return JSON.parse(atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch(e){return''}};
+/* the name Google gives, read as UTF-8 */
+const syGname=()=>{try{const b=atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'));const m=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))).user_metadata||{};return String(m.ghalla_name||m.full_name||m.name||'').slice(0,80)}catch(e){return''}};
 /* signed in with Google, but the account is not finished yet */
 const syHalf=()=>RM()&&!!sbGet()&&!tmGet()&&giGet()==='new'&&(AU.step==='gfin'||AU.step==='code'&&AU.vt==='google');
 const syId=()=>{const m=tmGet();return m?'m:'+m.me.id:sbGet()?'o:'+sySub():null};
@@ -2173,7 +2176,7 @@ async function syLink(){const gen=++SY.gen;
     if(k.known===false){giSet(null);const em=syMail();sbPut(null);AU.nomail=em;AU.mail='';AU.step='new';AU.none=true;return}if(k.error&&k.error!=='setup')throw new Error(k.error)}
   /* Google on « Créer un compte »: a new person first gives the farm name and the code sent by email (step 'gfin', then 'code') */
   if(giGet()==='new'&&!tmGet()){const k=await syRpc('gh_has',{});if(gen!==SY.gen)return;if(k.error==='session'){giSet(null);syLost();return}
-    if(k.known===false){AU.mail=syMail();AU.none=false;const v=syJ('ghalla.au');if(v&&v.vt==='google'&&v.mail===AU.mail&&Date.now()-v.at<3600000)Object.assign(AU,{co:v.co,vt:'google',step:'code'});else AU.step='gfin';return}
+    if(k.known===false){AU.mail=syMail();AU.none=false;const v=syJ('ghalla.au');if(v&&v.vt==='google'&&v.mail===AU.mail&&Date.now()-v.at<3600000)Object.assign(AU,{co:v.co,name:v.name||'',vt:'google',step:'code'});else{AU.step='gfin';AU.name=syGname()}return}
     if(k.error&&k.error!=='setup')throw new Error(k.error)}
   const r=await sySend(0,[]);if(gen!==SY.gen)return;
   if(r.error==='setup'&&!tmGet()){SY.setup=true;return}if(r.error==='session'){syLost();return}if(r.error)throw new Error(r.error);
@@ -2609,6 +2612,19 @@ async function auBack(url){if(!url||!String(url).startsWith(AU_BACK))return;cons
   catch(e){show(t('au_err_net'))}}
 (function(){const A=auNative();if(!A)return;A.addListener('appUrlOpen',e=>auBack(e&&e.url));
   A.getLaunchUrl().then(r=>auBack(r&&r.url)).catch(()=>{})})();
+/* Google on the web, the way x.com does it: Google's own button (it shows the name of the person already signed in to Google),
+   a small Google window over the page, and the "continue as" card. Google hands an identity token to this page, and Supabase checks it:
+   the person never leaves Ghalla. The site must be listed in Google Cloud > Clients > « Origines JavaScript autorisées ».
+   Not in the APK (Google refuses it inside an app's web view); there, and when Google's script cannot load, the older button stays. */
+const GIS={id:'1014066360461-2vq8s6qsmg813f4m5mftgcvdg9g7co7d.apps.googleusercontent.com',p:null,raw:'',cb:null};
+const gisOn=()=>RM()&&!window.GHALLA_APK&&!auNative()&&!!(window.crypto&&crypto.subtle);
+function gisLoad(){if(!GIS.p)GIS.p=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>window.google&&google.accounts&&google.accounts.id?ok():no(new Error('gis'));s.onerror=()=>no(new Error('gis'));document.head.appendChild(s)})
+    .then(gisInit).catch(e=>{GIS.p=null;throw e});return GIS.p}
+/* nonce: Google signs its SHA-256 into the token, Supabase gets the original, so a token taken elsewhere is refused. One per page load. */
+async function gisInit(){GIS.raw=b64u(crypto.getRandomValues(new Uint8Array(24)));
+  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(GIS.raw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  google.accounts.id.initialize({client_id:GIS.id,nonce:h,callback:r=>{if(GIS.cb)GIS.cb(r)},auto_select:false,cancel_on_tap_outside:false,itp_support:true,context:'signin',ux_mode:'popup'})}
+const gisHide=()=>{GIS.cb=null;try{google.accounts.id.cancel()}catch(e){}};
 let sbP=null;
 /* a valid key for the database, renewed when it is about to end (one renewal at a time) */
 function sbTok(left){const s=sbGet();if(!s)return Promise.resolve(null);if(s.expires_at-Date.now()/1000>(left||60))return Promise.resolve(s.access_token);
@@ -2621,7 +2637,7 @@ function auKeep(){try{if(AU.step==='code')localStorage.setItem('ghalla.au',JSON.
 (function(){const s=sbGet();if(!s||!navigator.onLine)return;if(s.expires_at&&s.expires_at-Date.now()/1000>600)return;
   sbTok(600).catch(()=>{})})();
 const GLOGO=`<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
-function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').innerHTML='';const bb=$('#bbar');if(bb)bb.innerHTML='';
+function renderAuth(){auKeep();gisHide();document.body.classList.add('bare');$('#tabs').innerHTML='';const bb=$('#bbar');if(bb)bb.innerHTML='';
   const co=S.cfg&&S.cfg.company?S.cfg.company:'';const L=LANGS.map(([k,n])=>`<option value="${k}"${k===lang?' selected':''}>${n}</option>`).join('');
   const feat=['onb_f1','onb_f2','onb_f3'].map(k=>`<li>${icon('check')}<span>${esc(t(k))}</span></li>`).join('');
   let body='';
@@ -2634,6 +2650,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <button class="btn au-main" type="button" id="au-verify">${esc(t(AU.vt==='recovery'?'au_rc_go':'au_verify'))}</button>
       <div class="au-links"><button class="lkf" type="button" id="au-resend">${esc(t('au_resend'))}</button><button class="lkf" type="button" id="au-back">${esc(t('au_change'))}</button></div>`}
   else if(AU.step==='gfin'){body=`<h1>${esc(t('gf_t'))}</h1><p class="au-s">${esc(tf('gf_s',{m:AU.mail}))}</p>
+      <div class="field"><label for="au-name">${esc(t('gf_n'))}</label><input id="au-name" autocomplete="name" maxlength="80" value="${esc(AU.name)}"></div>
       <div class="field"><label for="au-co">${esc(t('gf_l'))}</label><input id="au-co" autocomplete="organization" maxlength="80" value="${esc(AU.co)}"></div>
       <button class="btn au-main" type="button" id="au-gfgo">${esc(t('gf_go'))}</button>
       <p class="au-foot"><button class="lkf" type="button" id="au-gfx">${esc(t('gf_x'))}</button></p>`}
@@ -2646,7 +2663,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <button class="btn au-main" type="button" id="au-fgo">${esc(t('au_fg_go'))}</button>
       <p class="au-foot"><button class="lkf" type="button" id="au-tologin">${esc(t('au_back_login'))}</button></p>`}
   else if(AU.step==='new'){body=`${AU.none?`<div class="au-none" role="alert"><b>${esc(t('au_none_t'))}</b>${AU.nomail?`<bdi dir="ltr">${esc(AU.nomail)}</bdi>`:''}<span>${esc(t('au_none_s'))}</span></div>`:''}<h1>${esc(t('au_new_t'))}</h1><p class="au-s">${esc(t('au_new_s'))}</p>
-      <button class="btn ghost au-g" type="button" id="au-google">${GLOGO}<span>${esc(t('au_g'))}</span></button><div class="au-or"><span>${esc(t('au_or'))}</span></div>
+      <div class="au-gis" id="au-gis" hidden></div><button class="btn ghost au-g" type="button" id="au-google">${GLOGO}<span>${esc(t('au_g'))}</span></button><div class="au-or"><span>${esc(t('au_or'))}</span></div>
       <div class="au-2"><div class="field"><label for="au-name">${esc(t('au_name'))}</label><input id="au-name" autocomplete="name" value="${esc(AU.name)}"></div>
       <div class="field"><label for="au-co">${esc(t('au_co'))}</label><input id="au-co" autocomplete="organization" value="${esc(AU.co)}"></div></div>
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
@@ -2656,7 +2673,7 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
       <p class="au-foot">${esc(t('au_have'))} <button class="lkf" type="button" id="au-sw">${esc(t('au_login'))}</button></p>
       <p class="au-foot"><button class="lkf" type="button" id="au-demo">${esc(t('try_demo'))}</button></p>`}
   else{body=`<h1>${esc(t('au_t'))}</h1><p class="au-s">${esc(t('au_s'))}</p>
-      <button class="btn ghost au-g" type="button" id="au-google">${GLOGO}<span>${esc(t('au_g'))}</span></button><div class="au-or"><span>${esc(t('au_or'))}</span></div>
+      <div class="au-gis" id="au-gis" hidden></div><button class="btn ghost au-g" type="button" id="au-google">${GLOGO}<span>${esc(t('au_g'))}</span></button><div class="au-or"><span>${esc(t('au_or'))}</span></div>
       <div class="field"><label for="au-mail">${esc(t('au_mail'))}</label><input id="au-mail" type="email" inputmode="email" autocomplete="email" value="${esc(AU.mail)}" placeholder="nom@gmail.com"></div>
       <div class="field au-pwf"><label for="au-pw1">${esc(t('au_pw'))}</label><div class="au-pw"><input id="au-pw1" type="password" autocomplete="current-password" minlength="8"><button class="au-eye" type="button" data-eye="au-pw1" aria-label="${esc(t('au_show'))}">${icon('eye')}</button></div></div>
       <div class="au-fgl"><button class="lkf" type="button" id="au-forgot">${esc(t('au_fg'))}</button></div>
@@ -2676,6 +2693,14 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
   /* network blocked: on the claude.ai test page keep the preview, elsewhere say the internet is needed */
   const offline=(go)=>{if(auPrevHost())go();else msg(t('au_err_net'))};
   $('#au-lg').onchange=e=>{lang=e.target.value;try{localStorage.setItem('ghalla.lang',lang)}catch(_){}renderAuth()};
+  if($('#au-gis')&&gisOn()){const box=$('#au-gis'),old=$('#au-google');gisLoad().then(()=>{if(!box.isConnected)return;
+      GIS.cb=async r=>{if(AU.busy||!r||!r.credential||!box.isConnected)return;const way=AU.step==='new'?'new':'in';busy(true);msg(t('au_wait'),true);let j=null,e1='';
+        try{const a=await sbCall('token?grant_type=id_token',{provider:'google',id_token:r.credential,nonce:GIS.raw});if(a.ok&&a.j.access_token)j=a.j;else e1=t(a.st===429?'au_err_rate':'au_err')}catch(e){e1=t('au_err_net')}
+        busy(false);if(!j){msg(e1);return}
+        /* same road as coming back from Google's page: 'in' opens only an account that exists, 'new' asks the company name */
+        AU.none=false;tmPut(null);giSet(way);sbPut(j);ownerSet(true);setSess(null);AU.step='in';gisHide();document.body.classList.remove('bare');route()};
+      box.hidden=false;google.accounts.id.renderButton(box,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'center',locale:lang,width:Math.min(400,Math.round(old.offsetWidth||320))});old.hidden=true;
+      try{google.accounts.id.prompt()}catch(e){}}).catch(()=>{})}
   const g=$('#au-google');if(g)g.onclick=async()=>{if(AU.busy)return;
     /* the claude.ai test page cannot ask Google: it lets the tester see both cases */
     const prev=m=>{if(m)AU.mail=m;if(AU.step==='new'){AU.mail=AU.mail||'nouveau.client@gmail.com';AU.none=false;AU.step='gfin';renderAuth();return}const d=$('#dlg');$('#dlg-in').innerHTML=`<p style="margin:0;font-weight:600">${esc(t('au_sim'))}</p><div class="row"><button class="btn" id="dl-yes" type="button">${esc(t('au_sim_y'))}</button><button class="btn ghost" id="dl-new" type="button">${esc(t('au_sim_n'))}</button></div>`;d.hidden=false;
@@ -2732,13 +2757,14 @@ function renderAuth(){auKeep();document.body.classList.add('bare');$('#tabs').in
     /* a slow answer (the mail server can take a while) still sent the code: open the code screen instead of an internet error */
     catch(e){busy(false,cr);if(e&&e.name==='AbortError'){toCode('signup');msg(t('au_code_slow'),true);return}offline(()=>toCode('signup'))}};
   /* new person with Google: farm name, then the code by email; the farm is made only after the code */
-  const gf=$('#au-gfgo');if(gf){gf.onclick=async()=>{if(AU.busy)return;AU.co=rd('au-co').trim();if(!AU.co){msg(t('gf_need'));$('#au-co').focus();return}
+  const gf=$('#au-gfgo');if(gf){gf.onclick=async()=>{if(AU.busy)return;AU.name=rd('au-name').trim();AU.co=rd('au-co').trim();if(!AU.name){msg(t('au_need_name'));$('#au-name').focus();return}if(!AU.co){msg(t('gf_need'));$('#au-co').focus();return}
       if(auPrevHost()){toCode('google');return}
-      busy(true,gf);try{const r=await sbCall('otp',{email:AU.mail,create_user:false});busy(false,gf);
+      busy(true,gf);try{/* own key: Google rewrites "name" at each sign-in */const sv=await sbCall('user',{data:{name:AU.name,ghalla_name:AU.name,company:AU.co}},await sbTok(),'PUT');if(!sv.ok){busy(false,gf);msg(auErr(sv));return}
+        const r=await sbCall('otp',{email:AU.mail,create_user:false});busy(false,gf);
         if(r.ok||r.st===429&&AU.sent===AU.mail){AU.sent=AU.mail;toCode('google')}else msg(auErr(r))}
       catch(e){busy(false,gf);if(e&&e.name==='AbortError'){AU.sent=AU.mail;toCode('google');msg(t('au_code_slow'),true);return}msg(t('au_err_net'))}};
-    $('#au-co').onkeydown=e=>{if(e.key==='Enter')gf.click()};
-    $('#au-gfx').onclick=async()=>{if(AU.busy)return;if(RM()){busy(true);try{await syRpc('gh_known',{})}catch(e){}busy(false);giSet(null);sbPut(null)}AU.mail='';AU.none=false;AU.step='new';route()}}
+    ['au-name','au-co'].forEach(i=>{$('#'+i).onkeydown=e=>{if(e.key==='Enter')gf.click()}});
+    $('#au-gfx').onclick=async()=>{if(AU.busy)return;if(RM()){busy(true);try{await syRpc('gh_known',{})}catch(e){}busy(false);giSet(null);sbPut(null)}AU.mail='';AU.name='';AU.co='';AU.none=false;AU.step='new';route()}}
   const fg=$('#au-forgot');if(fg)fg.onclick=()=>{AU.mail=rd('au-mail').trim()||AU.mail;AU.step='forgot';renderAuth()};
   const tl=$('#au-tologin');if(tl)tl.onclick=()=>{AU.mail=rd('au-mail').trim()||AU.mail;AU.step='in';renderAuth()};
   const fgo=$('#au-fgo');if(fgo)fgo.onclick=async()=>{if(AU.busy)return;const m=rd('au-mail').trim();AU.mail=m;if(!okMail(m)){msg(t('au_bad_mail'));return}
