@@ -2,6 +2,9 @@
 <html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f82AeEHPA1gLhBclETt9DFQA1aZ0Imt4RZ9eEuvbsSU=' 'sha256-YqpP9zOIlOZfvmjwGJ2ixo9zccWm0/Ynvg7VeHAQV28=' https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tdgfhotirlooezjscgvx.supabase.co https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self&&location.origin!=='null'&&location.protocol!=='blob:'&&!/claude|anthropic|usercontent/i.test(location.hostname)){document.documentElement.style.display='none';throw new Error('framed')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ghg%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b3d2c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231f7a4d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url%28%23ghg%29%22/%3E%3Cpath%20d%3D%22M366%20190a128%20128%200%201%200%2018%2098H262%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2252%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%22378%22%20cy%3D%22150%22%20r%3D%2234%22%20fill%3D%22%23e91e63%22/%3E%3Ccircle%20cx%3D%22410%22%20cy%3D%22190%22%20r%3D%2226%22%20fill%3D%22%23c2185b%22/%3E%3Ccircle%20cx%3D%22370%22%20cy%3D%22150%22%20r%3D%228%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22/%3E%3Cpath%20d%3D%22M380%20116c4-22%2020-36%2042-38-4%2022-20%2034-42%2038z%22%20fill%3D%22%239be0b0%22/%3E%3C/svg%3E"><title>Ghalla · Suivi de récolte</title>
 <meta name="claude:search" content="Ghalla is a harvest and waste tracking app for greenhouse farms. You set up your farms and greenhouses, enter each day's export and sorting waste per greenhouse, then read a dashboard, a daily journal and a weekly report whose waste rate turns red above a threshold, with a PDF download. Works in French and Arabic. Similar to a farm production log or crop yield tracker.">
@@ -1653,9 +1656,9 @@ body.dl-open{overflow:hidden}
 <div class="sheet" id="sheet" hidden><div id="sheet-in" role="dialog" aria-modal="true"></div></div>
 <div class="dlg" id="dlg" hidden><div id="dlg-in" role="dialog" aria-modal="true"></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
 <script>
-window.GHALLA_BUILD='02/01 05:40';
+window.GHALLA_BUILD='02/01 06:07';
 {
 /* ---------- textes ---------- */
 const L={
@@ -2008,6 +2011,11 @@ Object.assign(L.ar,{"sy_ok": "مسجل على الأنترنيت، فالحسا�
 Object.assign(L.en,{"sy_ok": "Saved online, in your farm's account.", "sy_wait": "Saved on this phone, waiting for internet", "sy_need_net": "Can't reach the server. Check the internet and try again.", "sy_out": "Your session has ended. Enter your name and code.", "sy_owner": "Only the owner can change this.", "sy_nofarm": "The owner hasn't created the farm yet.", "tm_wait": "Too many tries. Try again later, or ask the owner for a new code.", "u_pin_rm": "Code (6 digits)", "u_newpin_rm": "New code (empty: keep the old one)", "u_code6": "The code must have 6 digits.", "u_code_weak": "This code is too easy. Choose 6 other digits.", "u_max": "100 accounts at most.", "u_help_rm": "Add the people on your team. Each one signs in on their own phone, with their name and code, and sees only the pages you choose.", "u_note_rm": "Give each person their exact name and code. If they forget it, write a new code here.", "u_lim1_rm": "Each name is unique across Ghalla: two people can't have the same one.", "u_lim2_rm": "A new code, or deleting the account, signs out that person's phones as soon as they are online.", "u_lim3_rm": "A page you didn't choose is hidden, but the phone still receives the farm's data. Give accounts only to people you trust."});
 Object.assign(L.es,{"sy_ok": "Guardado en línea, en la cuenta de su explotación.", "sy_wait": "Guardado en este teléfono, esperando internet", "sy_need_net": "Sin conexión con el servidor. Compruebe internet e inténtelo de nuevo.", "sy_out": "Su sesión ha terminado. Escriba su nombre y su código.", "sy_owner": "Solo el propietario puede cambiar esto.", "sy_nofarm": "El propietario aún no ha creado la finca.", "tm_wait": "Demasiados intentos. Inténtelo más tarde o pida un código nuevo al propietario.", "u_pin_rm": "Código (6 cifras)", "u_newpin_rm": "Código nuevo (vacío: mantener el anterior)", "u_code6": "El código debe tener 6 cifras.", "u_code_weak": "Este código es demasiado fácil. Elija otras 6 cifras.", "u_max": "100 cuentas como máximo.", "u_help_rm": "Añada a las personas de su equipo. Cada una entra desde su propio teléfono, con su nombre y su código, y ve solo las páginas elegidas.", "u_note_rm": "Dé a cada persona su nombre exacto y su código. Si lo olvida, escriba aquí un código nuevo.", "u_lim1_rm": "Cada nombre es único en todo Ghalla: dos personas no pueden tener el mismo.", "u_lim2_rm": "Un código nuevo, o borrar la cuenta, cierra la sesión en los teléfonos de esa persona en cuanto tienen internet.", "u_lim3_rm": "Una página no elegida queda oculta, pero el teléfono recibe igualmente los datos de la finca. Dé cuentas solo a personas de confianza."});
 Object.assign(L.pt,{"sy_ok": "Guardado online, na conta da sua exploração.", "sy_wait": "Guardado neste telefone, à espera de internet", "sy_need_net": "Sem ligação ao servidor. Verifique a internet e tente de novo.", "sy_out": "A sua sessão terminou. Escreva o seu nome e o seu código.", "sy_owner": "Só o proprietário pode mudar isto.", "sy_nofarm": "O proprietário ainda não criou a exploração.", "tm_wait": "Demasiadas tentativas. Tente mais tarde ou peça um novo código ao proprietário.", "u_pin_rm": "Código (6 dígitos)", "u_newpin_rm": "Novo código (vazio: manter o antigo)", "u_code6": "O código deve ter 6 dígitos.", "u_code_weak": "Este código é demasiado fácil. Escolha outros 6 dígitos.", "u_max": "100 contas no máximo.", "u_help_rm": "Adicione as pessoas da sua equipa. Cada uma entra no seu próprio telefone, com o seu nome e código, e vê só as páginas escolhidas.", "u_note_rm": "Dê a cada pessoa o seu nome exato e o seu código. Se o esquecer, escreva aqui um novo código.", "u_lim1_rm": "Cada nome é único em todo o Ghalla: duas pessoas não podem ter o mesmo.", "u_lim2_rm": "Um novo código, ou apagar a conta, termina a sessão nos telefones dessa pessoa assim que tiverem internet.", "u_lim3_rm": "Uma página não escolhida fica oculta, mas o telefone recebe na mesma os dados da exploração. Dê contas só a pessoas de confiança."});
+Object.assign(L.fr,{"sy_full": "Le compte de votre exploitation est plein : ces changements restent sur ce téléphone. Contactez Ghalla."});
+Object.assign(L.ar,{"sy_full": "الحساب ديال الضيعة ديالك عامر: هاد التبديلات باقيين فهاد التيليفون. تواصل مع Ghalla."});
+Object.assign(L.en,{"sy_full": "Your farm's account is full: these changes stay on this phone. Contact Ghalla."});
+Object.assign(L.es,{"sy_full": "La cuenta de su explotación está llena: estos cambios se quedan en este teléfono. Contacte con Ghalla."});
+Object.assign(L.pt,{"sy_full": "A conta da sua exploração está cheia: estas alterações ficam neste telefone. Contacte a Ghalla."});
 /* strong codes */
 Object.assign(L.fr,{"u_pin": "Code", "u_newpin": "Nouveau code (vide : garder l'ancien)", "u_pinrule": "Le code doit avoir 8 caractères ou plus, sans espace, avec une majuscule, un chiffre et un signe (- . ! @).", "u_pin2": "Confirmer le code", "u_pinmis": "Les deux codes ne sont pas pareils.", "cd_len": "8 caractères ou plus, sans espace", "cd_up": "Une majuscule", "cd_num": "Un chiffre", "cd_sym": "Un signe : - . ! @", "cd_gen": "Proposer un code", "cd_show": "Afficher", "pw_rule": "Le mot de passe doit avoir 8 à 32 caractères, sans espace, avec une majuscule, un chiffre et un signe (- . ! @)."});
 Object.assign(L.ar,{"u_pin": "الكود", "u_newpin": "كود جديد (خاوي: يبقى القديم)", "u_pinrule": "الكود خاصو 8 ديال الحروف ولا كثر، بلا فراغ، وفيه حرف كبير (A-Z) ورقم وعلامة (- . ! @).", "u_pin2": "عاود الكود", "u_pinmis": "الكودات ماشي بحال بحال.", "cd_len": "8 ولا كثر، بلا فراغ", "cd_up": "حرف كبير (A-Z)", "cd_num": "رقم", "cd_sym": "علامة: - . ! @", "cd_gen": "اقترح عليا كود", "cd_show": "بين", "pw_rule": "كلمة السر خاصها من 8 حتى 32 حرف، بلا فراغ، وفيها حرف كبير (A-Z) ورقم وعلامة (- . ! @)."});
@@ -2128,7 +2136,7 @@ function roGuard(){if(typeof isRO==='function'&&isRO()){const e=new Error('read 
    This phone always works on its own copy (ghalla.v1) and exchanges only what changed, so it also works with no internet.
    Database side: supabase/001-comptes-et-donnees.sql ---------- */
 const RM=()=>!auPrevHost();
-const SY={org:null,id:null,rev:0,srv:{},dirty:{},members:[],gen:0,p:null,st:'',setup:false};
+const SY={org:null,id:null,rev:0,srv:{},dirty:{},members:[],gen:0,p:null,st:'',setup:false,full:false};
 const syJ=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
 const tmGet=()=>{const v=syJ('ghalla.tm');return v&&v.token&&v.me?v:null},tmPut=v=>syJ('ghalla.tm',v||null);
 const sySub=()=>{try{return JSON.parse(atob(sbGet().access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||''}catch(e){return''}};
@@ -2142,16 +2150,26 @@ const syReady=()=>SY.setup||!!SY.org&&SY.id===syId();
 const clone=o=>JSON.parse(JSON.stringify(o));
 const canon=o=>Array.isArray(o)?'['+o.map(canon).join()+']':o&&typeof o==='object'?'{'+Object.keys(o).filter(k=>o[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join()+'}':JSON.stringify(o===undefined?null:o);
 const syDiff=(a,b)=>{const set={},del=[];for(const k in b)if(b[k]!==undefined&&(!(k in a)||canon(a[k])!==canon(b[k])))set[k]=b[k];for(const k in a)if(b[k]===undefined)del.push(k);return Object.keys(set).length||del.length?{set,del}:null};
+/* what comes from outside (server, backup file) is checked once here: colours are colours, sizes are sizes, days are days.
+   Texts stay as typed: every page shows them through esc(). */
+const COL_OK=v=>typeof v==='string'&&/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%\/]+\)|[a-z]{3,20})$/i.test(v);
+function inView(v){if(v&&typeof v==='object'&&v.col&&typeof v.col==='object')for(const k in v.col)if(!COL_OK(v.col[k]))delete v.col[k]}
+function inCfg(c){if(!c||typeof c!=='object')return c;
+  if(Array.isArray(c.farms))for(const f of c.farms)if(f&&f.color!=null&&!COL_OK(f.color))delete f.color;
+  if(Array.isArray(c.views))c.views.forEach(inView);
+  if(Array.isArray(c.board))for(const b of c.board)if(b&&typeof b==='object'){if(b.size!=null&&!['s','m','l'].includes(b.size))delete b.size;inView(b.v)}
+  if(c.dash&&typeof c.dash==='object')Object.values(c.dash).forEach(inView);return c}
+const inDays=o=>{const r={};if(o&&typeof o==='object')for(const k of Object.keys(o))if(isDay(k)&&o[k]&&typeof o[k]==='object')r[k]=o[k];return r};
 const syApply=(o,p)=>{const r=clone(o||{});if(p){p.del.forEach(k=>delete r[k]);Object.assign(r,clone(p.set))}return r};
 /* three versions of one day: what the form showed, what it holds now, what the phone received meanwhile */
 const syMerge=(shown,form,now)=>syApply(now||{},syDiff(shown||{},form||{}));
 function syLoc(id){if(id==='config'){if(!S.cfg)return{};const c=clone(S.cfg);delete c.users;delete c.rec;return c}const k=id.slice(2);return clone((id[0]==='d'?S.allDays[k]:S.xd[k])||{})}
-function syPut(id,o){const has=Object.keys(o).length>0;if(id==='config'){S.cfg=has&&Array.isArray(o.farms)?clone(o):null;return}
+function syPut(id,o){const has=Object.keys(o).length>0;if(id==='config'){S.cfg=has&&Array.isArray(o.farms)?inCfg(clone(o)):null;return}
   const k=id.slice(2),T=id[0]==='d'?S.allDays:S.xd;if(has)T[k]=clone(o);else delete T[k]}
 const syAll=()=>[...(S.cfg?['config']:[]),...Object.keys(S.allDays).filter(isDay).map(k=>'d-'+k),...Object.keys(S.xd||{}).filter(isDay).map(k=>'x-'+k)];
 function syStore(){if(S.demo)return;syJ('ghalla.v1',S.cfg||Object.keys(S.allDays).length?{cfg:S.cfg,days:S.allDays,xd:S.xd||{}}:null);
   syJ('ghalla.sync',SY.org?{org:SY.org,id:SY.id,rev:SY.rev,srv:SY.srv,dirty:SY.dirty,members:SY.members}:null)}
-function sySet(o){Object.assign(SY,{org:null,id:null,rev:0,srv:{},dirty:{},members:[]},o||{})}
+function sySet(o){Object.assign(SY,{org:null,id:null,rev:0,srv:{},dirty:{},members:[],full:false},o||{})}
 function syBoot(){const o=syJ('ghalla.sync');sySet(o);if(o&&!syJ('ghalla.v1')&&!Object.keys(SY.dirty).length){SY.rev=0;SY.srv={}}}
 const syPending=()=>Object.keys(SY.dirty).length;
 /* who may change what; the database checks it again */
@@ -2180,9 +2198,11 @@ async function syOnce(){const gen=SY.gen,ops=[],sent={};
   if(r.org!==SY.org){SY.org=null;route();return}
   const got=new Set((r.docs||[]).map(d=>d.id));let ch=syTake(r);
   for(const id of r.denied||[]){delete SY.dirty[id];if(sent[id]){syPut(id,SY.srv[id]||{});ch=true}}
-  for(const id in sent)if(!got.has(id)&&SY.dirty[id]){SY.srv[id]=sent[id];if(canon(syLoc(id))===canon(sent[id]))delete SY.dirty[id]}
-  if(syPending())SY.again=true;
-  syStore();if(ch)syDraw()}
+  /* the farm is full (or one day is far too big): nothing was written, this phone keeps it and says so */
+  const full=new Set(r.full||[]);if(!!full.size!==SY.full){SY.full=!!full.size;ch=true}
+  for(const id in sent)if(!got.has(id)&&!full.has(id)&&SY.dirty[id]){SY.srv[id]=sent[id];if(canon(syLoc(id))===canon(sent[id]))delete SY.dirty[id]}
+  if(syPending()&&!full.size)SY.again=true;
+  syStore();if(ch)syDraw();if(full.size)throw new Error('full')}
 function syRun(){if(!RM()||S.demo||!authOk()||!syReady()||SY.setup)return Promise.resolve();if(SY.p){SY.again=true;return SY.p}
   SY.p=(async()=>{SY.st='run';syShow();try{let n=0;do{SY.again=false;await syOnce()}while(SY.again&&++n<20);SY.st='ok'}catch(e){SY.st='off'}finally{SY.p=null;syShow()}})();return SY.p}
 /* the page is not redrawn under someone who is typing */
@@ -2190,9 +2210,9 @@ function syDraw(){const a=document.activeElement,h=(location.hash||'').slice(1);
   if(!$('#dlg').hidden||BD.on||a&&a.closest&&a.closest('#app')&&a.matches('input,textarea,select'))return;
   if(['reglages','profil','users'].includes(h)&&S.cfg)return;if(h==='saisie'&&($('#i-msg')||{}).textContent)return;
   const y=window.scrollY;route();window.scrollTo(0,y)}
-const storeTxt=()=>S.mode==='cloud'?t('store_cloud'):!RM()||!authOk()||!SY.org?t('store_local'):syPending()?t('sy_wait'):t('sy_ok');
+const storeTxt=()=>S.mode==='cloud'?t('store_cloud'):!RM()||!authOk()||!SY.org?t('store_local'):syPending()?t(SY.full?'sy_full':'sy_wait'):t('sy_ok');
 function syShow(){const w=$('#when');if(!w)return;let b=$('#sy-tag');if(!b){b=document.createElement('span');b.id='sy-tag';b.className='ro-tag';b.setAttribute('role','status');w.parentNode.appendChild(b)}
-  const on=RM()&&!S.demo&&!!SY.org&&syPending()>0&&SY.st==='off';b.hidden=!on;b.textContent=on?t('sy_wait'):'';$$('.sy-store').forEach(x=>{x.textContent=storeTxt()})}
+  const on=RM()&&!S.demo&&!!SY.org&&syPending()>0&&SY.st==='off';b.hidden=!on;b.textContent=on?t(SY.full?'sy_full':'sy_wait'):'';$$('.sy-store').forEach(x=>{x.textContent=storeTxt()})}
 /* first exchange after signing in: which farm is it, and what is already online */
 const giGet=()=>{try{return localStorage.getItem('ghalla.gi')}catch(e){return null}},giSet=v=>{try{v?localStorage.setItem('ghalla.gi',v):localStorage.removeItem('ghalla.gi')}catch(e){}};
 async function syLink(){const gen=++SY.gen;
@@ -2617,10 +2637,12 @@ function auErr(r){const m=((r.j&&(r.j.error_code||'')+' '+(r.j.msg||r.j.message|
   if(/signups? not allowed|otp_disabled|user_not_found/.test(m))return t('au_err_nouser');
   if(/expired|invalid|otp/.test(m))return t('au_err_code');
   return t('au_err')}
-/* back from Google: Supabase puts the session (or an error) in the address after # */
+/* back from Google: Supabase puts the session (or an error) in the address after #. It is taken only if this browser left for Google
+   less than 15 minutes ago ('ghalla.go'): a link made by someone else must not sign this person in to another account. */
 (function(){try{const h=location.hash||'';if(!/access_token=|error_description=/.test(h))return;const q=new URLSearchParams(h.slice(1));
-  if(q.get('access_token')&&q.get('refresh_token'))sbPut({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:q.get('expires_in')});
-  else AU.note=q.get('error_description')||'';history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
+  const at=+localStorage.getItem('ghalla.go')||0,mine=Date.now()-at<900000;localStorage.removeItem('ghalla.go');
+  if(!mine){}else if(q.get('access_token')&&q.get('refresh_token'))sbPut({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:q.get('expires_in')});
+  else AU.note=t('au_err');history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 /* Google in the APK: the phone's browser cannot come back to the app's own https://localhost, so Google returns to
    ma.ghalla.app://auth (intent-filter in AndroidManifest.xml). That link carries only a one-time code (PKCE): it is
    worth nothing without the verifier kept in this app, and the verifier is used once. */
@@ -2631,7 +2653,7 @@ async function auPkce(){const v=b64u(crypto.getRandomValues(new Uint8Array(48)))
   return b64u(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))))}
 async function auBack(url){if(!url||!String(url).startsWith(AU_BACK))return;const v=localStorage.getItem(AU_VK);if(!v)return;localStorage.removeItem(AU_VK);
   const cut=String(url).slice(AU_BACK.length).replace(/^\/?[?#]/,'').replace('#','&');const q=new URLSearchParams(cut);const show=m=>{AU.note=m;AU.step='in';try{route()}catch(e){}};
-  if(!q.get('code')){show(q.get('error_description')||t('au_err'));return}
+  if(!q.get('code')){show(t('au_err'));return}
   try{const r=await sbCall('token?grant_type=pkce',{auth_code:q.get('code'),code_verifier:v});
     if(r.ok&&r.j.access_token){sbPut(r.j);AU.step='in';document.body.classList.remove('bare');route()}else show(t('au_err'))}
   catch(e){show(t('au_err_net'))}}
@@ -2736,7 +2758,7 @@ function renderAuth(){auKeep();gisHide();document.body.classList.add('bare');$('
       try{const r=await sbCall('settings',null,null,'GET');busy(false,g);
         if(!r.ok||!(r.j.external&&r.j.external.google)){msg(t('au_err_g'));return}
         if(m)AU.mail=m;if(RM())giSet(AU.step==='new'?'new':'in');
-        const nat=auNative();const ch=nat?await auPkce():'';
+        const nat=auNative();const ch=nat?await auPkce():'';if(!nat)try{localStorage.setItem('ghalla.go',String(Date.now()))}catch(e){}
         location.href=SB.url+'/auth/v1/authorize?provider=google&'+(m?'login_hint='+encodeURIComponent(m):'prompt=select_account')+'&redirect_to='+encodeURIComponent(nat?AU_BACK:location.origin+location.pathname)+(nat?'&code_challenge='+ch+'&code_challenge_method=s256':'')}
       catch(e){busy(false,g);offline(enter)}};
     /* always asked, and always empty: the person confirms the Gmail each time (asked by the owner on 31/12/2026) */
@@ -2911,7 +2933,7 @@ function opts(C,o){o=o||{};const rtl=RTL();const horiz=!!o.horiz;const pad=o.pad
       :{x:Object.assign(cat,{reverse:rtl}),y:Object.assign(num,{position:rtl?'right':'left'})}}}
 function mk(id,cfg,legend){const cv=document.getElementById(id);if(!cv||!window.Chart)return null;if(CH[id]){CH[id].destroy()}for(const d of (cfg.data&&cfg.data.datasets)||[])if((d.type||cfg.type)==='line')d.spanGaps=true;
   Chart.defaults.font.family=FONT();cfg.plugins=[refPlugin,tipPlugin,vPlugin].concat(cfg.xplug||[]);delete cfg.xplug;if('trim' in cfg){const tr=cfg.trim;delete cfg.trim;if(tr){const L0=cfg.data.labels||[],n=L0.length;let k=0;while(k<n&&!cfg.data.datasets.some(d=>(+d.data[k]||0)>0))k++;if(k>0&&k<n&&cfg.options&&cfg.options.scales&&cfg.options.scales.x)cfg.options.scales.x.min=k}}const c=new Chart(cv,cfg);c.$lg=legend||[];c.$title=cv.dataset.t||id;CH[id]=c;return c}
-function legendHTML(items){return items.map(i=>`<span><i class="${i.k||''}" style="${i.k==='dash'?'':'background:'+i.c}"></i>${esc(i.n)}</span>`).join('')}
+function legendHTML(items){return items.map(i=>`<span><i class="${esc(i.k||'')}" style="${i.k==='dash'?'':'background:'+esc(i.c)}"></i>${esc(i.n)}</span>`).join('')}
 async function pngOf(id){const ch=CH[id];if(!ch)return;const C=chrome();const src=ch.canvas;const r=ch.currentDevicePixelRatio||1;const W=src.width;
   const lg=ch.$lg||[];const g0=document.createElement('canvas').getContext('2d');g0.font=`600 ${13*r}px ${FONT()}`;
   let rows=lg.length?1:0,x=0;for(const i of lg){const w=(26+g0.measureText(i.n).width/r+16)*r;if(x+w>W-24*r){rows++;x=0}x+=w}
@@ -2989,8 +3011,8 @@ function drawComp(id,A,C){const rows=A.ss.filter(s=>A.per[s.id].d>0).sort((a,b)=
       cb:{label:c=>` ${nf(c.parsed.x)} ${t('kg')}   ${c.dataset.label}`,footer:it=>{if(!it.length)return'';const p=A.per[rows[it[0].dataIndex].id];return`${t('k_dech')} : ${nf(p.d)} ${t('kg')} · ${pct(rate(p))}`}}})},parts.map(([k,l],i)=>({n:t(l),c:C.s[i]})))}
 function mixHTML(A,C){const G=groupsFor(A,byOf(),C).map(g=>({g,x:g.s.reduce((q,s)=>q+A.per[s.id].x,0)})).filter(o=>o.x>0);const T=A.tot.x;
   if(!G.length||!T)return`<p class="note">${esc(t('no_data'))}</p>`;
-  return`<div class="seg100" role="img" aria-label="${esc(t('c_mix'))}">${G.map(o=>`<i style="flex:${o.x} 1 0;background:${o.g.c}" title="${esc(o.g.n)} : ${nf(o.x/T*100,1)} %"></i>`).join('')}</div>
-  <div class="mix">${G.map(o=>`<i style="background:${o.g.c}"></i><span>${esc(o.g.n)}</span><span class="k">${nf(o.x)} ${esc(t('kg'))}</span><span class="p">${nf(o.x/T*100,1)} %</span>`).join('')}</div>`}
+  return`<div class="seg100" role="img" aria-label="${esc(t('c_mix'))}">${G.map(o=>`<i style="flex:${o.x} 1 0;background:${esc(o.g.c)}" title="${esc(o.g.n)} : ${nf(o.x/T*100,1)} %"></i>`).join('')}</div>
+  <div class="mix">${G.map(o=>`<i style="background:${esc(o.g.c)}"></i><span>${esc(o.g.n)}</span><span class="k">${nf(o.x)} ${esc(t('kg'))}</span><span class="p">${nf(o.x/T*100,1)} %</span>`).join('')}</div>`}
 function metersHTML(A){const multi=S.cfg.farms.length>1&&P.farm==='ALL';
   const rows=A.ss.map(s=>({n:(multi?s.farm.name+' · ':'')+s.name,v:rate(A.per[s.id])})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v);
   if(!rows.length)return`<p class="note">${esc(t('no_data'))}</p>`;const th=seuil();const max=Math.max(...rows.map(r=>r.v),th*1.5);
@@ -3356,7 +3378,7 @@ function weekCard(){
   const fc=S.cfg.farms.filter(f=>A.ss.some(s=>s.farm.id===f.id)).map(f=>{const ss=A.ss.filter(s=>s.farm.id===f.id);const cs=[...new Set(ss.map(cropKey))].map(c=>({c,v:vOf(ss.filter(s=>cropKey(s)===c))}));return{f,cs,v:vOf(ss)}});
   /* cards: the company total with its split by crop, then one card per crop and per farm (share of the total as a bar) */
   const nd=A.daily.filter(r=>r.x>0).length;
-  const seg=T>0&&cT.length>1?`<div class="wk3-bar" role="img" aria-label="${esc(cT.map(o=>cap1(o.c)+' '+pct(o.v/T)).join(', '))}">${cT.filter(o=>o.v>0).map(o=>`<i style="width:${(o.v/T*100).toFixed(2)}%;background:${o.col}"></i>`).join('')}</div><div class="wk3-lg">${cT.filter(o=>o.v>0).map(o=>`<span><i style="background:${o.col}"></i>${esc(cap1(o.c))} <b>${pct(o.v/T)}</b></span>`).join('')}</div>`:'';
+  const seg=T>0&&cT.length>1?`<div class="wk3-bar" role="img" aria-label="${esc(cT.map(o=>cap1(o.c)+' '+pct(o.v/T)).join(', '))}">${cT.filter(o=>o.v>0).map(o=>`<i style="width:${(o.v/T*100).toFixed(2)}%;background:${esc(o.col)}"></i>`).join('')}</div><div class="wk3-lg">${cT.filter(o=>o.v>0).map(o=>`<span><i style="background:${esc(o.col)}"></i>${esc(cap1(o.c))} <b>${pct(o.v/T)}</b></span>`).join('')}</div>`:'';
   const hero=`<div class="wk3-tot"><div class="wk3-tl"><span>${esc(t('d_tot_co'))}</span><b>${nf(T)} ${KG}</b><em>${esc(tf('d_days_in',{n:nd}))}</em></div>${seg?`<div class="wk3-tr">${seg}</div>`:''}</div>`;
   const card=(name,col,v,sub,acc)=>`<div class="wk3-c${v?'':' is0'}" style="--ac:${col}"><div class="wk3-h"><i></i><span>${esc(name)}</span><em>${T>0?pct(v/T):'—'}</em></div><b>${nf(v)} ${KG}</b><div class="wk3-sh"><u style="width:${T>0?(v/T*100).toFixed(1):0}%"></u></div>${sub?`<p>${sub}</p>`:''}</div>`;
   const crops=cT.length>1?`<div class="wk3-sec"><h3>${esc(t('crop'))}</h3><div class="wk3-g">${cT.map(o=>card(cap1(o.c),o.col,o.v,'')).join('')}</div></div>`:'';
@@ -3475,11 +3497,11 @@ function drawCxNeo(id,X){const cv=document.getElementById(id);if(!cv)return null
   const L6=hd.slice(-6),P6=hd.slice(-12,-6);const s6=L6.reduce((q,v)=>q+v,0),p6=P6.reduce((q,v)=>q+v,0);const tr=p6>0?(s6-p6)/p6:null;
   const lead=grp.length>1?grp.map(g=>({g,v:gv(g).reduce((q,v)=>q+(v||0),0)})).sort((x,y)=>y.v-x.v)[0]:null;
   const KG=`<small>${esc(t('kg'))}</small>`;const tb=(k,v,l)=>`<button type="button" class="${O[k]===v?'on':''}" data-cxo="${k}:${v}">${esc(l)}</button>`;
-  const box=`<div class="neo-x" id="${id}-neo"><div class="neo-c"><div class="neo-s">${tb('by','farm',t('farm'))}${tb('by','crop',t('crop'))}${tb('by','total',t('total'))}</div>${grpAll.length>1?`<div class="neo-s neo-g">${grpAll.map(g=>`<button type="button" class="${HG[hk+g.k]?'':'on'}" data-cxg="${esc(hk+g.k)}" style="--gc:${g.c}"><i></i>${esc(g.lab)}</button>`).join('')}</div>`:''}<div class="neo-s">${tb('m','x',t('f_exp'))}${tb('m','d',t('jr_d'))}</div></div>${own}
+  const box=`<div class="neo-x" id="${id}-neo"><div class="neo-c"><div class="neo-s">${tb('by','farm',t('farm'))}${tb('by','crop',t('crop'))}${tb('by','total',t('total'))}</div>${grpAll.length>1?`<div class="neo-s neo-g">${grpAll.map(g=>`<button type="button" class="${HG[hk+g.k]?'':'on'}" data-cxg="${esc(hk+g.k)}" style="--gc:${esc(g.c)}"><i></i>${esc(g.lab)}</button>`).join('')}</div>`:''}<div class="neo-s">${tb('m','x',t('f_exp'))}${tb('m','d',t('jr_d'))}</div></div>${own}
     <div class="neo-k"><div><span>${esc(t('total'))}</span><b>${nf(sum)} ${KG}</b><em>${hd.length} ${esc(t('cx_days'))}</em></div><div><span>${esc(t('ms_avgx'))}</span><b>${nf(Math.round(avg))} ${KG}</b></div>
     <div><span>${esc(t('cx_best'))}</span><b>${nf(T[bi]||0)} ${KG}</b><em>${esc(rows[bi]?rows[bi].lab:'')}</em></div>
     <div><span>${esc(t('cx_trend'))}</span><b class="${tr==null?'':(tr>=0)===(O.m==='x')?'up':'dn'}">${tr==null?'—':(tr>=0?'▲ +':'▼ ')+nf(tr*100,1)+' %'}</b><em>${esc(t('cx_trend_s'))}</em></div>
-    ${lead?`<div><span>${esc(t('cx_lead'))}</span><b style="color:${lead.g.c}">${esc(lead.g.lab)}</b><em>${sum?nf(lead.v/sum*100,1):0} % ${esc(t('cx_ofall'))}</em></div>`:''}</div></div>`;
+    ${lead?`<div><span>${esc(t('cx_lead'))}</span><b style="color:${esc(lead.g.c)}">${esc(lead.g.lab)}</b><em>${sum?nf(lead.v/sum*100,1):0} % ${esc(t('cx_ofall'))}</em></div>`:''}</div></div>`;
   cv.closest('.chart').insertAdjacentHTML('beforebegin',box);
   document.querySelectorAll(`#${id}-neo [data-cxg]`).forEach(bt=>bt.onclick=()=>{const k=bt.dataset.cxg;if(D.cxh[k])delete D.cxh[k];else D.cxh[k]=1;const c=drawCxNeo(id,X);if(c)lgSet(id,c)});
   document.querySelectorAll(`#${id}-neo [data-cxo]`).forEach(bt=>bt.onclick=()=>{const [k,v]=bt.dataset.cxo.split(':');D.cxo[k]=v;rebind()});bindOwn();
@@ -3572,7 +3594,7 @@ function blockHTML(b,X0,i,phone){const ty=BT[b.t];if(!ty)return'';const v=bView(
         lgSet(id,drawCr(id,Object.assign({},X,{B:Bf,SM:Bf.SM}),fColor(f,X.C.dk)))});break}
     case'rkh':body=fsH+rankHTML(b,X,'kgha');break;
     case'rkr':body=fsH+rankHTML(b,X,'rate');break;
-    case'week':{const h=weekCard();return`<div class="blk s-${b.size||'l'}${b.off?' off':''}" data-b="${esc(b.id)}">${toolHTML(b,tt)}${h}</div>`}
+    case'week':{const h=weekCard();return`<div class="blk s-${esc(b.size||'l')}${b.off?' off':''}" data-b="${esc(b.id)}">${toolHTML(b,tt)}${h}</div>`}
     case'synth':body=synthHTML2(b,X);act=`<button class="ch-btn" type="button" data-cols="${esc(b.id)}">${icon('cols')}${esc(t('cols'))}</button><button class="ch-btn" type="button" id="d-csv">${icon('dl')}CSV</button>`;break;
     case'st':body=stHTML(b,X);sub=t('b_st_s');break;
     case'stc':{body=stcHTML(b,X,i);const list=stcSel(b,X).list;X.draw.push(()=>{if(!list.length)return;const W=stWeeks(list,X.R.a,X.R.e),T=stOf(list,X.R.a,X.R.e);const c1=drawStW('bsw'+i,W,X.C);if(c1)lgSet('bsw'+i,c1);const c2=drawStY('bsy'+i,W,T,X.C);if(c2)lgSet('bsy'+i,c2);drawStD('bsd'+i,T,X.C)});break}
@@ -3591,7 +3613,7 @@ function blockHTML(b,X0,i,phone){const ty=BT[b.t];if(!ty)return'';const v=bView(
   const head=`<div class="bh"><div><h2>${esc(tt)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div><div class="act">${act}<button class="ch-btn" type="button" data-be="${esc(b.id)}" aria-label="${esc(t('vw_edit'))} : ${esc(tt)}">${icon('edit')}<span>${esc(t('vw_edit'))}</span></button></div></div>`;
   const card=phone&&!open?`<section class="card"><details class="more"${BD.on?' open':''}><summary>${esc(tt)}</summary>${head}${body}</details></section>`:`<section class="card${green?' gcard':''}">${head}${body}</section>`;
   /* the daily export per greenhouse always takes a full row, so its curves read long and wide */
-  return`<div class="blk s-${b.t==='dl'||b.t==='cx'?'l':(b.size||'l')}${b.off?' off':''}${b.t==='dl'?' b-dl':''}${b.t==='dl'&&D.dlz===b.id?' zoom':''}" data-b="${esc(b.id)}">${toolHTML(b,tt)}${card}</div>`}
+  return`<div class="blk s-${b.t==='dl'||b.t==='cx'?'l':esc(b.size||'l')}${b.off?' off':''}${b.t==='dl'?' b-dl':''}${b.t==='dl'&&D.dlz===b.id?' zoom':''}" data-b="${esc(b.id)}">${toolHTML(b,tt)}${card}</div>`}
 /* daily export per greenhouse: pick the greenhouses shown, and enlarge the chart to the whole page */
 function dlHide(bid,ss){D.dlh=D.dlh||{};const h=(D.dlh[bid]||[]).filter(id=>ss.some(s=>s.id===id));return h.length>=ss.length?[]:h}
 function dlChips(b,X){const ss=X.A.ss.filter(s=>s.farm.id===b.f);if(ss.length<2)return'<div class="fsel dl-ss" aria-hidden="true"></div>';const h=dlHide(b.id,ss),C=X.C;
@@ -3853,7 +3875,7 @@ function renderSmart(top){const O=D.sm=Object.assign({},SMD,D.sm||{});const KG=t
     return{g,o,ha}}).sort((p,q)=>q.o.x-p.o.x);
   const mx0=Math.max(1,...gRows.map(q=>q.o.x));
   const table=`<div class="scroll"><table class="sm-t"><thead><tr><th>${esc(t(O.by==='farm'?'farm':O.by==='crop'?'crop':O.by==='serre'?'serre':'total'))}</th><th>${esc(t('f_exp'))} (${esc(KG)})</th><th>${esc(t('sm_share'))}</th><th>${esc(t('ms_avgx'))}</th><th>${esc(t('sm_maxp'))}</th><th>${esc(t('jr_d'))} (${esc(KG)})</th><th>${esc(t('k_rate'))}</th><th>${esc(t('kgha'))}</th><th>${esc(t('sm_ndays'))}</th></tr></thead><tbody>
-    ${gRows.map(({g,o,ha},k)=>`<tr style="--i:${k}"><td><span class="stk" style="--cc:${g.c}"><i></i>${esc(g.lab)}</span></td><td class="sm-bar" style="--w:${Math.round(o.x/mx0*100)}%;--cc:${g.c}">${nf(o.x)}</td><td>${tot.x?nf(o.x/tot.x*100,1)+' %':'—'}</td><td>${o.days.size?nf(Math.round(o.x/o.days.size)):'—'}</td><td>${nf(o.best)}</td><td>${nf(o.d)}</td><td>${pill(o.base>0?o.d/o.base:null)}</td><td>${ha>0?nf(Math.round(o.x/ha)):'—'}</td><td>${o.days.size}</td></tr>`).join('')}
+    ${gRows.map(({g,o,ha},k)=>`<tr style="--i:${k}"><td><span class="stk" style="--cc:${esc(g.c)}"><i></i>${esc(g.lab)}</span></td><td class="sm-bar" style="--w:${Math.round(o.x/mx0*100)}%;--cc:${esc(g.c)}">${nf(o.x)}</td><td>${tot.x?nf(o.x/tot.x*100,1)+' %':'—'}</td><td>${o.days.size?nf(Math.round(o.x/o.days.size)):'—'}</td><td>${nf(o.best)}</td><td>${nf(o.d)}</td><td>${pill(o.base>0?o.d/o.base:null)}</td><td>${ha>0?nf(Math.round(o.x/ha)):'—'}</td><td>${o.days.size}</td></tr>`).join('')}
     <tr class="tot"><td>${esc(t('total'))}</td><td>${nf(tot.x)}</td><td>100 %</td><td>${st.n?nf(Math.round(tot.x/Math.max(1,R.dayTot.filter(r=>r.x>0).length))):'—'}</td><td>—</td><td>${nf(tot.d)}</td><td>${pill(tot.base>0?tot.d/tot.base:null)}</td><td>${haAll>0?nf(Math.round(tot.x/haAll)):'—'}</td><td>${R.dayTot.filter(r=>r.x>0).length}</td></tr></tbody></table></div>`;
   /* week by week */
   const wk=new Map();for(const r of R.dayTot){const k=monday(r.dt);const o=wk.get(k)||{k,x:0,d:0,base:0,n:0};o.x+=r.x;o.d+=r.d;o.base+=r.base;if(r.x>0)o.n++;wk.set(k,o)}
@@ -4386,7 +4408,7 @@ function renderRp(top){
   const CARDS=`<div class="rp-types">${groups.map(q=>{const o=sumP(A.per,q.ss),k=rate(o),sh=V==='d'?(T.d>0?o.d/T.d:0):(T.x>0?o.x/T.x:0),st1=q.ss.filter(s=>s.mode==='station'),so=sumP(A.per,st1);
     const fs=byCrop?FF.filter(f=>q.ss.some(s=>s.farm.id===f.id)):[];
     const sub=[`${pct(sh)} ${t(V==='d'?'r2_ofd':'r2_of')}`,...(fs.length>1?fs.map(f=>`${f.name} ${N1(sumP(A.per,q.ss.filter(s=>s.farm.id===f.id))[V==='d'?'d':'x'])}`):[]),...(st1.length?[`${t('r2_recu')} ${N1(so.r)}`,`${t('r2_ecs')} ${N1(so.st)}`]:[])].join(' · ');
-    return`<div class="rp-t" style="--c:${q.col}"><span class="nm">${esc(q.n)}</span><div class="rp-tg"><div><small>${esc(t('k_exp'))}</small><b>${N1(o.x)}</b></div><div><small>${esc(t('k_dech'))}</small><b>${N1(o.d)}</b></div><div><small>${esc(t('jr_g_r'))}</small><b class="${k==null?'':k>seuil()?'bad':'ok'}">${pct(k)}</b></div></div><div class="bar"><i style="width:${(Math.min(1,sh)*100).toFixed(1)}%"></i></div><span class="sub">${esc(sub)}</span></div>`}).join('')}</div>`;
+    return`<div class="rp-t" style="--c:${esc(q.col)}"><span class="nm">${esc(q.n)}</span><div class="rp-tg"><div><small>${esc(t('k_exp'))}</small><b>${N1(o.x)}</b></div><div><small>${esc(t('k_dech'))}</small><b>${N1(o.d)}</b></div><div><small>${esc(t('jr_g_r'))}</small><b class="${k==null?'':k>seuil()?'bad':'ok'}">${pct(k)}</b></div></div><div class="bar"><i style="width:${(Math.min(1,sh)*100).toFixed(1)}%"></i></div><span class="sub">${esc(sub)}</span></div>`}).join('')}</div>`;
   const haS=v=>v>0?nf(v,2):'—',kh=p=>perHa(p)==null?'—':nf(perHa(p)),rp=v=>v==null?'':pill(v),mh=p=>perHa(p)==null?'—':p.j?N1(perHa(p)/p.j):N1(0);
   const COL=V==='x'?[[t('rp_ha'),'',p=>haS(p.ha)],[t('k_exp'),'cx',p=>N1(p.x)],[t('r2_vx'),'cx',(p,q)=>vr(p.x,q.x)],[tf('r2_px',{p:cs}),'cx',(p,q)=>N1(q.x)],[t('kgha'),'cx',kh],[t('r2_mh'),'cx',mh],[t('d_part'),'cx',p=>T.x>0?pct(p.x/T.x):'—']]
    :V==='d'?[[t('rp_ha'),'',p=>haS(p.ha)],[t('w_ecart'),'cd',p=>N1(ec(p))],[t('w_bq'),'cd',p=>N1(p.c2)],[t('k_dech'),'cd',p=>N1(p.d)],[t('r2_vd'),'cd',(p,q)=>vr(p.d,q.d,false)],[tf('r2_pd',{p:cs}),'cd',(p,q)=>N1(q.d)],[t('jr_g_r'),'cd',p=>rp(rate(p))],[tf('r2_pt',{p:cs}),'cd',(p,q)=>rp(rate(q))],[t('r2_vt'),'cd',(p,q)=>vr(rate(p),rate(q),false,true)]]
@@ -4713,7 +4735,7 @@ function vwEditor(v){const fs=S.cfg.farms,cs=cropList(),multi=fs.length>1,fromDa
     <div class="vw-chips">${g.ss.map(s=>`<label class="vw-chip"><input type="checkbox" data-vser="${esc(s.id)}"${allSel||v.serres.includes(s.id)?' checked':''}><span><i style="background:${cropColor(cropKey(s))}"></i>${esc(s.name)}</span></label>`).join('')}</div></div>`}).join('')}</div>
   <div class="row"><div class="field"><label for="ve-x">${esc(t('vw_axis'))}</label><select id="ve-x" data-vs="axis">${VAX.filter(k=>k!=='farm'||multi).map(k=>opt(k,v.axis,axL(k))).join('')}</select></div>
    <div class="field"><label for="ve-s">${esc(t('vw_split'))}</label><select id="ve-s" data-vs="split">${opt('none',v.split,t('vw_none'))}${['farm','serre','crop'].filter(k=>k!==v.axis&&(k!=='farm'||multi)&&(k!=='crop'||cs.length>1)).map(k=>opt(k,v.split,axL(k))).join('')}</select></div></div>
-  <div class="field"><span class="lab">${esc(t('vw_ms'))}</span><div class="vw-chips">${MS.map(m=>`<label class="vw-chip m"><input type="checkbox" data-vm="${esc(m)}"${ms.includes(m)?' checked':''}><span><i style="background:${(v.col&&v.col[m])||mColor(m)}"></i>${esc(mName(m))}${m.startsWith('f:')?` <small class="pill warn">${esc(t('cf_h'))}</small>`:m.startsWith('c:')?` <small class="pill warn">${esc(t('calc_h'))}</small>`:''}</span></label>`).join('')}</div>
+  <div class="field"><span class="lab">${esc(t('vw_ms'))}</span><div class="vw-chips">${MS.map(m=>`<label class="vw-chip m"><input type="checkbox" data-vm="${esc(m)}"${ms.includes(m)?' checked':''}><span><i style="background:${esc((v.col&&v.col[m])||mColor(m))}"></i>${esc(mName(m))}${m.startsWith('f:')?` <small class="pill warn">${esc(t('cf_h'))}</small>`:m.startsWith('c:')?` <small class="pill warn">${esc(t('calc_h'))}</small>`:''}</span></label>`).join('')}</div>
    <button class="btn ghost sm" type="button" id="ve-newcalc" style="align-self:flex-start">${icon('plus')}${esc(t('calc_add'))}</button></div>
   ${ms.length?`<div class="field"><span class="lab">${esc(v.kind==='table'?t('vw_cols'):t('vw_series'))}</span><div class="cols">${ms.map((m,i)=>`<div><input type="color" data-vcol="${esc(m)}" value="${esc((v.col&&v.col[m])||mColor(m))}" aria-label="${esc(t('vw_color'))} ${esc(mName(m))}"><input data-vcn="${esc(m)}" value="${esc(v.cn&&v.cn[m]||'')}" placeholder="${esc(mName(m))}" aria-label="${esc(t('vw_name'))}" maxlength="40"><button class="ib sm" type="button" data-vmu="${i}" aria-label="${esc(t('vw_up'))}"${i?'':' disabled'}>${icon('up')}</button><button class="ib sm" type="button" data-vmd="${i}" aria-label="${esc(t('vw_down'))}"${i<ms.length-1?'':' disabled'}>${icon('down')}</button></div>`).join('')}</div></div>`:''}
   <div class="row vw-cond"><div class="field"><label for="ve-cm">${esc(t('vw_cond_h'))}</label><select id="ve-cm" data-vc="m">${opt('',v.cond.m,t('vw_none'))}${MS.map(m=>opt(m,v.cond.m,mName(m))).join('')}</select></div>
@@ -4801,7 +4823,9 @@ function pdfColors(doc,root){const W=doc.defaultView||window;const P=['color','b
     for(const k of ['box-shadow','text-shadow']){const v=cs.getPropertyValue(k);if(v&&PDF_BAD.test(v))e.style.setProperty(k,'none','important')}
     const bi=cs.getPropertyValue('background-image');if(bi&&PDF_BAD.test(bi))e.style.setProperty('background-image','none','important')}}
 let libs=null;
-function loadLibs(){return libs??=Promise.all(['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'].map(src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})))}
+/* the browser refuses a library whose content is not exactly this one */
+const LIB_SRI={'html2canvas.min.js':'ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H','jspdf.umd.min.js':'JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk'};
+function loadLibs(){return libs??=Promise.all(['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'].map(src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;{const h=LIB_SRI[src.split('/').pop()];if(h&&/^https:/.test(src)){s.integrity='sha384-'+h;s.crossOrigin='anonymous'}}s.onload=ok;s.onerror=ko;document.head.appendChild(s)})))}
 async function makePdf(name,msg){
   const btn=$('#r-pdf');if(btn)btn.disabled=true;msg(t('pdf_wait'));
   const rz=()=>{for(const k of Object.keys(CH))if(CH[k].canvas&&CH[k].canvas.isConnected)CH[k].resize()};
@@ -5033,9 +5057,9 @@ function renderSet(top){
     gm(t('pending'));try{await withRetry(putCfg);draft=null;route();gm(t('set_saved')+' ✓','ok')}catch(e){S.cfg=old;gm(errMsg(e),'err')}};
   const dm=(s,k)=>{const m=$('#d-msg');m.textContent=s;m.className='msg '+(k||'')};
   $('#d-bk').onclick=async()=>{try{await saveFile(`ghalla-sauvegarde-${today()}.json`,JSON.stringify(Object.assign({app:'ghalla',v:1,cfg:S.cfg,days:S.allDays},S.xd&&Object.keys(S.xd).length?{xd:S.xd}:{})))}catch(e){if(!(e&&e.code==='declined'))dm(t('dl_no'),'err')}};
-  $('#d-in').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;let o;try{o=JSON.parse(await fl.text())}catch(_){o=null}
+  $('#d-in').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;let o;try{o=fl.size>30e6?null:JSON.parse(await fl.text())}catch(_){o=null}
     if(!o||o.app!=='ghalla'||!o.cfg||!Array.isArray(o.cfg.farms)){dm(t('bad_file'),'err');return}
-    if(RM()&&SY.org&&!ownerSess()){dm(t('sy_owner'),'err');return}dm(t('restoring'));S.demo=false;const had=syAll();if(!Array.isArray(o.cfg.users))o.cfg.users=JSON.parse(JSON.stringify(S.cfg?.users||[]));if(!o.cfg.rec&&S.cfg?.rec)o.cfg.rec=JSON.parse(JSON.stringify(S.cfg.rec));S.cfg=o.cfg;S.days=o.days&&typeof o.days==='object'?o.days:{};S.xd=o.xd&&typeof o.xd==='object'?o.xd:{};
+    if(RM()&&SY.org&&!ownerSess()){dm(t('sy_owner'),'err');return}dm(t('restoring'));S.demo=false;const had=syAll();if(!Array.isArray(o.cfg.users))o.cfg.users=JSON.parse(JSON.stringify(S.cfg?.users||[]));if(!o.cfg.rec&&S.cfg?.rec)o.cfg.rec=JSON.parse(JSON.stringify(S.cfg.rec));S.cfg=inCfg(o.cfg);S.days=inDays(o.days);S.xd=inDays(o.xd);
     try{await withRetry(putCfg);if(RM()&&SY.org)syMark([...new Set([...had,...syAll()])]);else if(S.mode==='cloud'){for(const dt of Object.keys(S.allDays))if(/^\d{4}-\d{2}-\d{2}$/.test(dt))await withRetry(()=>putDay(dt));for(const dt of Object.keys(S.xd))if(/^\d{4}-\d{2}-\d{2}$/.test(dt))await withRetry(()=>putX(dt))}else saveLocal();
       draft=null;lang=S.cfg.lang||lang;if(!curUser())setSess(null);route();if($('#d-msg'))dm(t('restored')+' ✓','ok')}catch(err){dm(errMsg(err),'err')}};
   $('#d-er').onclick=()=>ask(t('erase_q'),t('erase_ok'),async()=>{
